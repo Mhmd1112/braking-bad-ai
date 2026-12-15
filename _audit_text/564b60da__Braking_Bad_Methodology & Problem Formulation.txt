@@ -1,0 +1,597 @@
+\n===== PAGE 1 =====\n\n===== PAGE 2 =====\n1 
+1 Elevator Dynamics & Kinematic Modeling 
+Mathematical model of the traction elevator drive: motion profile, static load, motor torque and 
+power flow. 
+1.1 Nomenclature 
+Table 1: Nomenclature of the elevator dynamics and kinematic model.  
+Symbol Description Unit 
+𝑀𝑐 Mass of the empty cabin kg 
+𝑚 Passenger/payload mass in the cabin kg 
+𝑚rated Rated (nominal) load kg 
+𝑀cab Total cabin mass (cabin + payload) kg 
+𝑀cw Counterweight mass kg 
+𝑔 Gravitational acceleration (9.81) m/s² 
+𝑎max Maximum acceleration/deceleration magnitude m/s² 
+𝑣max Rated (maximum) cabin speed m/s 
+𝑅 Traction sheave radius m 
+𝑖 Gear ratio (motor speed / sheave speed) – 
+𝜂𝑚 Mechanical efficiency of the drive train – 
+𝐽rotor Motor rotor inertia kg·m² 
+𝐽sheave Traction sheave inertia kg·m² 
+𝐽eq Total equivalent inertia referred to the motor shaft kg·m² 
+𝑠 Direction indicator: +1 upward, −1 downward – 
+𝑇ideal Ideal (lossless) shaft torque N·m 
+𝑃ideal Ideal (lossless) shaft power W 
+𝑇𝑚 Motor torque N·m 
+𝜔𝑚 Motor angular speed rad/s 
+𝑃𝑚 Motor mechanical power W 
+ 
+1.2 Kinematic Characterization 
+The cabin follows a trapezoidal speed profile composed of three phases. Let 𝑡1=𝑣max/𝑎max be the end 
+of the acceleration phase, 𝑡2=𝑡1+𝑡𝑐 the end of the constant-speed phase, and 𝑡3=𝑡2+𝑣max/𝑎max the 
+end of the trip. The instantaneous speed 𝑣(𝑡) and acceleration 𝑎(𝑡) are given below, where 𝑎(𝑡) is defined 
+along the direction of travel (positive when the cabin speeds up). 
+1.2.1 Acceleration phase (0 ≤ t < t₁) 
+ 𝑎(𝑡)=+𝑎max (1) 
+ 𝑣(𝑡)=𝑎max 𝑡 (2) 
+1.2.2 Constant-speed phase (t₁ ≤ t < t₂) 
+ 𝑎(𝑡)=0 (3) 
+ 𝑣(𝑡)=𝑣max (4) \n===== PAGE 3 =====\n2 
+1.2.3 Deceleration phase (t₂ ≤ t ≤ t₃) 
+ 𝑎(𝑡)=−𝑎max (5) 
+ 𝑣(𝑡)=𝑣max−𝑎max (𝑡−𝑡2) (6) 
+Note that Eq. (6) is written in local time; the shift by 𝑡2 ensures continuity of speed at the start of 
+deceleration. 
+1.3 Static Force Due to Weight 
+The net rope force is determined by the cabin–counterweight weight difference. 
+ 𝑀cab=𝑀𝑐+𝑚 (7) 
+ 𝑀cw=𝑀𝑐+0.5 𝑚rated (8) 
+ 𝛥𝐹=(𝑀cab−𝑀cw) 𝑔=(𝑀𝑐+𝑚−𝑀cw) 𝑔 (9) 
+Substituting Eqs. (7) and (8) shows that the empty-cabin mass cancels, so 𝛥𝐹=(𝑚−0.5 𝑚rated) 𝑔. The 
+counterweight therefore balances the cabin at 50 % of rated load: 𝛥𝐹>0 when the cabin is loaded above 
+50 %, and 𝛥𝐹<0 when it is loaded below 50 %. 
+1.4 Unified Motor Torque Model 
+Instead of writing a separate torque equation for every combination of direction and acceleration, the 
+model below uses a single set of equations. The direction of travel is handled by an indicator 𝑠, and the 
+efficiency is applied according to the direction of power flow. This avoids sign errors and remains valid 
+for any passenger load, including when 𝛥𝐹 changes sign. 
+1.4.1 Conventions 
+• 𝑠=+1 for upward travel and 𝑠=−1 for downward travel. 
+• 𝑎(𝑡) is signed along the direction of travel: positive when the cabin speeds up and negative when it 
+slows down. 
+• 𝑇𝑚 is positive in the direction of travel. 
+1.4.2 Equivalent inertia 
+Equivalent motor-shaft inertia includes rotating components and the reflected cabin and counterweight 
+masses. 
+ 𝐽eq=𝐽rotor+𝐽sheave
+𝑖2 +(𝑀cab+𝑀cw)(𝑅
+𝑖)
+2
+ (10) 
+1.4.3 Ideal shaft torque 
+The ideal torque (without losses) is the sum of the gravitational torque and the inertial torque. The 
+gravitational term resists the motion when going up (𝑠=+1) and assists it when going down (𝑠=−1). 
+ 𝑇ideal(𝑡)=𝑠 𝛥𝐹 𝑅
+𝑖 +𝐽eq 𝑎(𝑡) 𝑖
+𝑅  (11) 
+1.4.4 Motor speed and ideal power 
+Use speed magnitude to preserve the power sign convention in either travel direction. 
+ 𝜔𝑚(𝑡)=
+|𝑣(𝑡)| 𝑖
+𝑅  (12) 
+ 𝑃ideal(𝑡)=𝑇ideal(𝑡) 𝜔𝑚(𝑡) (13) \n===== PAGE 4 =====\n3 
+1.4.5 Efficiency according to power flow 
+Apply efficiency according to whether the drive is motoring or regenerating. 
+ 𝑇𝑚(𝑡)=𝑇ideal(𝑡)
+𝜂𝑚
+,  𝑃ideal(𝑡)≥0 (motoring) (14) 
+ 𝑇𝑚(𝑡)=𝑇ideal(𝑡) 𝜂𝑚,  𝑃ideal(𝑡)<0 (regenerating) (15) 
+1.5 Motor Power and Operating Mode 
+ 𝑃𝑚(𝑡)=𝑇𝑚(𝑡) 𝜔𝑚(𝑡) (16) 
+• 𝑃𝑚(𝑡)>0 — motoring mode: the motor draws energy from the supply. 
+• 𝑃𝑚(𝑡)<0 — generator (regenerative) mode: the system returns energy, which is either fed back to 
+the grid or dissipated in a braking resistor. 
+At standstill (𝑣=0) the motor torque is set to zero, or to the holding torque if the brake is modelled. 
+The earlier case -by-case equations are special cases of the unified model. For example, for upward 
+constant speed with 𝛥𝐹>0 (𝑠=+1, 𝑎=0, 𝑃ideal>0), Eqs. (11) and (14) give: 
+For downward constant speed with 𝛥𝐹>0 (𝑠=−1), the gravitational torque is negative, so 𝑃ideal<0 
+and Eq. (15) applies; the system operates in generator mode: 
+The efficiency is therefore selected automatically, and the same equations remain valid when the load is 
+below 50 % of rated load (𝛥𝐹<0). 
+2 Elevator Regenerative Braking — Mathematical Model 
+Model scope. Geared squirrel-cage induction motor, two -level VSI with SVPWM, and non -isolated 
+bidirectional synchronous buck -boost converter. Rotor quantities are referred to the stator; the 
+converter model is averaged in CCM. 
+2.1 Motor Mathematical Model 
+The selected motor is represented in the synchronous rotating 𝑑-𝑞 frame. The electrical rotor speed is 
+𝜔𝑟 =𝑝 𝜔𝑚, the slip speed is 𝜔𝑠𝑙=𝜔𝑒−𝜔𝑟, and 𝑑𝜃𝑒/𝑑𝑡=𝜔𝑒. 
+ 𝑣𝑑𝑠 =𝑅𝑠𝑖𝑑𝑠+𝑑𝜆𝑑𝑠
+𝑑𝑡 −𝜔𝑒𝜆𝑞𝑠
+𝑣𝑞𝑠 =𝑅𝑠𝑖𝑞𝑠+𝑑𝜆𝑞𝑠
+𝑑𝑡 +𝜔𝑒𝜆𝑑𝑠
+ (17) 
+ 0 =𝑅′𝑟𝑖′𝑑𝑟+𝑑𝜆′𝑑𝑟
+𝑑𝑡 −𝜔𝑠𝑙𝜆′𝑞𝑟
+0 =𝑅′𝑟𝑖′𝑞𝑟+𝑑𝜆′𝑞𝑟
+𝑑𝑡 +𝜔𝑠𝑙𝜆′𝑑𝑟
+ (18) 
+ 
+𝜆𝑑𝑠 =𝐿𝑠𝑖𝑑𝑠+𝐿𝑚𝑖′𝑑𝑟
+𝜆𝑞𝑠 =𝐿𝑠𝑖𝑞𝑠+𝐿𝑚𝑖′𝑞𝑟
+𝜆′𝑑𝑟 =𝐿′𝑟𝑖′𝑑𝑟+𝐿𝑚𝑖𝑑𝑠
+𝜆′𝑞𝑟 =𝐿′𝑟𝑖′𝑞𝑟+𝐿𝑚𝑖𝑞𝑠
+ (19) 
+ 𝑇𝑒 =3
+2 𝑝 𝐿𝑚
+𝐿′𝑟
+(𝜆′𝑑𝑟 𝑖𝑞𝑠−𝜆′𝑞𝑟 𝑖𝑑𝑠) (20) \n===== PAGE 5 =====\n4 
+Rotor-flux-oriented IFOC. With the reference frame aligned to rotor flux, 𝜆′𝑞𝑟 =0; therefore torque 
+and slip are: 
+ 
+𝑇𝑒 =3
+2 𝑝 𝐿𝑚
+𝐿′𝑟
+ 𝜆′𝑑𝑟 𝑖𝑞𝑠
+𝜔𝑠𝑙 = 𝑅′𝑟𝐿𝑚
+𝐿′𝑟𝜆′𝑑𝑟
+ 𝑖𝑞𝑠
+𝜔𝑒 =𝜔𝑟+𝜔𝑠𝑙
+ (21) 
+Mechanical and gearbox coupling. Let 𝑇𝑠ℎ be the traction-sheave torque and 𝑃𝑠ℎ =𝑇𝑠ℎ 𝜔𝑠. The gear 
+ratio is 𝑖𝑔 =𝜔𝑚/𝜔𝑠. 
+ 𝑇𝑠ℎ =(𝑇𝑐𝑎𝑟−𝑇𝑐𝑤) 𝑅𝑠ℎ+𝐽𝑠𝛼𝑠
+𝜔𝑚 =𝑖𝑔𝜔𝑠,  𝛼𝑚=𝑖𝑔𝛼𝑠
+ (22) 
+ 
+|𝑇𝐿,𝑚| =
+|𝑇𝑠ℎ|
+𝑖𝑔𝜂𝑔
+,  𝑃𝑠ℎ >0
+|𝑇𝐿,𝑚| =𝜂𝑔|𝑇𝑠ℎ|
+𝑖𝑔
+,  𝑃𝑠ℎ <0
+ (23) 
+Here 𝑇𝐿,𝑚 is the signed resisting torque referred to the motor shaft; its sign opposes shaft rotation. The 
+motor mechanical dynamics are: 
+ 𝐽𝑒𝑞 𝑑𝜔𝑚
+𝑑𝑡 =𝑇𝑒−𝑇𝐿,𝑚−𝐵𝑚 𝜔𝑚 (24) 
+ 
+Figure 1: Traction elevator drive: drive motor, gearbox, driving rope sheaves, guide pulley and acoustic buffers.  
+2.2 Inverter Mathematical Model 
+The inverter is a three-phase, two-level VSI. 𝑆𝑎,𝑆𝑏,𝑆𝑐∈{0,1} denote the upper-switch states; each lower 
+switch is complementary. 
+ 
+𝑣𝑎𝑛 =𝑈𝑑𝑐
+3  (2𝑆𝑎−𝑆𝑏−𝑆𝑐)
+𝑣𝑏𝑛 =𝑈𝑑𝑐
+3  (2𝑆𝑏−𝑆𝑐−𝑆𝑎)
+𝑣𝑐𝑛 =𝑈𝑑𝑐
+3  (2𝑆𝑐−𝑆𝑎−𝑆𝑏)
+ (25) 
+The stationary-frame output space vector is: 
+ 𝐯𝛼𝛽 =2
+3 𝑈𝑑𝑐 (𝑆𝑎+𝑎𝑆𝑏+𝑎2𝑆𝑐),  𝑎=𝑒𝑗2𝜋/3 (26) 
+\n===== PAGE 6 =====\n5 
+Space Vector PWM. In each 60-degree sector, the reference vector is synthesized from the two 
+adjacent active vectors and a zero vector. For local sector angle 0≤𝜃≤𝜋/3: 
+ 
+𝐯ref𝑇𝑠 =𝐕𝑘𝑇1+𝐕𝑘+1𝑇2+𝐕0𝑇0
+𝑇1 =√3 𝑇𝑠 |𝐯ref|
+𝑈𝑑𝑐
+ sin(𝜋
+3−𝜃)
+𝑇2 =√3 𝑇𝑠 |𝐯ref|
+𝑈𝑑𝑐
+ sin𝜃
+𝑇0 =𝑇𝑠−𝑇1−𝑇2
+ (27) 
+The phase voltages are transformed to the motor synchronous frame by Clarke-Park transformation: 
+ 
+[
+𝑣𝛼
+𝑣𝛽] =2
+3
+[
+ 
+ 
+ 1 −1
+2 −1
+2
+0 √3
+2 −√3
+2]
+ 
+ 
+ 
+[
+𝑣𝑎𝑛
+𝑣𝑏𝑛
+𝑣𝑐𝑛
+]
+[
+𝑣𝑑𝑠
+𝑣𝑞𝑠] =[cos𝜃𝑒 sin𝜃𝑒
+−sin𝜃𝑒 cos𝜃𝑒
+][
+𝑣𝛼
+𝑣𝛽]
+ (28) 
+With positive 𝐼𝑖𝑛𝑣 defined from the DC link to the inverter, the AC/DC power relationship is: 
+ 𝑃𝑎𝑐 =3
+2(𝑣𝑑𝑠𝑖𝑑𝑠+𝑣𝑞𝑠𝑖𝑞𝑠)=𝑈𝑑𝑐𝐼𝑖𝑛𝑣 (29) 
+Thus 𝐼𝑖𝑛𝑣<0 denotes regenerative power returned from the motor through the VSI to the DC link. 
+2.3 Bidirectional DC-DC Converter Mathematical Model 
+The selected non-isolated synchronous buck-boost converter is modeled in CCM. The upper-switch duty 
+ratio is 𝑑∈[0,1]; the lower switch is complementary. Inductor current 𝑖𝐿 is positive from the high-voltage 
+DC link toward the storage interface. 
+ 𝐿 𝑑𝑖𝐿
+𝑑𝑡 =𝑑 𝑈𝑑𝑐−𝑈𝑠𝑡𝑜𝑟𝑎𝑔𝑒−𝑅𝐿 𝑖𝐿 (30) 
+The DC-link capacitor equation couples the inverter and converter. 𝐼𝑠𝑟𝑐 is the net current entering the DC 
+link from the upstream source, while 𝐼𝑖𝑛𝑣 and 𝑑 𝑖𝐿 are currents leaving the link: 
+ 𝐶𝑑𝑐 𝑑𝑈𝑑𝑐
+𝑑𝑡 =𝐼𝑠𝑟𝑐−𝐼𝑖𝑛𝑣−𝑑 𝑖𝐿 (31) 
+The converter-side current and ideal steady-state voltage ratio are: 
+ 𝐼𝑐𝑜𝑛𝑣 =𝑑 𝑖𝐿,  𝑑0=𝑈𝑠𝑡𝑜𝑟𝑎𝑔𝑒
+𝑈𝑑𝑐
+ (32) 
+Power-flow modes (defined by the sign of 𝑖𝐿): 
+• Buck / regenerative charging: 𝑖𝐿 >0; power flows from the DC link to the storage-side interface. 
+• Boost / storage discharge: 𝑖𝐿 <0; power flows from the storage-side interface to the DC link. 
+The storage-side voltage 𝑈𝑠𝑡𝑜𝑟𝑎𝑔𝑒 is treated as an interface voltage; internal storage dynamics are outside 
+this model. \n===== PAGE 7 =====\n6 
+ 
+Figure 2: Bidirectional half-bridge DC-DC converter (boost and buck directions) with inductor L, switches S₁ and 
+S₂, and capacitors C₁ and C₂. 
+2.4 Power Flow and Efficiency Relations 
+A. Motor Efficiency: 
+ 𝜂𝑚=𝑃mech,out
+𝑃elec,in
+ (33) 
+B. Inverter Efficiency: 
+ 𝜂𝑖𝑛𝑣=𝑃𝐴𝐶
+𝑃𝐷𝐶
+ (34) 
+C. DC-DC Converter Efficiency: 
+ 𝜂dc−dc=𝑃𝑜𝑢𝑡
+𝑃𝑖𝑛
+ (35) 
+2.5 Nomenclature 
+Table 2: Nomenclature of the regenerative braking mathematical model.  
+Symbol Definition Symbol Definition 
+𝑣𝑑𝑠,𝑣𝑞𝑠 Stator d-q voltages (V) 𝑖𝑑𝑠,𝑖𝑞𝑠 Stator d-q currents (A) 
+𝜆𝑑𝑠,𝜆𝑞𝑠 Stator flux linkages (Wb) 𝜆′𝑑𝑟,𝜆′𝑞𝑟 Rotor flux linkages (Wb) 
+𝑅𝑠,𝑅′𝑟 Stator / referred rotor 
+resistance (Ω) 𝐿𝑠,𝐿′𝑟,𝐿𝑚 Self / mutual inductance (H) 
+𝜔𝑒,𝜔𝑟,𝜔𝑠𝑙 Electrical, rotor, slip speed 
+(rad/s) 𝑝 Pole pairs (-) 
+𝑇𝑒,𝑇𝐿,𝑚 Electromagnetic / motor-side 
+load torque (N·m) 𝐽𝑒𝑞,𝐵𝑚 Equivalent inertia / viscous 
+coefficient 
+𝑖𝑔,𝜂𝑔 Gear ratio / efficiency (-) 𝑇𝑠ℎ,𝜔𝑠 Sheave torque (N·m) / speed 
+(rad/s) 
+𝑅𝑠ℎ,𝐽𝑠 Radius (m) / inertia (kg·m²) 𝛼𝑠,𝛼𝑚 Sheave / motor angular 
+acceleration (rad/s²) 
+𝑇𝑐𝑎𝑟,𝑇𝑐𝑤 Car / counterweight rope 
+tension (N) 𝑃𝑎𝑐,𝑃𝑠ℎ AC / sheave power (W) 
+𝑆𝑎,𝑆𝑏,𝑆𝑐 Upper-switch states (-) 𝑎 Space-vector operator, 𝑒𝑗2𝜋/3 
+𝑈𝑑𝑐,𝐼𝑖𝑛𝑣 DC-link voltage (V) / inverter 
+current (A) 𝑣𝑎𝑛,𝑣𝑏𝑛,𝑣𝑐𝑛 VSI phase-to-neutral voltages 
+(V) 
+\n===== PAGE 8 =====\n7 
+Symbol Definition Symbol Definition 
+𝑇𝑠,𝑇1,𝑇2,𝑇0 PWM period / vector dwell 
+times (s) 𝜃𝑒,𝐯ref Electrical angle / reference 
+vector 
+𝐿,𝑅𝐿,𝑖𝐿 Converter inductance / 
+resistance / current 𝑑 Upper-switch duty ratio (-) 
+𝐶𝑑𝑐,𝐼𝑠𝑟𝑐 Capacitance (F) / source 
+current (A) 𝐼𝑐𝑜𝑛𝑣,𝑈𝑠𝑡𝑜𝑟𝑎𝑔𝑒 Converter current (A) / 
+storage voltage (V) 
+ 
+3 Regenerative Braking Power and Energy in Elevators 
+Operating conditions, power recovery, energy, limits, and speed control 
+Regeneration occurs when the load drives the motor; recovered energy is limited by imbalance, 
+conversion efficiency, and drive ratings. 
+3.1 Regeneration conditions 
+Let 𝑚𝑐 be empty car mass, 𝑚𝑝 payload, and 𝑚𝑤 counterweight mass. With upward positive: 
+ 𝑚car=𝑚𝑐+𝑚𝑝 (36) 
+ 𝛥𝑚=𝑚car−𝑚𝑤 (37) 
+ 𝐹𝑔 =−𝛥𝑚 𝑔 (38) 
+At steady speed, gravity drives the elevator when its force acts in the direction of travel: 
+ 𝐹𝑔⋅𝑣>0 (39) 
+• Regenerating cases: a lightly loaded car moving up, or a heavily loaded car moving down. 
+• Motoring cases: the elevator moves against the dominant gravitational force. During acceleration, 
+include inertia; direction and load alone may not determine the mode. 
+3.2 Mechanical and regenerative power 
+Use shaft quantities or rope quantities, depending on available data: 
+ 𝑃mech=𝑇 𝜔  or  𝑃mech=𝐹 𝑣 (40) 
+• 𝑇, 𝜔: shaft torque (N·m) and angular speed (rad/s); 𝜔=2𝜋𝑛/60 for 𝑛 in rpm. 
+• 𝐹, 𝑣: net rope force (N), including imbalance and acceleration forces when applicable, and car speed 
+(m/s). 
+• Sign convention: 𝑃mech>0 means motoring; 𝑃mech<0 means the load drives the motor. 
+ 𝑃regen=𝜂regen max(0,−𝑃mech) (41) 
+𝑃regen is recovered electrical power (W). 𝜂regen is generating efficiency for the motor and inverter (0–1; 
+commonly 0.6–0.85). The max() term excludes motoring power. Reverse its sign if the model uses the 
+opposite convention. 
+3.3 Regenerated energy per trip 
+Trip energy is recovered power integrated from trip start 𝑡0 to end 𝑡1: 
+ 𝐸regen=∫ 𝑃regen
+𝑡1
+𝑡0
+(𝑡) 𝑑𝑡≈∑𝑃regen
+𝑘
+(𝑡𝑘) 𝛥𝑡 (42) 
+For steady-speed travel with mass imbalance 𝛥𝑚, the simplified estimate is: 
+ 𝐸regen≈𝜂regen 𝛥𝑚 𝑔 𝑣 𝑡𝑐 =𝜂regen 𝛥𝑚 𝑔 ℎ (43) \n===== PAGE 9 =====\n8 
+Here 𝑡𝑐 is travel time and ℎ=𝑣 𝑡𝑐 is travel distance at constant speed. 𝐸regen is in joules; divide by 
+3.6×106 for kWh. For varying speed, load, or efficiency, integrate the time-varying 𝑃regen. 
+3.4 Drive limits and losses 
+Recovered power is limited by the rated motor and drive, and by storage charging capability when 
+storage is used: 
+ 𝑃available =min(𝑃motor,max, 𝑃drive,max, 𝑃storage,max)
+𝑃actual ≤𝑃available
+ (44) 
+Omit 𝑃storage,max without storage. A simplified efficiency chain is 𝜂overall=𝜂motor 𝜂inverter 𝜂storage; omit 
+𝜂storage when energy returns directly to the building supply. 
+Generated power is reduced by motor copper and iron losses, inverter switching and conduction losses, 
+mechanical friction, and storage losses when applicable: 
+ 𝑃loss=𝑃generated−𝑃actual (45) 
+3.5 Braking torque and speed control 
+Generating torque opposes shaft rotation and provides braking. The equivalent rotational dynamics are: 
+ 𝛴𝑇=𝐽eq 𝛼,  𝛼=𝜔𝑓−𝜔𝑖
+𝑡𝑑
+ (46) 
+𝐽eq is inertia referred to the motor shaft; 𝛼 is angular acceleration. For an ideal traction arrangement 
+without slip: 
+ 𝑣=𝑟 𝜔𝑚,  𝑎=𝑟 𝛼 (47) 
+Here 𝑟 is effective sheave radius, 𝜔𝑚 motor speed, and 𝑡𝑑 deceleration time. Control braking torque to 
+achieve the required deceleration smoothly. The complete torque demand also includes gravity, 
+counterweight imbalance, friction, and transmission effects. 
+𝑃regen is recovered electrical power (W). 𝜂regen is generating efficiency for the motor and inverter (0–1; 
+commonly 0.6–0.85). The max() term excludes motoring power. Reverse its sign if the model uses the 
+opposite convention. 
+4 Part I: The Enhanced Self-Correcting (ESC) Cell Model 
+The BMS of an HV Battery cannot measure state of charge (SOC) directly. It infers SOC from terminal 
+voltage 𝑣(𝑡), current 𝑖(𝑡) and temperature 𝑇(𝑡) using a cell model inside a state estimator such as an 
+Extended or Sigma-Point Kalman Filter. The ESC model is the highest -fidelity lumped equivalent circuit 
+model for this job. 
+Part I uses the discharging sign convention: 
+• Current 𝑖(𝑡): 𝑖>0 during discharge; 𝑖<0 during charge. 
+• State of charge 𝑧(𝑡): a fraction in [0,1]; 𝑧=1 is fully charged. 
+• Capacity 𝑄: total charge removed in going from 𝑧=1 to 𝑧=0, in Ah or coulombs. 
+4.1 Building Blocks of the ESC Model 
+The ESC equivalent circuit comprises an SOC -dependent OCV source, series resistance, parallel RC 
+diffusion branches, and a hysteresis element. 
+4.1.1 SOC dynamics and Coulombic efficiency 
+In an ideal cell, SOC changes only through the current. Integrating gives continuous -time Coulomb 
+counting, and a zero-order hold over each sample interval 𝛥𝑡 gives the discrete update: 
+ 𝑧̇(𝑡)=−𝑖(𝑡)
+𝑄 ,  𝑧(𝑡)=𝑧(𝑡0)−1
+𝑄∫ 𝑖
+𝑡
+𝑡0
+(𝜏) 𝑑𝜏 (48) \n===== PAGE 10 =====\n9 
+Coulombic efficiency accounts for charge lost to side reactions: 
+ 𝜂=Charge Out
+Charge In ,  0<𝜂≤1 (49) 
+By convention 𝜂[𝑘]=1 on discharge (𝑖[𝑘]≥0) and 𝜂[𝑘]≤1 (about 0.99 for Li-ion) on charge (𝑖[𝑘]<0). 
+Coulombic efficiency differs from energy efficiency, since 𝐼2𝑅 heating dissipates energy without 
+destroying charge (𝜂energy≈95%). 
+ 𝑧̇(𝑡)=−𝜂(𝑡) 𝑖(𝑡)
+𝑄 ,  𝑧[𝑘+1]=𝑧[𝑘]−𝜂[𝑘] 𝑖[𝑘] 𝛥𝑡
+𝑄  (50) 
+Depth of discharge is the inverse metric: DOD(𝑡)=1−𝑧(𝑡), or 𝑄 (1−𝑧(𝑡)) in ampere-hours. 
+4.1.2 Open-circuit voltage and ohmic drop 
+The source OCV(𝑧(𝑡),𝑇(𝑡)) is a strictly monotonic, non -linear function of SOC and temperature that 
+depends on cell chemistry (NMC, NCA, LFP, LMO, LTO). In series with it sits the equivalent series 
+resistance 𝑅0, the sum of bulk electronic resistance (current collectors, particles, tabs) and ionic 
+resistance in the electrolyte. Under load: 
+ 𝑣(𝑡)=OCV(𝑧(𝑡))−𝑖(𝑡) 𝑅0,  𝑃loss(𝑡)=𝑖2(𝑡) 𝑅0 (51) 
+On discharge the terminal voltage sits below OCV by 𝑖𝑅0; on charge it sits above it. 
+4.1.3 Diffusion polarization: parallel RC branches 
+Slow solid-state lithium diffusion appears electrically as a Warburg impedance 𝑍𝑊(𝑗𝜔)=𝐴𝑊/√𝑗𝜔, a −10 
+dB/decade magnitude slope with constant −45° phase. No finite -order ODE reproduces it exactly, but a 
+finite series of parallel 𝑅𝑗 ∥𝐶𝑗 pairs approximates it over a chosen bandwidth: 
+ 𝑍𝑊(𝑗𝜔)= 𝐴𝑊
+√𝑗𝜔
+≈∑ 𝑅𝑗
+1+𝑗𝜔𝑅𝑗𝐶𝑗
+𝑁RC
+𝑗=1
+ (52) 
+Applying Kirchhoff's current law to branch 𝑗 gives 𝑖𝑅𝑗+𝐶𝑗 𝑑𝑣𝐶𝑗/𝑑𝑡=𝑖 with 𝑣𝐶𝑗 =𝑅𝑗 𝑖𝑅𝑗. Using the 
+resistor current 𝑖𝑅𝑗 as the state (Plett's form) decouples 𝑅𝑗 from the input gain in the output equation, 
+which simplifies linear least-squares parameter identification: 
+ 𝑑𝑖𝑅𝑗(𝑡)
+𝑑𝑡 =− 1
+𝑅𝑗𝐶𝑗
+ 𝑖𝑅𝑗(𝑡)+ 1
+𝑅𝑗𝐶𝑗
+ 𝑖(𝑡) (53) 
+A second-order (2RC) model is typical for racing: 𝜏1=𝑅1𝐶1 of roughly 1 to 10 s captures fast activation 
+and charge -transfer polarization, and 𝜏2=𝑅2𝐶2 of roughly 30 to 300 s captures slow concentration 
+diffusion. 
+Assuming 𝑖(𝑡)=𝑖[𝑘] is constant over [𝑘𝛥𝑡,(𝑘+1)𝛥𝑡], each ODE integrates exactly to 
+ 𝑖𝑅[𝑘+1]=𝐴RC 𝑖𝑅[𝑘]+𝐵RC 𝑖[𝑘] (54) 
+For 𝑁RC branches: 
+ 
+[
+𝑖𝑅1[𝑘+1]
+𝑖𝑅2[𝑘+1]
+⋮
+] =[
+𝑒−𝛥𝑡/𝑅1𝐶1 0 ⋯
+0 𝑒−𝛥𝑡/𝑅2𝐶2 ⋯
+⋮ ⋮ ⋱
+][
+𝑖𝑅1[𝑘]
+𝑖𝑅2[𝑘]
+⋮
+]
+ +[
+1−𝑒−𝛥𝑡/𝑅1𝐶1
+1−𝑒−𝛥𝑡/𝑅2𝐶2
+⋮
+]𝑖[𝑘]
+ (55) 
+Each diagonal entry satisfies 0<exp(−𝛥𝑡/𝜏𝑗)<1, so 𝐴RC is unconditionally stable and cheap to run in 
+real time. \n===== PAGE 11 =====\n10 
+4.2 Hysteresis: What Makes the Model “Enhanced” 
+Even after resting for days, a cell that reaches a given SOC by charging settles to a slightly higher voltage 
+than the same cell reaching that SOC by discharging. This path-dependent open-circuit voltage hysteresis 
+comes from mechanical stress and phase tr ansitions inside active electrode particles. The multi -RC 
+Thévenin model assumes a single unique OCV curve and misses it. 
+The ESC model adds a hysteresis element in series with OCV(𝑧), 𝑅0 and the 𝑅𝑗 ∥𝐶𝑗 branches: 
+• “Enhanced”: it represents both dynamic hysteresis (𝑀 ℎ[𝑘]) and instantaneous hysteresis (𝑀0 𝑠[𝑘]). 
+• “Self-correcting”: asymptotic steady-state accuracy is guaranteed. At rest ( 𝑖[𝑘]→0) the terminal 
+voltage converges exactly to OCV plus hysteresis. Under constant current it converges to OCV plus 
+hysteresis minus 𝑖∑𝑅, where ∑𝑅 is the sum of the series resistances (𝑅0 and all 𝑅𝑗). 
+4.2.1 Hysteresis decay factor and states 
+Unlike diffusion voltages, which decay with time, dynamic hysteresis changes only as charge passes 
+through the cell, in proportion to |𝑖(𝑡)|. The dimensionless decay factor is: 
+ 𝐴𝐻[𝑘]=exp(−|𝜂[𝑘] 𝑖[𝑘] 𝛾 𝛥𝑡
+𝑄 |) (56) 
+Where 𝛾>0 is the hysteresis rate constant. The dynamic hysteresis state ℎ[𝑘]∈[−1,+1] updates as: 
+ ℎ[𝑘+1]=𝐴𝐻[𝑘] ℎ[𝑘]+(𝐴𝐻[𝑘]−1) sgn(𝑖[𝑘]) (57) 
+The instantaneous hysteresis state 𝑠[𝑘]∈{−1,+1} tracks the most recent direction of current flow: 
+ 𝑠[𝑘]={sgn(𝑖[𝑘]), |𝑖[𝑘]|>0
+𝑠[𝑘−1], 𝑖[𝑘]=0  (58) 
+4.3 ESC State-Space Equations 
+The state vector contains SOC, diffusion-branch resistor currents, and dynamic hysteresis: 
+ 𝐱[𝑘]=[ 𝑧[𝑘], 𝐢𝑅[𝑘]𝑇,  ℎ[𝑘] ]𝑇 (59) 
+The input vector is 
+ 𝐮[𝑘]=[ 𝑖[𝑘],  sgn(𝑖[𝑘]) ]𝑇 (60) 
+The state equation 𝐱[𝑘+1]=𝐀[𝑘] 𝐱[𝑘]+𝐁[𝑘] 𝐮[𝑘] in full block form is: 
+ 
+[
+𝑧[𝑘+1]
+𝐢𝑅[𝑘+1]
+ℎ[𝑘+1]
+] =[
+1 0 0
+0 𝐴RC 0
+0 0 𝐴𝐻[𝑘]
+][
+𝑧[𝑘]
+𝐢𝑅[𝑘]
+ℎ[𝑘]
+]
+ +
+[
+ 
+ 
+ −𝜂[𝑘] 𝛥𝑡
+𝑄 0
+𝐵RC 0
+0 𝐴𝐻[𝑘]−1]
+ 
+ 
+ 
+[ 𝑖[𝑘]
+sgn(𝑖[𝑘])]
+ (61) 
+The terminal voltage output is: 
+ 
+𝑣[𝑘] =OCV(𝑧[𝑘],𝑇[𝑘])+𝑀0 𝑠[𝑘]+𝑀 ℎ[𝑘]
+ −∑𝑅𝑗
+𝑁RC
+𝑗=1
+ 𝑖𝑅𝑗[𝑘]−𝑅0 𝑖[𝑘]  (62) 
+With the memory state 𝑠[𝑘] added, the whole model is a compact nonlinear state-space system: 
+ 𝐱[𝑘+1]=𝐀[𝑘] 𝐱[𝑘]+𝐁[𝑘] 𝐮[𝑘],  𝑣[𝑘]=𝑓(𝐱[𝑘],𝐮[𝑘]) (63) 
+All parameters (𝜂[𝑘], 𝑄, 𝛾, 𝑅0, 𝑅𝑗, 𝐶𝑗, 𝑀0, 𝑀) must be non-negative. \n===== PAGE 12 =====\n11 
+5 Part II: Supercapacitor Model 
+5.1 Core Physics & Series RC Model 
+For system-level energy management strategies, such as buffering regenerative braking pulses, a single 
+capacitor with an equivalent series resistance (ESR) provides accurate initial pulse-energy, voltage, and 
+loss estimates. This baseline model uses a charging current convention, where 𝑖>0 represents charging 
+into the positive terminal. 
+• Charge and Current: The total stored charge is directly proportional to the internal capacitor voltage 
+(𝑣𝑐), assuming a constant capacitance (𝐶). 
+ 
+𝑞 =𝐶 𝑣𝑐
+𝑖 =𝐶 𝑑𝑣𝑐
+𝑑𝑡
+ (64) 
+• Terminal Voltage & ESR Loss: The measured terminal voltage (𝑣𝑡) differs from the internal voltage 
+due to the instantaneous ohmic drop across the equivalent series resistance (𝑅𝑠). 
+ 𝑣𝑡 =𝑣𝑐+𝑅𝑠 𝑖
+𝑃ESR =𝑖2𝑅𝑠
+ (65) 
+• Energy Metrics: Total stored energy is a function of the internal voltage, while the usable energy 
+depends on the upper and lower operational voltage thresholds. 
+ 𝐸(𝑣𝑐) =1
+2 𝐶 𝑣𝑐2
+𝐸usable =1
+2 𝐶(𝑉max2 −𝑉min
+2 )
+ (66) 
+• State-Space Representation: A simplified dynamic representation using the internal voltage as the 
+state variable (𝑥=𝑣𝑐), terminal current as the input (𝑢=𝑖), and terminal voltage as the output (𝑦=
+𝑣𝑡). It includes a parallel leakage resistance (𝑅𝐿) to model open-circuit self-discharge. 
+ 𝑥̇ =− 1
+𝑅𝐿𝐶 𝑥+1
+𝐶 𝑢
+𝑦 =𝑥+𝑅𝑠 𝑢
+ (67) 
+5.2 Sizing and Bank Scaling 
+When assembling individual cells into a high -voltage module, the equivalent parameters scale based on 
+the number of series (𝑁𝑠) and parallel (𝑁𝑝) connections. 
+Bank Parameter Scaling: 
+ 
+𝐶bank =𝑁𝑝
+𝑁𝑠
+ 𝐶cell
+𝑅bank = 𝑁𝑠
+𝑁𝑝
+ 𝑅cell
+ (68) 
+• Sizing Bound:  The minimum required bank capacitance needed to fully absorb a specific 
+regenerative energy pulse (𝐸store,req). This calculation explicitly accounts for the available headroom 
+above the pre-event starting voltage (𝑉start). 
+ 𝐶bank≥
+2 𝐸store,req
+𝑉max2 −𝑉start
+2  (69) \n===== PAGE 13 =====\n12 
+• State of Energy (SoESC): A normalized metric indicating the fraction of usable energy remaining 
+within the operational voltage window. 
+ SoESC= 𝑉𝑐2−𝑉min
+2
+𝑉max2 −𝑉min
+2  (70) 
+References: 
+[1] Imperix, “Rotor Field-Oriented Control (RFOC) of an Induction Machine,” Technical Note TN139, Mar. 
+28, 2024, doi: 10.66800/0139. 
+[2] Imperix, “Space Vector Modulation (SVM),” Technical Note TN145, Aug. 9, 2021, doi: 10.66800/0145. 
+[3] T. Sutikno, R. A. Aprilianto, and H. S. Purnama, “Application of non -isolated bidirectional DC–DC 
+converters for renewable and sustainable energy systems: A review,” Clean Energy, vol. 7, no. 2, pp. 293–
+311, 2023, doi: 10.1093/ce/zkac070. 
+[4] M. Kermani, E. Shirdare, S. Abbasi, G. Parise, and L. Martirano, “Elevator regenerative energy 
+applications with ultracapacitor and battery energy storage systems in complex buildings,” Energies, vol. 
+14, no. 11, Art. no. 3259, 2021, doi: 10.3390/en14113259. 
+[5] N. Jabbour and C. Mademlis, “Supercapacitor -based energy recovery system with improved power 
+control and energy management for elevator applications,” IEEE Transactions on Power Electronics, vol. 
+32, no. 12, pp. 9389–9399, 2017, doi: 10.1109/TPEL.2017.2655119. 
+[6] M. Makar, L. Pravica, and M. Kutija, “Super -capacitor-based energy storage in elevators to improve 
+energy efficiency of buildings,” Applied Sciences , vol. 12, no. 14, Art. no. 7184, 2022, doi: 
+10.3390/app12147184. 
+[7] S. D. Sudhoff, “Induction Machines,” Purdue University, Electrical Engineering Course Notes. 
+[8] MathWorks, “Induction Motor – Three-Phase Induction Motor,” Motor Control Blockset 
+Documentation. 
+[9] P. Nayak, “How Using Bi -directional DC/DC Converters for an Elevator Automatic Rescue Device 
+Improves Efficiency and Reduces Cost,” Texas Instruments, Technical Article SSZT421, 2019. 
+[10] Z. Tian, H. He, and Y. Zhou, “Modeling and numerical computation of the longitudinal non -linear 
+dynamics of high -speed elevators,” Applied Sciences , vol. 14, no. 5, Art. no. 1821, 2024, doi: 
+10.3390/app14051821. 
+[11] G. L. Plett, Battery Management Systems, Volume I: Battery Modeling. Boston, MA, USA: Artech House, 
+2015. 
+[12] G. L. Plett, Battery Management Systems, Volume II: Equivalent -Circuit Methods. Boston, MA, USA: 
+Artech House, 2015. 
+[13] G. L. Plett, Battery Management Systems, Volume III: Physics-Based Methods. Boston, MA, USA: Artech 
+House, 2024. 
+[14] T. Tukia, S. Uimonen, M.-L. Siikonen, H. Hakala, and M. Lehtonen, “A study for improving the energy 
+efficiency of lifts with adjustable counterweighting,” Building Services Engineering Research and 
+Technology, vol. 38, no. 4, pp. 421–435, 2017, doi: 10.1177/0143624417697773. 
+[15] Yaskawa Electric Corporation, L1000E AC Drive Technical Manual for Elevator Applications , 2016. 
+[Online]. Available: https://www.yaskawa.com/downloads/search-
+index/details?docnum=SIEPYAIL1E01&showType=details 

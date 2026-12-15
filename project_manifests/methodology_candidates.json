@@ -1,0 +1,870 @@
+{
+  "stage": "stage2h_methodology_survey",
+  "scope": "general_methodology",
+  "source_file": "project_sources/Math Model/Braking_Bad_Methodology & Problem Formulation.pdf",
+  "sha256": "29066c67d96d94e5731065b088f0059bed221ef94e28babb0e8e19ae266e5385",
+  "extraction_method": "pypdf text layer",
+  "review_status": "unreviewed",
+  "disclaimer": "Unreviewed general-methodology survey candidates only. Kept strictly separate from G-180 T3 case study; nothing written to Data Contract V1.1 or SourceCatalog; nothing promoted.",
+  "page_map": [
+    {
+      "pdf_page": 1,
+      "printed_page": "none",
+      "section": "Cover / Page 1 (no text layer)",
+      "content_type": "no usable text layer (0 chars; skipped, no OCR)"
+    },
+    {
+      "pdf_page": 2,
+      "printed_page": "1",
+      "section": "1. Elevator Dynamics & Kinematic Modeling (1.1, 1.2, 1.2.1–1.2.2)",
+      "content_type": "nomenclature table (Table 1), prose, kinematic equations (1)–(4)"
+    },
+    {
+      "pdf_page": 3,
+      "printed_page": "2",
+      "section": "1.2.3; 1.3 Static Force; 1.4 Unified Motor Torque Model (1.4.1–1.4.4)",
+      "content_type": "kinematic/force/inertia/torque/power equations (5)–(13), sign conventions"
+    },
+    {
+      "pdf_page": 4,
+      "printed_page": "3",
+      "section": "1.4.5 Efficiency; 1.5 Motor Power; 2. Regenerative Braking (2.1)",
+      "content_type": "efficiency/power equations (14)–(16), induction motor d-q equations (17)–(20)"
+    },
+    {
+      "pdf_page": 5,
+      "printed_page": "4",
+      "section": "2.1 (cont. IFOC & gearbox); 2.2 Inverter Mathematical Model",
+      "content_type": "IFOC/gearbox/dynamics equations (21)–(24), Figure 1 caption, VSI equations (25)–(26)"
+    },
+    {
+      "pdf_page": 6,
+      "printed_page": "5",
+      "section": "2.2 (cont. SVPWM & Clarke-Park); 2.3 Bidirectional DC-DC Converter",
+      "content_type": "SVPWM/Clarke-Park/AC-DC equations (27)–(29), converter equations (30)–(32)"
+    },
+    {
+      "pdf_page": 7,
+      "printed_page": "6",
+      "section": "2.4 Power Flow & Efficiency Relations; 2.5 Nomenclature",
+      "content_type": "Figure 2 caption, efficiency equations (33)–(35), nomenclature table (Table 2, start)"
+    },
+    {
+      "pdf_page": 8,
+      "printed_page": "7",
+      "section": "2.5 (cont.); 3. Regenerative Braking Power & Energy (3.1–3.3)",
+      "content_type": "nomenclature table (Table 2, cont.), regeneration condition/power/energy equations (36)–(43)"
+    },
+    {
+      "pdf_page": 9,
+      "printed_page": "8",
+      "section": "3.3 (cont.); 3.4 Drive Limits & Losses; 3.5 Braking Torque; 4. ESC Cell Model (4.1, 4.1.1)",
+      "content_type": "limit/loss/braking equations (44)–(47), ESC intro & SOC equation (48)"
+    },
+    {
+      "pdf_page": 10,
+      "printed_page": "9",
+      "section": "4.1.1 (cont.); 4.1.2 OCV & Ohmic Drop; 4.1.3 Diffusion Polarization",
+      "content_type": "Coulombic/OCV/Warburg/RC-branch equations (49)–(55)"
+    },
+    {
+      "pdf_page": 11,
+      "printed_page": "10",
+      "section": "4.2 Hysteresis (4.2.1); 4.3 ESC State-Space Equations",
+      "content_type": "hysteresis & state-space equations (56)–(63)"
+    },
+    {
+      "pdf_page": 12,
+      "printed_page": "11",
+      "section": "5. Part II: Supercapacitor Model (5.1 Core Physics; 5.2 Sizing)",
+      "content_type": "series-RC, energy, state-space, and bank-scaling equations (64)–(69)"
+    },
+    {
+      "pdf_page": 13,
+      "printed_page": "12",
+      "section": "5.2 (cont. SoESC); References",
+      "content_type": "SoE equation (70), bibliography [1]–[15]"
+    }
+  ],
+  "symbols": [
+    {
+      "symbol": "𝑀𝑐",
+      "definition_raw": "Mass of the empty cabin",
+      "unit_raw": "kg",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑚",
+      "definition_raw": "Passenger/payload mass in the cabin",
+      "unit_raw": "kg",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑚rated",
+      "definition_raw": "Rated (nominal) load",
+      "unit_raw": "kg",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑀cab",
+      "definition_raw": "Total cabin mass (cabin + payload)",
+      "unit_raw": "kg",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑀cw",
+      "definition_raw": "Counterweight mass",
+      "unit_raw": "kg",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑔",
+      "definition_raw": "Gravitational acceleration (9.81)",
+      "unit_raw": "m/s²",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑎max",
+      "definition_raw": "Maximum acceleration/deceleration magnitude",
+      "unit_raw": "m/s²",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑣max",
+      "definition_raw": "Rated (maximum) cabin speed",
+      "unit_raw": "m/s",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑅",
+      "definition_raw": "Traction sheave radius",
+      "unit_raw": "m",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑖",
+      "definition_raw": "Gear ratio (motor speed / sheave speed)",
+      "unit_raw": "–",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝜂𝑚",
+      "definition_raw": "Mechanical efficiency of the drive train",
+      "unit_raw": "–",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝐽rotor",
+      "definition_raw": "Motor rotor inertia",
+      "unit_raw": "kg·m²",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝐽sheave",
+      "definition_raw": "Traction sheave inertia",
+      "unit_raw": "kg·m²",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝐽eq",
+      "definition_raw": "Total equivalent inertia referred to the motor shaft",
+      "unit_raw": "kg·m²",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑠",
+      "definition_raw": "Direction indicator: +1 upward, −1 downward",
+      "unit_raw": "–",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑇ideal",
+      "definition_raw": "Ideal (lossless) shaft torque",
+      "unit_raw": "N·m",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑃ideal",
+      "definition_raw": "Ideal (lossless) shaft power",
+      "unit_raw": "W",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑇𝑚",
+      "definition_raw": "Motor torque",
+      "unit_raw": "N·m",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝜔𝑚",
+      "definition_raw": "Motor angular speed",
+      "unit_raw": "rad/s",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑃𝑚",
+      "definition_raw": "Motor mechanical power",
+      "unit_raw": "W",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "location": "Table 1",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑣𝑑𝑠, 𝑣𝑞𝑠",
+      "definition_raw": "Stator d-q voltages",
+      "unit_raw": "V",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑖𝑑𝑠, 𝑖𝑞𝑠",
+      "definition_raw": "Stator d-q currents",
+      "unit_raw": "A",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝜆𝑑𝑠, 𝜆𝑞𝑠",
+      "definition_raw": "Stator flux linkages",
+      "unit_raw": "Wb",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝜆′𝑑𝑟, 𝜆′𝑞𝑟",
+      "definition_raw": "Rotor flux linkages",
+      "unit_raw": "Wb",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑅𝑠, 𝑅′𝑟",
+      "definition_raw": "Stator / referred rotor resistance",
+      "unit_raw": "Ω",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝐿𝑠, 𝐿′𝑟, 𝐿𝑚",
+      "definition_raw": "Self / mutual inductance",
+      "unit_raw": "H",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝜔𝑒, 𝜔𝑟, 𝜔𝑠𝑙",
+      "definition_raw": "Electrical, rotor, slip speed",
+      "unit_raw": "rad/s",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑝",
+      "definition_raw": "Pole pairs",
+      "unit_raw": "-",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑇𝑒, 𝑇𝐿,𝑚",
+      "definition_raw": "Electromagnetic / motor-side load torque",
+      "unit_raw": "N·m",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝐽𝑒𝑞, 𝐵𝑚",
+      "definition_raw": "Equivalent inertia / viscous coefficient",
+      "unit_raw": "not stated in Table 2",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑖𝑔, 𝜂𝑔",
+      "definition_raw": "Gear ratio / efficiency",
+      "unit_raw": "-",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑇𝑠ℎ, 𝜔𝑠",
+      "definition_raw": "Sheave torque (N·m) / speed (rad/s)",
+      "unit_raw": "N·m / rad/s",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑅𝑠ℎ, 𝐽𝑠",
+      "definition_raw": "Radius (m) / inertia (kg·m²)",
+      "unit_raw": "m / kg·m²",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝛼𝑠, 𝛼𝑚",
+      "definition_raw": "Sheave / motor angular acceleration",
+      "unit_raw": "rad/s²",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑇𝑐𝑎𝑟, 𝑇𝑐𝑤",
+      "definition_raw": "Car / counterweight rope tension",
+      "unit_raw": "N",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑃𝑎𝑐, 𝑃𝑠ℎ",
+      "definition_raw": "AC / sheave power",
+      "unit_raw": "W",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑆𝑎, 𝑆𝑏, 𝑆𝑐",
+      "definition_raw": "Upper-switch states",
+      "unit_raw": "-",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑎",
+      "definition_raw": "Space-vector operator, e^(j2π/3)",
+      "unit_raw": "not stated",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑈𝑑𝑐, 𝐼𝑖𝑛𝑣",
+      "definition_raw": "DC-link voltage (V) / inverter current (A)",
+      "unit_raw": "V / A",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑣𝑎𝑛, 𝑣𝑏𝑛, 𝑣𝑐𝑛",
+      "definition_raw": "VSI phase-to-neutral voltages",
+      "unit_raw": "V",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑇𝑠, 𝑇1, 𝑇2, 𝑇0",
+      "definition_raw": "PWM period / vector dwell times",
+      "unit_raw": "s",
+      "pdf_page": 8,
+      "printed_page": "7",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝜃𝑒, 𝐯ref",
+      "definition_raw": "Electrical angle / reference vector",
+      "unit_raw": "not stated in Table 2",
+      "pdf_page": 8,
+      "printed_page": "7",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝐿, 𝑅𝐿, 𝑖𝐿",
+      "definition_raw": "Converter inductance / resistance / current",
+      "unit_raw": "not stated in Table 2",
+      "pdf_page": 8,
+      "printed_page": "7",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑑",
+      "definition_raw": "Upper-switch duty ratio",
+      "unit_raw": "-",
+      "pdf_page": 8,
+      "printed_page": "7",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝐶𝑑𝑐, 𝐼𝑠𝑟𝑐",
+      "definition_raw": "Capacitance (F) / source current (A)",
+      "unit_raw": "F / A",
+      "pdf_page": 8,
+      "printed_page": "7",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝐼𝑐𝑜𝑛𝑣, 𝑈𝑠𝑡𝑜𝑟𝑎𝑔𝑒",
+      "definition_raw": "Converter current (A) / storage voltage (V)",
+      "unit_raw": "A / V",
+      "pdf_page": 8,
+      "printed_page": "7",
+      "location": "Table 2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑃regen",
+      "definition_raw": "Recovered electrical power",
+      "unit_raw": "W",
+      "pdf_page": 8,
+      "printed_page": "7",
+      "location": "Section 3.2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝜂regen",
+      "definition_raw": "Generating efficiency for the motor and inverter (0–1; commonly 0.6–0.85)",
+      "unit_raw": "–",
+      "pdf_page": 8,
+      "printed_page": "7",
+      "location": "Section 3.2",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝐸regen",
+      "definition_raw": "Regenerated energy per trip",
+      "unit_raw": "J (divide by 3.6×10⁶ for kWh)",
+      "pdf_page": 8,
+      "printed_page": "7",
+      "location": "Section 3.3",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝑧(𝑡), 𝑄",
+      "definition_raw": "Battery SOC fraction in [0,1] / total cell capacity",
+      "unit_raw": "fraction / Ah or C",
+      "pdf_page": 9,
+      "printed_page": "8",
+      "location": "Section 4",
+      "review_status": "unreviewed"
+    },
+    {
+      "symbol": "𝐶, 𝑅𝑠, 𝑅𝐿, SoESC",
+      "definition_raw": "Supercapacitor capacitance, ESR, leakage resistance, normalized State of Energy",
+      "unit_raw": "not stated inline",
+      "pdf_page": 12,
+      "printed_page": "11",
+      "location": "Section 5",
+      "review_status": "unreviewed"
+    }
+  ],
+  "equations": [
+    {
+      "topic": "kinematics",
+      "equation_id": "Eq. (1)-(2)",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "raw_text": "a(t) = +a_max; v(t) = a_max * t (0 <= t < t1)",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "kinematics",
+      "equation_id": "Eq. (3)-(4)",
+      "pdf_page": 2,
+      "printed_page": "1",
+      "raw_text": "a(t) = 0; v(t) = v_max (t1 <= t < t2)",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "kinematics",
+      "equation_id": "Eq. (5)-(6)",
+      "pdf_page": 3,
+      "printed_page": "2",
+      "raw_text": "a(t) = -a_max; v(t) = v_max - a_max*(t - t2) (t2 <= t <= t3)",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "kinematics",
+      "equation_id": "Eq. (12)",
+      "pdf_page": 3,
+      "printed_page": "2",
+      "raw_text": "omega_m(t) = |v(t)| * i / R",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "kinematics",
+      "equation_id": "Eq. (47)",
+      "pdf_page": 9,
+      "printed_page": "8",
+      "raw_text": "v = r * omega_m; a = r * alpha",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "mechanical load",
+      "equation_id": "Eq. (7)-(9)",
+      "pdf_page": 3,
+      "printed_page": "2",
+      "raw_text": "M_cab = M_c + m; M_cw = M_c + 0.5*m_rated; Delta_F = (M_cab - M_cw)*g",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "mechanical load",
+      "equation_id": "Eq. (10)",
+      "pdf_page": 3,
+      "printed_page": "2",
+      "raw_text": "J_eq = J_rotor + J_sheave/i^2 + (M_cab + M_cw)*(R/i)^2",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "mechanical load",
+      "equation_id": "Eq. (11)",
+      "pdf_page": 3,
+      "printed_page": "2",
+      "raw_text": "T_ideal(t) = s*Delta_F*R/i + J_eq*a(t)*i/R",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "mechanical load",
+      "equation_id": "Eq. (13)",
+      "pdf_page": 3,
+      "printed_page": "2",
+      "raw_text": "P_ideal(t) = T_ideal(t) * omega_m(t)",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "mechanical load",
+      "equation_id": "Eq. (22)",
+      "pdf_page": 5,
+      "printed_page": "4",
+      "raw_text": "T_sh = (T_car - T_cw)*R_sh + J_s*alpha_s; omega_m = i_g*omega_s; alpha_m = i_g*alpha_s",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "mechanical load",
+      "equation_id": "Eq. (24)",
+      "pdf_page": 5,
+      "printed_page": "4",
+      "raw_text": "J_eq * d(omega_m)/dt = T_e - T_{L,m} - B_m*omega_m",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "mechanical load",
+      "equation_id": "Eq. (36)-(39)",
+      "pdf_page": 8,
+      "printed_page": "7",
+      "raw_text": "m_car = m_c + m_p; Delta_m = m_car - m_w; F_g = -Delta_m*g; F_g * v > 0",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "mechanical load",
+      "equation_id": "Eq. (46)",
+      "pdf_page": 9,
+      "printed_page": "8",
+      "raw_text": "Sigma_T = J_eq * alpha; alpha = (omega_f - omega_i) / t_d",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "efficiency",
+      "equation_id": "Eq. (14)-(15)",
+      "pdf_page": 4,
+      "printed_page": "3",
+      "raw_text": "T_m(t) = T_ideal(t)/eta_m (P_ideal >= 0); T_m(t) = T_ideal(t)*eta_m (P_ideal < 0)",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "efficiency",
+      "equation_id": "Eq. (23)",
+      "pdf_page": 5,
+      "printed_page": "4",
+      "raw_text": "|T_{L,m}| = |T_sh|/(i_g*eta_g) (P_sh > 0); |T_{L,m}| = eta_g*|T_sh|/i_g (P_sh < 0)",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "efficiency",
+      "equation_id": "Eq. (33)-(35)",
+      "pdf_page": 7,
+      "printed_page": "6",
+      "raw_text": "eta_m = P_mech,out/P_elec,in; eta_inv = P_AC/P_DC; eta_dc-dc = P_out/P_in",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "efficiency",
+      "equation_id": "Inline (Sec 3.4)",
+      "pdf_page": 9,
+      "printed_page": "8",
+      "raw_text": "eta_overall = eta_motor * eta_inverter * eta_storage",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "motor/drive",
+      "equation_id": "Eq. (16)",
+      "pdf_page": 4,
+      "printed_page": "3",
+      "raw_text": "P_m(t) = T_m(t) * omega_m(t)",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "motor/drive",
+      "equation_id": "Eq. (17)-(21)",
+      "pdf_page": 4,
+      "printed_page": "3",
+      "raw_text": "Geared induction motor d-q stator/rotor voltage, flux, torque T_e, and IFOC slip (p4-5)",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "motor/drive",
+      "equation_id": "Eq. (25)-(29)",
+      "pdf_page": 5,
+      "printed_page": "4",
+      "raw_text": "Two-level VSI phase voltages, space vector, SVPWM dwell times, Clarke-Park, P_ac = U_dc * I_inv (p5-6)",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "motor/drive",
+      "equation_id": "Eq. (30)-(32)",
+      "pdf_page": 6,
+      "printed_page": "5",
+      "raw_text": "Bidirectional buck-boost converter L*di_L/dt = d*U_dc - U_storage - R_L*i_L; C_dc*dU_dc/dt = I_src - I_inv - d*i_L; I_conv = d*i_L; d0 = U_storage/U_dc",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "regeneration",
+      "equation_id": "Eq. (40)-(41)",
+      "pdf_page": 8,
+      "printed_page": "7",
+      "raw_text": "P_mech = T*omega or F*v; P_regen = eta_regen * max(0, -P_mech)",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "regeneration",
+      "equation_id": "Eq. (42)-(43)",
+      "pdf_page": 8,
+      "printed_page": "7",
+      "raw_text": "E_regen = integral(P_regen(t) dt); E_regen approx eta_regen * Delta_m * g * v * t_c = eta_regen * Delta_m * g * h",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "regeneration",
+      "equation_id": "Eq. (44)-(45)",
+      "pdf_page": 9,
+      "printed_page": "8",
+      "raw_text": "P_available = min(P_motor,max, P_drive,max, P_storage,max); P_actual <= P_available; P_loss = P_generated - P_actual",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "braking resistor",
+      "equation_id": "Prose only (Sec 1.5)",
+      "pdf_page": 4,
+      "printed_page": "3",
+      "raw_text": "NOT FOUND as equation; Sec. 1.5 prose notes regenerated energy is 'either fed back to the grid or dissipated in a braking resistor'.",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "storage",
+      "equation_id": "Eq. (48)-(55)",
+      "pdf_page": 9,
+      "printed_page": "8",
+      "raw_text": "ESC battery SOC Coulomb counting, Coulombic efficiency, OCV-R0 drop, Warburg/RC diffusion branches (p9-10)",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "storage",
+      "equation_id": "Eq. (56)-(63)",
+      "pdf_page": 11,
+      "printed_page": "10",
+      "raw_text": "ESC dynamic & instantaneous hysteresis and discrete state-space model (p11)",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "storage",
+      "equation_id": "Eq. (64)-(70)",
+      "pdf_page": 12,
+      "printed_page": "11",
+      "raw_text": "Supercapacitor series-RC, ESR loss, usable energy 0.5*C*(Vmax^2-Vmin^2), state-space, bank scaling, sizing bound, SoESC (p12-13)",
+      "review_status": "unreviewed"
+    }
+  ],
+  "statements": [
+    {
+      "topic": "Counterweight / balance convention (50%)",
+      "pages": "PDF p3 (printed p2)",
+      "excerpt_or_status": "\"The counterweight therefore balances the cabin at 50 % of rated load\" (11 words; Eq. 8: `M_cw = M_c + 0.5 m_rated`).",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "Roping ratio treatment",
+      "pages": "NOT FOUND",
+      "excerpt_or_status": "No 1:1 or 2:1 roping ratio appears anywhere; uses gear ratio `i`/`i_g` and sheave radius `R`/`r` directly (PDF pp. 2–5, 9).",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "Sign convention for regenerative power",
+      "pages": "PDF p4, p6, p8",
+      "excerpt_or_status": "\"P_m(t)<0 — generator (regenerative) mode: the system returns energy\" (p4); \"I_inv<0 denotes regenerative power returned... to the DC link.\" (p6); \"P_mech<0 means the load drives the motor.\" (p8).",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "System boundary for energy",
+      "pages": "PDF p6, p8, p9",
+      "excerpt_or_status": "\"P_regen is recovered electrical power (W). η_regen is generating efficiency for the motor and inverter\" (p8); converter notes \"internal storage dynamics are outside this model\" (p6); no explicit utility-meter boundary.",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "Efficiency treatment",
+      "pages": "PDF p4, p5, p7, p8, p9",
+      "excerpt_or_status": "Directional mechanical efficiency `1/η_m` vs `*η_m` (Eqs. 14–15, p4) and `η_g` (Eq. 23, p5); separate `η_m, η_inv, η_dc-dc` (p7); `η_regen` \"commonly 0.6–0.85\" (p8); `η_overall = η_motor η_inverter η_storage` (p9).",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "Friction",
+      "pages": "PDF p5, p9",
+      "excerpt_or_status": "Viscous damping `−B_m ω_m` in Eq. (24) (p5); prose mentions \"mechanical friction\" in Sec. 3.4–3.5 (p9); no separate guide/Coulomb friction equation.",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "Rotational inertia",
+      "pages": "PDF p3, p5, p9",
+      "excerpt_or_status": "\"Equivalent motor-shaft inertia includes rotating components and the reflected cabin and counterweight masses.\" (13 words, p3; Eq. 10 includes `J_rotor` and `J_sheave`; Eq. 22 includes `J_s`).",
+      "review_status": "unreviewed"
+    },
+    {
+      "topic": "Accel/decel phases netted or separate",
+      "pages": "PDF p8",
+      "excerpt_or_status": "Evaluated instantaneously with clipping (`P_regen = η_regen max(0, −P_mech)` integrated in Eq. 42) — NOT netted: \"The max() term excludes motoring power.\" (6 words, p8).",
+      "review_status": "unreviewed"
+    }
+  ],
+  "ambiguous_items": [
+    {
+      "id": "amb-p01-no-text",
+      "pdf_page": 1,
+      "printed_page": "none",
+      "description": "Page 1 has 0 extractable characters (cover/graphic without text layer); skipped without OCR."
+    },
+    {
+      "id": "amb-p04-missing-eqs",
+      "pdf_page": 4,
+      "printed_page": "3",
+      "description": "Two display equations in Sec. 1.5 after 'Eqs. (11) and (14) give:' and 'Eq. (15) applies; the system operates in generator mode:' are absent from the pypdf text layer."
+    },
+    {
+      "id": "amb-p05-eq24-sign",
+      "pdf_page": 5,
+      "printed_page": "4",
+      "description": "Eq. (23) gives only magnitude `|T_{L,m}|` while Eq. (24) `J_eq d(omega_m)/dt = T_e - T_{L,m} - B_m*omega_m` requires signed `T_{L,m}`."
+    },
+    {
+      "id": "amb-p07-08-table2-units",
+      "pdf_page": 7,
+      "printed_page": "6–7",
+      "description": "Table 2 omits explicit units for `J_eq, B_m`, `a`, `theta_e, v_ref`, and `L, R_L, i_L`."
+    },
+    {
+      "id": "amb-p08-eq43-sign",
+      "pdf_page": 8,
+      "printed_page": "7",
+      "description": "Eq. (43) `E_regen approx eta_regen * Delta_m * g * v * t_c = eta_regen * Delta_m * g * h` omits direction sign `s` and `max(0, .)`."
+    },
+    {
+      "id": "amb-p09-dup-para",
+      "pdf_page": 9,
+      "printed_page": "8",
+      "description": "Paragraph 'P_regen is recovered electrical power (W)...' at bottom of Sec. 3.5 is duplicated verbatim from Sec. 3.2 (p8)."
+    },
+    {
+      "id": "amb-p10-racing-stray",
+      "pdf_page": 10,
+      "printed_page": "9",
+      "description": "Sec. 4.1.3 states 'A second-order (2RC) model is typical for racing:' — apparent copy-paste artifact from automotive literature."
+    }
+  ]
+}

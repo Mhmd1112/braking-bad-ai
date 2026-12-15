@@ -1,0 +1,79 @@
+\n===== PAGE 1 =====\nProblem Definition – Elevator Regenerative Energy 
+Recovery 
+The rapid growth of urbanization has increased the importance of improving energy efficiency in 
+cities and buildings. Urban areas account for approximately 60–80% of global energy 
+consumption, while buildings in the residential and tertiary sectors account for around 36% of 
+global energy consumption. Although cities occupy a relatively small portion of the Earth's land 
+area, the concentration of buildings, infrastructure, and human activities makes them major 
+centers of energy demand. Therefore, improving the energy efficiency of buildings represents an 
+important approach toward achieving the United Nations Sustainable Development Goals 
+(SDGs), particularly SDG 7 (Affordable and Clean Energy), SDG 11 (Sustainable Cities and 
+Communities), and SDG 13 (Climate Action) [1]. 
+In response to the increasing demand for energy efficiency and the need to reduce environmental 
+impacts, the concepts of Zero Energy Buildings (ZEBs) and Positive Energy Buildings (PEBs) 
+have emerged. A Zero Energy Building aims to minimize its energy demand through energy-
+efficient systems and compensate for the remaining demand through renewable or recovered 
+energy, while a Positive Energy Building goes further by producing more energy than it consumes 
+over a defined period. These concepts emphasize not only reducing energy consumption but also 
+recovering, reusing, and generating energy within buildings. Consequently, improving the 
+efficiency of building services and recovering otherwise wasted energy can contribute to the 
+transition toward more sustainable and energy-efficient buildings [2]. 
+Energy consumption in commercial, residential, and administrative buildings is therefore an 
+important area for energy-efficiency improvements. While major systems such as heating, 
+ventilation, and air conditioning receive considerable attention, other continuously operating 
+electrical and electromechanical systems can also represent significant energy-saving 
+opportunities. Elevators are essential means of vertical transportation in residential, commercial, 
+administrative, and high-rise buildings, yet their energy-saving potential has received 
+comparatively less attention. Studies report that elevators typically account for approximately 2–
+10% of a building's total energy consumption. In high-rise buildings, this contribution can increase 
+to approximately 17–25%, while during peak operating periods elevators may account for up to 
+40% of the building's energy consumption. These values indicate that elevators can represent a 
+significant opportunity for improving building energy efficiency, particularly in buildings with high 
+elevator traffic [2]. 
+Elevator energy consumption is not limited to the electrical energy required to drive the motor. 
+During acceleration and motion, electrical energy is converted into mechanical energy, while 
+under certain operating conditions during deceleration or load-driven motion, the motor can \n===== PAGE 2 =====\noperate as a generator. In this regenerative mode, the mechanical energy of the elevator system 
+is converted back into electrical energy. In conventional elevator drive systems, this regenerated 
+energy may be dissipated through braking resistors as heat instead of being recovered and 
+utilized. Consequently, potentially useful energy is lost, while additional heat is generated within 
+the elevator system [2]. 
+This energy loss represents an opportunity for improving elevator efficiency and supporting the 
+objectives of ZEBs and PEBs. Regenerated energy can potentially be recovered and supplied to 
+useful loads, stored for later use, or returned to the electrical grid. Previous research has identified 
+regenerative energy as one of several measures for improving elevator efficiency, together with 
+reducing standby consumption, adopting more efficient motor technologies, improving elevator 
+dispatching, and using machine-room-less systems. Studies have reported that implementing 
+combinations of such energy-efficiency measures can achieve 40% or more energy savings. 
+Furthermore, research into net-zero-energy elevator concepts demonstrates the potential for 
+elevators to contribute not only to reducing energy consumption but also to local energy recovery 
+and generation [2]. 
+Experimental and simulation studies have also demonstrated the practical potential of 
+regenerative elevator systems. For example, research investigating regenerative braking energy 
+recovery in an elevator system in Hanoi, Vietnam, proposed replacing conventional diode 
+rectifiers with active rectifiers to feed regenerative braking energy back into the utility grid. Based 
+on measurements from the OCT5B building, the investigated system achieved energy savings of 
+up to 33%. This demonstrates that recovering regenerative braking energy can provide 
+measurable energy savings under suitable operating conditions [3]. 
+However, the amount of energy available for recovery is highly dependent on the actual operating 
+conditions of the elevator. Factors such as cabin load, counterweight, direction of travel, 
+acceleration, deceleration, speed, and number of trips determine when regenerative operation 
+occurs and how much mechanical energy can be converted into electrical energy. Furthermore, 
+the energy generated by the motor is not equal to the energy ultimately available for useful 
+applications because losses occur in the motor/generator, power electronics, protection circuitry, 
+and energy-storage system. 
+Therefore, the problem addressed in this project is the loss and underutilization of potentially 
+recoverable regenerative energy during elevator operation. The project focuses on an actual 
+elevator system and aims to investigate its operating cycle, identify the conditions under which 
+regenerative energy is generated, quantify the available regenerative energy, and develop a 
+system capable of regulating and storing the recovered energy. The recovered energy will then 
+be evaluated after conversion and storage losses to determine the practical potential of 
+regenerative energy recovery as a method for improving elevator energy efficiency, reducing 
+energy losses, and supporting the broader transition toward Zero Energy and Positive Energy 
+Buildings in alignment with the relevant Sustainable Development Goals. \n===== PAGE 3 =====\nReferences 
+[1] F. J. Zarco-Soto, I. M. Zarco-Soto, S. S. S. Ali, and P. J. Zarco-Periñán, "Energy consumption 
+in buildings: A compilation of current studies," Energy Reports, vol. 13, pp. 1293–1307, 2025. 
+[2] D. Vitanza, C. S. Caseres, and M. A. A. Cárdenas, "Supercapacitor-based energy storage in 
+elevators to improve energy efficiency," Applied Sciences, vol. 12, no. 14, p. 7184, 2022. 
+[3] T. H. T. A. An, "A regenerative braking energy recuperation from elevator with energy storage 
+system," International Journal of Power Electronics and Drive Systems (IJPEDS), vol. 12, no. 2, 
+pp. 811–821, Jun. 2021. 

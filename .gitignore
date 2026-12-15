@@ -1,0 +1,26 @@
+# Secrets and credentials (NEVER commit)
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+
+# Python bytecode, caches, and virtual environments
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Temporary helper/verification scripts and logs
+prep_*.py
+verify_*.py
+snapshot_*.py
+*.log
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

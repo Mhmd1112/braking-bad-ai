@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "description": "Source-backed and owner-approved (2026-12-14) defaults table for SIMPLE mode. Rows marked ASSUMPTION_NOT_VALIDATED in the workbook are temporary owner-approved assumptions for analytical estimation, never Measured or Datasheet Verified. Financial rows remain user-supplied.",
+  "rows": [
+    {
+      "id": "rated_load_kg_per_person",
+      "value": 75.0,
+      "low": 75.0,
+      "high": 75.0,
+      "unit": "kg/person",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #19 / سجل الافتراضات: وزن الراكب); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "empty_car_mass_ratio_to_payload",
+      "value": 1.4286,
+      "low": 1.4286,
+      "high": 1.5,
+      "unit": "ratio (mc/Q)",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #20-#21); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; derived from 8p (900.0/630.0=1.4286) and 4p (450.0/300.0=1.5); ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "balance_factor",
+      "value": 0.45,
+      "low": 0.4,
+      "high": 0.5,
+      "unit": "fraction (0-1)",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #22 / سجل الافتراضات: معامل الاتزان β); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "rated_speed_m_s",
+      "value": 0.8,
+      "low": 0.63,
+      "high": 0.8,
+      "unit": "m/s",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #23 / سجل الافتراضات: السرعة); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; 4p=0.63 m/s, 8p=0.8 m/s; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "accel_time_s",
+      "value": 2.5,
+      "low": 2.5,
+      "high": 2.5,
+      "unit": "s",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #24); final report.pdf (uploaded copy: Braking_Bad_Report.pdf; hash match not verified) ص22 (PDF ص23)، Table 2; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "floor_height_m",
+      "value": 3.3,
+      "low": 3.0,
+      "high": 3.6,
+      "unit": "m/floor",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #26 / سجل الافتراضات: ارتفاع الدور); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "average_trip_floors_fraction",
+      "value": null,
+      "low": null,
+      "high": null,
+      "unit": "fraction of total travel",
+      "source": "NEEDS_SOURCE (candidate: ISO 25745-2 average travel distance convention)",
+      "status": "NEEDS_SOURCE"
+    },
+    {
+      "id": "trips_per_day_low",
+      "value": 200.0,
+      "low": 100.0,
+      "high": 299.0,
+      "unit": "trips/day",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #9 / سجل الافتراضات: عدد الرحلات/يوم – قليل); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "trips_per_day_medium",
+      "value": 500.0,
+      "low": 300.0,
+      "high": 599.0,
+      "unit": "trips/day",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #10 / سجل الافتراضات: عدد الرحلات/يوم – متوسط); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "trips_per_day_high",
+      "value": 800.0,
+      "low": 600.0,
+      "high": 1000.0,
+      "unit": "trips/day",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #11 / سجل الافتراضات: عدد الرحلات/يوم – كبير); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "days_per_year",
+      "value": 365.0,
+      "low": 365.0,
+      "high": 365.0,
+      "unit": "days/year",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #13); final report.pdf (uploaded copy: Braking_Bad_Report.pdf; hash match not verified) ص21 و24 (PDF ص22 و25)، Table 1 و5; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "load_mix",
+      "value": [
+        {
+          "load_fraction": 0.0,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.0,
+          "direction": "down",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.25,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.25,
+          "direction": "down",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.45,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.45,
+          "direction": "down",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.75,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.75,
+          "direction": "down",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 1.0,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 1.0,
+          "direction": "down",
+          "weight": 0.1
+        }
+      ],
+      "low": [
+        {
+          "load_fraction": 0.0,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.0,
+          "direction": "down",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.25,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.25,
+          "direction": "down",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.45,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.45,
+          "direction": "down",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.75,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.75,
+          "direction": "down",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 1.0,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 1.0,
+          "direction": "down",
+          "weight": 0.1
+        }
+      ],
+      "high": [
+        {
+          "load_fraction": 0.0,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.0,
+          "direction": "down",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.25,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.25,
+          "direction": "down",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.45,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.45,
+          "direction": "down",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.75,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 0.75,
+          "direction": "down",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 1.0,
+          "direction": "up",
+          "weight": 0.1
+        },
+        {
+          "load_fraction": 1.0,
+          "direction": "down",
+          "weight": 0.1
+        }
+      ],
+      "unit": "list of {load_fraction, direction, weight}",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #14, #16, #17); final report.pdf (uploaded copy: Braking_Bad_Report.pdf; hash match not verified) ص22 (PDF ص23)، Table 2; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "shaft_efficiency",
+      "value": 0.85,
+      "low": 0.85,
+      "high": 0.85,
+      "unit": "dimensionless (0-1]",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #30 / سجل الافتراضات: كفاءة العمود); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; Catalogue 2024 p14 notes 'Values are supposed.'; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "regen_efficiency",
+      "value": 0.9,
+      "low": 0.85,
+      "high": 0.95,
+      "unit": "dimensionless (0-1]",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #31 / سجل الافتراضات: كفاءة التوليد); final report.pdf، Table 2/Fig. 3؛ النسخة المرفوعة باسم Braking_Bad_Report.pdf (تطابق الاسم/الـhash غير متحقق); ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "storage_charge_efficiency",
+      "value": 0.912,
+      "low": 0.912,
+      "high": 0.912,
+      "unit": "dimensionless (0-1]",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #33); حساب مشتق من Table 4 في التقرير; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "storage_discharge_efficiency",
+      "value": 0.912,
+      "low": 0.912,
+      "high": 0.912,
+      "unit": "dimensionless (0-1]",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #33); حساب مشتق من Table 4 في التقرير; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "gravity_m_s2",
+      "value": 9.81,
+      "low": 9.81,
+      "high": 9.81,
+      "unit": "m/s^2",
+      "source": "engineering/case_study/g180_t3_report_model.py & project_sources/Full Report/final report.pdf, PDF p23 (standard physical constant)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "lift_4p_rated_load_kg",
+      "value": 300.0,
+      "low": 300.0,
+      "high": 300.0,
+      "unit": "kg",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #20 / سجل الافتراضات: مصعد 4 أشخاص – الحمولة); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "lift_8p_rated_load_kg",
+      "value": 630.0,
+      "low": 630.0,
+      "high": 630.0,
+      "unit": "kg",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #20 / سجل الافتراضات: مصعد 8 أشخاص – الحمولة); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "lift_4p_empty_car_mass_kg",
+      "value": 450.0,
+      "low": 450.0,
+      "high": 450.0,
+      "unit": "kg",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #21 / سجل الافتراضات: مصعد 4 أشخاص – كتلة الكابينة); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "lift_8p_empty_car_mass_kg",
+      "value": 900.0,
+      "low": 900.0,
+      "high": 900.0,
+      "unit": "kg",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #21 / سجل الافتراضات: مصعد 8 أشخاص – كتلة الكابينة); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "lift_4p_rated_speed_m_s",
+      "value": 0.63,
+      "low": 0.63,
+      "high": 0.63,
+      "unit": "m/s",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #23 / سجل الافتراضات: مصعد 4 أشخاص – السرعة); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "lift_8p_rated_speed_m_s",
+      "value": 0.8,
+      "low": 0.8,
+      "high": 0.8,
+      "unit": "m/s",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #23 / سجل الافتراضات: مصعد 8 أشخاص – السرعة); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "decel_time_s",
+      "value": 2.5,
+      "low": 2.5,
+      "high": 2.5,
+      "unit": "s",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #25); final report.pdf (uploaded copy: Braking_Bad_Report.pdf; hash match not verified) ص22–23 (PDF ص23–24); (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "average_trip_distance_m",
+      "value": 10.0,
+      "low": 5.0,
+      "high": 20.0,
+      "unit": "m/trip",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #27 / سجل الافتراضات: مسافة الرحلة); افتراض تصميمي مؤقت للشات بوت (ليس من التقرير ولا معيارًا معتمدًا)؛ يُعرض للمستخدم بوضوح ويُطلب تأكيده.; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "dc_dc_efficiency",
+      "value": 0.95,
+      "low": 0.95,
+      "high": 0.95,
+      "unit": "dimensionless (0-1]",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #32 / سجل الافتراضات: كفاءة DC-DC); final report.pdf، Table 4؛ النسخة المرفوعة باسم Braking_Bad_Report.pdf (تطابق الاسم/الـhash غير متحقق); ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "battery_efficiency",
+      "value": 0.96,
+      "low": 0.96,
+      "high": 0.96,
+      "unit": "dimensionless (0-1]",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #32b / سجل الافتراضات: كفاءة البطارية); final report.pdf، Table 4؛ النسخة المرفوعة باسم Braking_Bad_Report.pdf (تطابق الاسم/الـhash غير متحقق); ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "peak_regen_power_kw_ref_630kg",
+      "value": 2.6,
+      "low": 2.6,
+      "high": 2.6,
+      "unit": "kW",
+      "source": "Chatbot_standard_values_questions_with_assumptions.xlsx (الأسئلة #35); final report.pdf، صفحات النتائج والحماية؛ النسخة المرفوعة باسم Braking_Bad_Report.pdf; ASSUMPTION_NOT_VALIDATED — owner-approved temporary assumption 2026-12-14; (owner approved 2026-12-14)",
+      "status": "APPROVED"
+    },
+    {
+      "id": "electricity_price_per_kwh",
+      "value": null,
+      "low": null,
+      "high": null,
+      "unit": "EGP/kWh",
+      "source": "User-supplied only (Chatbot_standard_values_questions_with_assumptions.xlsx الأسئلة #39: يلزم مصدر رسمي حديث للتعريفة حسب الشريحة/النشاط)",
+      "status": "NEEDS_SOURCE"
+    },
+    {
+      "id": "system_cost_capex",
+      "value": null,
+      "low": null,
+      "high": null,
+      "unit": "EGP",
+      "source": "User-supplied only (Chatbot_standard_values_questions_with_assumptions.xlsx الأسئلة #40: عرض سعر مورد/مقاول مؤرخ ومحدد النطاق)",
+      "status": "NEEDS_SOURCE"
+    },
+    {
+      "id": "annual_maintenance_cost",
+      "value": null,
+      "low": null,
+      "high": null,
+      "unit": "EGP/year",
+      "source": "User-supplied only (Chatbot_standard_values_questions_with_assumptions.xlsx الأسئلة #41: عقد صيانة/عرض مورد موثق)",
+      "status": "NEEDS_SOURCE"
+    },
+    {
+      "id": "system_lifetime_years",
+      "value": null,
+      "low": null,
+      "high": null,
+      "unit": "year",
+      "source": "User-supplied only (Chatbot_standard_values_questions_with_assumptions.xlsx الأسئلة #42: Datasheet وضمان البطارية والمحول والمكثف)",
+      "status": "NEEDS_SOURCE"
+    }
+  ]
+}

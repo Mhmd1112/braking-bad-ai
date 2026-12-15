@@ -1,0 +1,301 @@
+\n===== PAGE 1 =====\nResearch Day Project  |  Literature Review 
+Elevator Regenerative Braking Energy Recovery 
+Literature Review 
+Elevator vertical transportation systems represent a significant portion of electrical power demand in 
+modern multi-story buildings, drawing 3% to 15% of total building energy. During overhauling 
+operation—such as a heavily loaded cabin descending or an empty cabin ascending—kinetic and 
+potential energy is converted by the traction motor into regenerative electrical power. 
+Conventionally, this energy is dissipated as waste heat across dynamic braking resistor banks, 
+increasing thermal loads on building HVAC systems. Recent engineering research focuses on 
+capturing, converting, and storing this regenerative braking energy to improve overall building energy 
+efficiency. This literature review evaluates key power electronic topologies, motor drive 
+configurations, control strategies, and energy storage technologies, contextualizing these 
+advancements for the present project's investigation into electrical energy recovery and storage in 
+building microgrids. 
+[1] Sustainable Elevator Design Using Regenerative Energy Storage in Geared and Gearless 
+Machines 
+This study by Srinivasan and Arulvendhan (2025) evaluates regenerative energy recovery in 
+vertical transportation by comparing geared induction motor drives with gearless Permanent 
+Magnet Synchronous Motor (PMSM) drives. Conventional elevator braking dissipates 
+substantial electrical power as thermal waste across resistor banks, accounting for 3% to 10% 
+of building energy use. The authors proposed an active power recovery pipeline connecting a 
+battery energy storage system (BESS) to the drive DC-link via a bidirectional DC-DC converter. 
+Using MATLAB/Simulink modeling and empirical field validation, the study demonstrated that 
+gearless PMSM direct-drives eliminate worm gear friction losses, achieving a stable peak DC-
+link voltage of ~220 V compared to ~160 V for geared drives. Experimentally, the gearless 
+PMSM recovered 6.65 kW per operation cycle versus 0.68 kW for the geared system—an 
+~878% efficiency gain factor. The captured energy was successfully utilized for automatic 
+rescue device (ARD) emergency operation, auxiliary cabin loads, and peak power shaving. 
+[2] Energy Recovery Control in Elevators with Automatic Rescue Application 
+Dalala et al. (2021) investigated an Energy Recovery System (ERS) for elevator traction drives 
+designed to capture regenerative braking energy while providing emergency backup power 
+during grid blackouts. Buildings consume 20% to 40% of national energy in developed nations, 
+with elevators responsible for up to 15% of building electrical demand. The proposed system 
+employs a bidirectional DC/DC buck-boost converter interfaced with the motor drive DC-link 
+and controlled by an Energy Management System (EMS). Comparing energy storage media 
+under identical duty cycles, simulation results showed that supercapacitors outperformed 
+Lithium-ion batteries in peak RMS current shaving, reducing peak current by 77% under full 
+load (versus 15% for Li-ion) and 72% under 75% load (versus 28% for Li-ion). The EMS 
+continuously maintains a minimum State-of-Charge reserve (SOC ≥ 50%), ensuring sufficient 
+energy to drive the elevator cabin to the nearest landing and safely release passengers during \n===== PAGE 2 =====\nResearch Day Project  |  Literature Review 
+Elevator Regenerative Braking Energy Recovery 
+grid power outages while achieving up to 20% to 40% net energy savings during regular 
+operation. 
+[3] A Regenerative Braking Energy Recuperation from Elevator Operation in Building by Active 
+Rectifier 
+This paper investigates using an Active Rectifier (A-Reg) with Voltage Oriented Control (VOC) 
+to recover elevator regenerative braking energy and feed it back into the AC grid instead of 
+dissipating it as heat. The control system uses Clarke and Park transformations, a Phase-
+Locked Loop (PLL), and closed-loop controllers to maintain a unity power factor and regulate 
+the DC-link voltage. MATLAB/Simulink simulations of a 10-floor building with a 15 kW motor 
+demonstrated a 33% energy recovery ratio, recovering 15.8 Wh during full-load descent. The 
+system also maintained a stable DC-link voltage of 650 V, compared with fluctuations 
+between 620 and 800 V in conventional diode rectifiers. 
+[4] Supercapacitor-Based Energy Storage in Elevators for Improved Energy Efficiency 
+Makar et al. (2022) proposed a Supercapacitor-Based Elevator Energy Storage System (EESS) 
+to capture high-power regenerative braking bursts in building vertical transport. Elevators 
+contribute 2% to 10% of building energy consumption—rising to 25% in high-rise structures—
+where braking energy is traditionally wasted through dynamic resistors. The proposed 
+architecture connects a 300 V nominal supercapacitor bank (operating between 150 V and 
+300 V to extract 75% of stored energy) to the variable frequency drive (VFD) DC bus (500 V–
+800 V) via a bidirectional six-phase interleaved DC/DC converter. The interleaved converter 
+structure reduces output current ripple and switching losses while handling peak power up to 
+80% of nominal drive rating. Simulation results based on real-world field measurements 
+demonstrated energy savings of up to 52% during reference operating cycles and 
+approximately 35% under stochastic traffic conditions, while significantly shaving peak power 
+demand from the electrical grid. 
+[5] Elevator Regenerative Energy Applications with Ultracapacitor and Battery Energy Storage 
+Systems in Complex Buildings 
+This paper proposes a Hybrid Energy Storage System (HESS) combining batteries and 
+ultracapacitors to recover elevator braking energy. Using MATLAB/Simulink simulations and 
+an Indirect Field-Oriented Control (IFOC) strategy, the system stores regenerative energy 
+through bidirectional DC-DC converters. Ultracapacitors handle short power peaks, while 
+batteries supply common building loads, including lighting and heating systems. The results 
+show daily energy savings of approximately 15.2 kWh, with annual financial savings of about 
+€1,389 and a payback period of around six years. 
+  \n===== PAGE 3 =====\nResearch Day Project  |  Literature Review 
+Elevator Regenerative Braking Energy Recovery 
+[6] Optimization of Energy Consumption in Vertical Mobility Systems 
+Thebuwena et al. (2024) conducted a comprehensive technical and economic optimization of 
+vertical transportation systems in commercial high-rise buildings. Vertical mobility accounts 
+for 5% to 15% of building energy use—spiking to 40% during peak hours—while conventional 
+traffic controls cause severe congestion. Applied to a 32-story office tower in Colombo, Sri 
+Lanka, the authors implemented a multi-faceted upgrade combining elevator core 
+reconfiguration (zoning 6 to 8 passenger cars), Destination Management Systems (DMS), 
+gearless PMSM motors with VVVF drives, lightweight synthetic aramid ropes (4x lighter than 
+steel), and regenerative drives. The technical upgrades achieved a 36% to 40% reduction in 
+elevator energy consumption (~300 MWh/year saved), while traffic zoning improved average 
+waiting time by 20% (to 34.8 s) and achieved a 5-minute handling capacity of 12%. Financial 
+cost-benefit analysis proved that an incremental investment of $122,500 yielded 
+~$4,375/month in electricity savings, achieving full payback in 28 months (2.3 years). 
+[7] Regenerative Braking in Elevators with BESS 
+Ikhe et al. (2025) investigated a regenerative braking system for elevators integrated with a 
+Battery Energy Storage System (BESS) to recover energy that would otherwise be dissipated as 
+heat during braking. The proposed system uses a DC motor that operates as a generator 
+during regenerative conditions, such as downward motion with a heavy load or upward 
+motion with a light load. The recovered electrical energy is regulated through a bidirectional 
+DC-DC converter and stored in a 12 V, 7 Ah battery for later use in elevator operation or 
+auxiliary loads. An experimental prototype was developed using a pulley-based elevator 
+model, and the results showed an energy recovery efficiency of approximately 22–28%, with 
+energy savings of 18–25% per operating cycle compared with conventional braking. The study 
+demonstrates the feasibility of combining regenerative braking with BESS for improving 
+elevator energy efficiency and reducing dependence on the main power supply. 
+[8] ADAPTIVE AI scheduling of building HVAC to charge phase change thermal batteries with 
+elevator regenerative braking heat 
+Recent research has also investigated the utilization of regenerative braking energy from 
+elevators as part of building energy management strategies. Instead of dissipating the 
+recovered braking energy, the proposed approach converts and stores it as thermal energy in 
+phase-change thermal batteries for subsequent use in HVAC systems. This demonstrates the 
+potential of elevator regenerative braking as a recoverable energy source that can contribute 
+to improving the overall energy efficiency of buildings. However, while this approach focuses 
+on recovering and utilizing the energy in thermal form, the present research investigates the 
+recovery of regenerative braking energy in electrical form and its storage using electrical 
+energy storage systems such as batteries or supercapacitors. This distinction highlights an 
+opportunity to further investigate electrical energy recovery from elevator systems and its 
+direct utilization within the building. \n===== PAGE 4 =====\nResearch Day Project  |  Literature Review 
+Elevator Regenerative Braking Energy Recovery 
+Summary Comparison & Synthesis of Literature 
+ 
+Paper / Title Main Focus Recovery, Conversion, or 
+Storage Approach 
+Relevance to Present Project / Key 
+Distinction 
+[1] Srinivasan & 
+Arulvendhan 
+(2025) 
+Geared vs. gearless 
+PMSM drive comparison 
+for energy recovery. 
+Bidirectional DC-DC converter 
+with Battery Energy Storage 
+System (BESS). 
+Proves gearless PMSM superior 
+recovery (6.65 kW/cycle vs 0.68 kW) 
+for auxiliary loads and ARD. 
+[2] Dalala et al. 
+(2021) 
+Peak current shaving, 
+storage media 
+comparison, and 
+automatic rescue. 
+Bidirectional DC/DC buck-
+boost converter with 
+supercapacitors or Li-ion (SOC 
+≥ 50%). 
+Proves supercapacitors shave peak 
+current by 77% and sets 50% SOC 
+emergency reserve threshold. 
+[3] Active 
+Rectifier Study 
+(2021) 
+AC grid power feedback 
+and DC bus stabilization 
+using Active Rectifier. 
+Active Rectifier (A-Reg) using 
+Voltage Oriented Control 
+(VOC) in dq frame. 
+Achieves 33% grid energy recovery 
+and stabilizes DC bus at 650 VDC, 
+replacing diode rectifiers. 
+[4] Makar et al. 
+(2022) 
+Supercapacitor storage 
+for capturing rapid 
+regenerative energy 
+bursts. 
+Interleaved 6-phase 
+bidirectional DC/DC converter 
+with 300V supercapacitors. 
+Demonstrates 35%–52% energy 
+savings and peak shaving under 
+stochastic traffic conditions. 
+[5] Kermani et al. 
+(2021) 
+Hybrid Energy Storage 
+System (HESS) combining 
+batteries and 
+ultracapacitors. 
+Bidirectional DC-DC converters 
+with HESS (ultracapacitors for 
+peak shaving, batteries for 
+building loads). 
+Demonstrates ~15.2 kWh/day 
+energy savings (€1,389/year) with a 
+~6-year payback period. 
+[6] Thebuwena et 
+al. (2024) 
+High-rise vertical mobility 
+optimization, traffic 
+zoning, and financial ROI. 
+PMSM VVVF drives with regen 
+units, aramid ropes, and 
+Destination Management 
+Systems. 
+Demonstrates 36%–40% building 
+energy reduction with a 28-month 
+financial payback ($122.5k 
+investment). 
+[7] Ikhe et al. 
+(2025) 
+Experimental prototype 
+of BESS-integrated 
+elevator regenerative 
+braking. 
+DC motor acting as generator, 
+bidirectional DC-DC converter, 
+12V 7Ah battery storage. 
+Validates prototype achieving 22–
+28% energy recovery efficiency and 
+18–25% savings per cycle. 
+[8] Phase-Change 
+Thermal HVAC 
+Study 
+Thermal conversion of 
+elevator braking energy 
+for HVAC system 
+scheduling. 
+Electro-thermal conversion 
+and phase-change thermal 
+battery storage. 
+Focuses on thermal conversion for 
+HVAC, contrasting with present 
+electrical storage 
+(BESS/supercapacitor) focus. 
+ 
+ 
+ 
+ 
+ \n===== PAGE 5 =====\nResearch Day Project  |  Literature Review 
+Elevator Regenerative Braking Energy Recovery 
+Overall Literature Synthesis 
+The reviewed literature demonstrates that elevator regenerative braking represents a significant  
+energy recovery asset capable of reducing vertical transportation electricity consumption by 18% to 
+52% across varied operational configurations. Power electronic topologies predominantly rely on 
+bidirectional DC-DC converters or active grid-tied rectifiers to route energy away from dynamic 
+braking resistor banks, protecting VFD DC-links from overvoltage spikes. Crucially, the literature 
+establishes five distinct domain strategies: (1) Active grid feedback using Voltage Oriented Control 
+(VOC) to return 33% of energy to the AC grid [3]; (2) High-power electrical energy storage using 
+supercapacitors for rapid peak RMS current shaving (up to 77%) [2, 4]; (3) Sustained capacity 
+electrical storage using Lead-Acid or Li-ion batteries (BESS) for emergency automatic rescue devices 
+(ARD), auxiliary cabin loads, or low-voltage hardware operation (22–28% recovery efficiency) [1, 2, 7]; 
+(4) Dual-storage Hybrid Energy Storage Systems (HESS) that coordinate ultracapacitor peak shaving 
+with battery dispatch to secondary building loads [5]; and (5) Electro-thermal conversion for phase-
+change HVAC thermal storage [8]. Furthermore, motor drive selection is critical, as gearless PMSM 
+motors eliminate mechanical gear losses to recover significantly more power than geared induction 
+machines [1, 6]. 
+Research Gaps: 
+• Hybrid Electrical Storage Optimization: While individual studies evaluate supercapacitors for 
+high-power peak shaving [2, 4] or batteries for sustained energy [1, 7], and Kermani et al. [5] 
+propose a dual-purpose HESS architecture, there remains limited empirical modeling on dynamic 
+power-split control algorithms for shared DC-link HESS that optimize battery degradation 
+alongside supercapacitor charge state under fluctuating duty cycles. 
+• Real-Time Adaptive Control under Stochastic Traffic: Most closed-loop power electronic 
+controllers (such as VOC [3] or CMC [5]) rely on fixed PI controller parameters or pre-calculated 
+duty cycles, highlighting an opportunity to develop adaptive, data-driven, or reinforcement-
+learning control algorithms that dynamically adjust voltage and current thresholds under highly 
+unpredictable building traffic patterns [4, 6]. 
+• Direct Building Microgrid Integration & Load Dispatch: Existing studies primarily focus on 
+isolated elevator drive recovery [1, 2, 4, 7] or thermal HVAC conversion [8]. There is a distinct 
+research gap in direct electrical microgrid integration where elevator regenerative power is 
+dynamically dispatched to support secondary electrical building loads or microgrid assets in real 
+time based on instantaneous demand. 
+ 
+ 
+ 
+ 
+ \n===== PAGE 6 =====\nResearch Day Project  |  Literature Review 
+Elevator Regenerative Braking Energy Recovery 
+References 
+[1] P. Srinivasan and K. Arulvendhan, "Sustainable Elevator Design Using Regenerative Energy Storage 
+in Geared and Gearless Machines," AVE Trends in Intelligent Applied Sciences, vol. 1, no. 2, pp. 96-
+107, 2025. doi: 10.64091/ATIAS.2025.000179. 
+ 
+[2] Z. Dalala, T. Alwahsh, and O. Saadeh, "Energy recovery control in elevators with automatic rescue 
+application," Journal of Energy Storage, vol. 43, p. 103168, 2021. doi: 10.1016/j.est.2021.103168. 
+ 
+[3] A. T. H. T. Anh and L. H. Duc, "A regenerative braking energy recuperation from elevator operation 
+in building by active rectifier," International Journal of Power Electronics and Drive Systems (IJPEDS), 
+vol. 12, no. 2, pp. 811-821, 2021. doi: 10.11591/ijpeds.v12.i2.pp811-821. 
+ 
+[4] A. T. H. T. Anh, "Super-capacitor energy storage system to recuperate regenerative braking energy 
+in elevator operation of high buildings," International Journal of Electrical and Computer Engineering 
+(IJECE), vol. 12, no. 2, pp. 1358-1367, Apr. 2022. 
+ 
+[5] M. Kermani, E. Shirdare, S. Abbasi, G. Parise, and L. Martirano, "Elevator Regenerative Energy 
+Applications with Ultracapacitor and Battery Energy Storage Systems in Complex Buildings," Energies, 
+vol. 14, no. 11, p. 3259, Jun. 2021. doi: 10.3390/en14113259. 
+ 
+[6] C. H. T. Jayakody, M. S. M. K. Samarakoon, C. Ratnayake, H. N. Perera, and A. Thibbotuwawa, 
+"Optimization of energy consumption in vertical mobility systems of high-rise office buildings: A case 
+study from a developing economy," Energy Efficiency, vol. 17, no. 68, Aug. 2024. doi: 
+10.1007/s12053-024-10246-5. 
+ 
+[7] Y. Ikhe, A. S. Hajare, D. Pandey, J. A. Lichade, K. Jain, M. D. Mate, and S. A. Dahiwade, 
+"Regenerative Braking in Elevators With BESS," International Journal for Multidisciplinary Research 
+(IJFMR), vol. 7, no. 6, Nov.-Dec. 2025. doi: 10.36948/ijfmr.2025.v07i06.59553. 
+ 
+[8] R. M., S. R., and S. R., “ADAPTIVE AI scheduling of building HVAC to charge phase change thermal 
+batteries with elevator regenerative braking heat,” Measurement: Energy, vol. 9, Art. no. 100079, 
+Mar. 2026. 
+ 
+ 

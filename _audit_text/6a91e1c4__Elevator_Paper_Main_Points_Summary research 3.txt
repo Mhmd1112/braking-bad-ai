@@ -1,0 +1,139 @@
+\n===== PAGE 1 =====\nElevator Energy Optimization Main-Points Summary
+Main-Points Summary
+Optimization of Energy Consumption in Vertical Mobility Systems of High-Rise Oﬀice Buildings
+Thebuwena et al., Energy Eﬀiciency, 2024
+1. What is the paper about?
+The paper studies how to reduce the energy consumption of elevators in a high-rise oﬀice building while
+maintaining acceptable passenger service. The authors do not optimize energy alone; they balance energy use,
+passenger comfort, system capacity, building space, and capital cost.
+The case study concerns a proposed high-rise oﬀice building in Colombo, Sri Lanka. Because the building
+had not yet been operated, the researchers used traﬀic and energy simulation rather than direct measurements.
+2. Main objective
+The practical objective is to select:
+• the number of elevators;
+• elevator capacity and speed;
+• service zones and floor assignments;
+• the elevator management algorithm;
+• energy-saving mechanical and electrical components; and
+• a regenerative system that returns energy to the building grid.
+The design must satisfy service targets while minimizing net electricity consumption:
+Enet = Egross − Eregenerated.
+This is the central energy relationship used throughout the study.
+3. How was the study performed?
+The methodology has two connected stages:
+1. Traﬀic simulation: passenger arrivals, elevator capacity, speed, zoning, waiting time, journey time, and
+handling capacity were simulated.
+2. Energy simulation: the selected elevator configurations were evaluated for supplied energy, regenerated
+energy, and net energy.
+Passenger arrivals were modeled using a Poisson process. The simulations were performed with elevator-
+vendor software; Schindler Drive v11.0 is given as an example.
+The paper is therefore simulation-based. It does not present one complete closed-form mathematical equation
+for the whole elevator system.
+4. Important service indicators
+The paper uses the following indicators:
+1\n===== PAGE 2 =====\nElevator Energy Optimization Main-Points Summary
+• A WT — Average Waiting Time:the average time passengers wait for an elevator. The study aims for
+a value below approximately 25 seconds in the optimized design stage.
+• INT — Interval: the average interval between elevator services. The target is below approximately 30
+seconds.
+• ATTD — Average Time to Destination: the average time from the passenger request until reaching the
+destination floor.
+• HC5 — Five-Minute Handling Capacity: the percentage or number of occupants transported during
+a five-minute peak period. The design target is approximately 10–12% of the population.
+A general expression for handling capacity is:
+HC5(%) = 100 × Q5
+P ,
+where Q5 is the number of passengers handled in five minutes and P is the relevant building population.
+5. Main elevator design decision
+The initial concept used six passenger elevators and two service elevators. The initial passenger elevators had
+a capacity of approximately 1,275 kg, or 17 passengers, with an initial speed near 3 m/s.
+The simulations showed that six elevators operating as one group did not provide satisfactory performance.
+Dividing them into zones improved the system, but the design team eventually selected an eight-elevator main
+passenger group.
+The optimized design also included local elevators for selected upper floors and service elevators. Zoning
+reduces unnecessary stops and allows elevators to serve appropriate floor ranges instead of every floor in the
+building.
+6. Destination Management System (DMS)
+The paper compares conventional call control, represented by the Quardlex system, with a Destination Man-
+agement System.
+In a conventional system, passengers press an up or down button and the system assigns elevators. In a DMS,
+passengers enter their destination before boarding, allowing the system to group passengers traveling to similar
+floors.
+The main benefits reported are:
+• fewer unnecessary stops;
+• better grouping of passengers;
+• lower average time to destination;
+• improved handling capacity; and
+• improved performance without simply increasing elevator speed.
+In one reported comparison, DMS improved ATTD from approximately 129–130 seconds to approximately
+117 seconds and improved HC5 to about 12%.
+7. Energy-saving strategies
+The paper evaluates or discusses several strategies:
+2\n===== PAGE 3 =====\nElevator Energy Optimization Main-Points Summary
+• regenerative drives that operate the motor as a generator during suitable operating conditions;
+• lightweight elevator cars, ropes, and finishes;
+• eﬀicient gearless permanent-magnet motors with variable-frequency drives;
+• LED lighting and automatic lighting control;
+• standby or shutdown modes for controllers, displays, drives, lighting, and ventilation;
+• appropriate zoning and elevator management; and
+• selection of the optimum number, speed, and capacity of elevators.
+The most important strategy in the final energy results is the regenerative system. Energy may be recovered
+when a loaded elevator travels downward, when an empty or lightly loaded elevator travels upward, or during
+deceleration.
+8. Main energy results
+For the main eight-elevator group, the paper reports approximately:
+• gross energy: 694 kWh per business day;
+• regenerated energy: 247 kWh per business day;
+• net energy: 447 kWh per business day;
+• annual gross energy: 188 MWh;
+• annual regenerated energy: 67 MWh; and
+• annual net energy: 121 MWh.
+The recovery ratio is approximately:
+247
+694 × 100 ≈ 36%.
+For the two-car/service group, the reported recovery is approximately 39%. For the service elevator case, it is
+approximately 40%.
+The paper also reports final main-group service indicators of approximately:
+• A WT = 34.8 seconds;
+• ATTD = 117.3 seconds; and
+• HC5 = 12%.
+9. Economic analysis
+The paper compares the additional cost of DMS, regenerative systems, and speed increases. Increasing elevator
+speed from 4 m/s to 5 m/s may improve service, but it also increases system cost and energy demand.
+The reported cost-benefit case includes approximately:
+• DMS incremental cost: USD 63.9 thousand;
+• regenerative-system incremental cost: USD 177.4 thousand;
+• net elevator-system cost increase after considering avoided speed-up cost: USD 122.5 thousand; and
+• monthly energy saving: approximately USD 4.4 thousand.
+3\n===== PAGE 4 =====\nElevator Energy Optimization Main-Points Summary
+The payback period is:
+Tpayback = 122.5
+4.4 ≈ 27.8 months ≈ 28 months.
+Thus, the additional investment is expected to be recovered in approximately two years and four months under
+the study assumptions.
+10. Most important conclusions
+1. Elevator design should be treated as a combined traﬀic, energy, space, and cost problem.
+2. Increasing the number of elevators or increasing speed can improve comfort, but it also increases capital
+cost, energy use, and required building space.
+3. Zoning and destination control can improve performance without relying only on higher speed.
+4. Regenerative drives can return a significant portion of elevator energy to the building electrical system.
+5. The case study achieved approximately 36% energy recovery for the main elevator group, with higher
+values reported for smaller/service groups.
+6. The combined use of DMS and regeneration can improve service and reduce operating energy with an
+estimated payback of approximately 28 months.
+11. Limitations
+The results should not be treated as universal values for every high-rise building. The study is based on one
+proposed building, assumed passenger traﬀic, vendor simulations, and estimated operating conditions. The
+building had not yet been occupied, so the results were not validated using long-term field measurements.
+In addition, the paper does not isolate the exact contribution of every individual measure. For example, the
+separate effects of DMS, LED lighting, lightweight materials, standby mode, and regeneration are not all
+measured through independent controlled experiments.
+Final takeaway
+The central message is that the best energy solution is not simply to install faster or more elevators. A better
+result comes from designing the complete vertical-transportation system: estimate traﬀic correctly, zone the
+elevators, use an intelligent destination-management system, select eﬀicient components, operate equipment
+in standby when possible, and recover braking or gravitational energy through a regenerative drive.
+Reference
+Thebuwena et al. (2024), “Optimization of energy consumption in vertical mobility systems of high-rise oﬀice
+buildings,” Energy Eﬀiciency, 17, 68. DOI: 10.1007/s12053-024-10246-5.
+4

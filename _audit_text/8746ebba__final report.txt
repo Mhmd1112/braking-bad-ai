@@ -1,0 +1,1994 @@
+\n===== PAGE 1 =====\n\n===== PAGE 2 =====\nPage 1 
+Table of contents: 
+LIST OF SYMBOLS …………………………………………………………………………...  4 
+ 
+1. ABSTRACT ............................................................................................................................... 5 
+ 
+2. PROBLEM DEFINITION ....................................................................................................... 5 
+    2.1. Building Energy Context and Elevator Energy Use ....................................................... 5 
+    2.2. Regenerative Operation in Elevator Drive Systems ....................................................... 6 
+    2.3. Research Problem ..................................... ..................................................................... .... 6 
+    2.4. Study Objectives and Main Contributions ...................................................................... 7 
+ 
+3. LITERATURE REVIEW ........................................................................................................ 7 
+    3.1. Summary Comparison and Synthesis of Literature ..................................................... 10 
+ 
+4. METHODS AND MATHEMATICAL MODELING ......................................................... 11 
+    4.1. Elevator Dynamics and Kinematic Modeling ............................................................... 11 
+4.1.1. Kinematic Characterization ……………………………………………….…………… 11 
+4.1.2. Static Force Due to Weight …………………………………….…………………… 11 
+4.1.3. Unified Motor-Torque Model …………………………………………………. 12 
+4.1.4. Efficiency According to Power Flow …………………………………….………… 12 
+4.1.5. Motor Power and Operating Mode ……………………………….……………….. 12 
+    4.2. Elevator Regenerative Braking Mathematical Model .... ......................................... ..... 13 
+4.2.1. Motor Mathematical Model ……………………………………………………. 13 
+4.2.2. Inverter Mathematical Model …………………………………………………. 14 
+4.2.3. Bidirectional DC-DC Converter Mathematical Model ………………………. 15 
+4.2.4. Power-Flow and Efficiency Relations …………………………………………. 15 
+4.3. Regenerative Braking Power and Energy in Elevators .................................................... 15 
+4.3.1. Regeneration Conditions ……………………………………………………….. 15 
+4.3.2. Mechanical and Regenerative Power ………………………………………….. 16 \n===== PAGE 3 =====\nPage 2 
+4.3.3. Regenerated Energy per Trip: General and Constant-Speed Cases ……….. 16 
+4.3.4. Regenerative Electrical Power and Energy During Stopping ………………. 16 
+4.3.5. Drive Limits and Losses ……………………………………………………….. 18 
+4.3.6. Braking Torque and Speed Control ………………………………………….. 18 
+4.4. Battery Mathematical Model: ESC Cell Model ............................................................... 18 
+4.4.1. Building Blocks of the ESC Model ……………………………………………. 19 
+4.4.2. Hysteresis: What Makes the Model Enhanced ………………………………. 20 
+4.4.3. ESC State-Space Equations …………………………………………………… 20 
+4.5. Supercapacitor Mathematical Model ............................................................................... 20 
+4.5.1. Core Physics and Series-RC Model …………………………………………... 20 
+4.5.2. Sizing and Bank Scaling ………………………………………………………. 21 
+ 
+5. ANALYTICAL AND EXPERIMENTAL WORK .............................................................. 21 
+    5.1. Regenerative Energy of the Elevator ............................................................................. 21 
+5.1.1 Model and input basis …………………………………………………………... 21 
+5.1.2 Regeneration on a single 10 m trip …………………………………………….. 22 
+ 5.2. Storage Path, Battery Energy and Grid Saving ............................................................... 23 
+5.2.1 Energy stored in the battery ……………………………………………………. 23 
+5.2.2 Grid-electricity saving …………………………………………………………... 24 
+ 5.3. Energy-Storage Modelling and Hybrid Management .................................................... 25 
+5.3.1 Architecture, interface and sign conventions …………………………………. 25 
+5.3.2 Lithium-ion battery model …………………………………………………….. 25 
+5.3.3 Supercapacitor model ………………………………………………………….. 26 
+5.3.4 Frequency-split energy management …………………………………………. 26 
+ 5.4. Simulation Results ......... ...................................................................... ............................... 27 
+           5.4.1. Li-ion Cell Validation and Regenerative Limits .............................................. ... 27 
+           5.4.2. Supercapacitor Model Benchmark ............. ................................................... ...... 31 
+           5.4.3. Coupled HESS versus Battery-Only System .. ............................................. ........ 32 
+5.5. Protection System Design .................................................................................................... 34 \n===== PAGE 4 =====\nPage 3 
+6. PROPOSED SYSTEM ........................................................................................................... 36 
+    6.1. Implementation on the Real Elevator ............................................................................ 36 
+    6.2. System Block Diagram and Power Flow ....................................................................... 36 
+    6.3. Comparison with the Existing System ........................................................................... 37 
+    6.4. Fit with Building Energy Goals and the Literature ..................................................... 37 
+ 
+7. CONCLUSION ....................................................................................................................... 38 
+ 
+8. FUTURE WORK .................................................................................................................... 39 
+    8.1. Verification and Extension of the Present Work .......................................................... 39 
+    8.2. AI-Based Predictive Energy Management .................................................................... 39 
+    8.3. Inputs, Prediction and Energy Accounting ................................................................... 39 
+ 
+9. REFERENCES ....................................................................................................................... 41 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ \n===== PAGE 5 =====\nPage 4 
+LIST OF SYMBOLS 
+Symbol Description Symbol Description 
+𝒕 Time 𝑣(𝑡) Elevator velocity 
+𝒂(𝒕) Elevator acceleration 𝑣_𝑚𝑎𝑥 Maximum velocity 
+𝒂_𝒎𝒂𝒙 Maximum acceleration 𝑡_𝑐 Constant-speed duration 
+𝒎_𝒑 Payload mass 𝑡_2 End of constant-speed 
+phase 
+𝒎_𝒄 Empty car mass 𝑠 Travel direction indicator 
+𝑴_𝒄𝒂𝒃 Cabin mass including 
+payload 
+𝑚_𝑟𝑎𝑡𝑒𝑑 Rated payload mass 
+𝜟𝒎 Mass imbalance 𝑚_𝑤 Counterweight mass 
+𝒈 Gravitational acceleration 𝑀_𝑐𝑤 Counterweight mass 
+𝑱_𝒆𝒒 Equivalent rotational 
+inertia 
+𝛥𝐹 Gravitational force 
+imbalance 
+𝑱_𝒔𝒉𝒆𝒂𝒗𝒆 Sheave rotational inertia 𝑅 Sheave radius 
+𝑻_𝒆 Electromagnetic torque 𝐽_𝑟𝑜𝑡𝑜𝑟 Motor rotor inertia 
+𝝎_𝒎 Motor angular velocity 𝑇_𝑚 Motor torque 
+𝜽_𝒆 Electrical rotor angle 𝑇_𝑠ℎ Traction sheave torque 
+𝑷_𝒎 Motor mechanical power 𝜔_𝑒 Electrical angular velocity 
+𝑬_𝒓𝒆𝒈𝒆𝒏 Regenerated energy per 
+trip 
+𝑝 Number of pole pairs 
+𝜼_𝒓𝒆𝒈𝒆𝒏 Regenerative efficiency 𝑃_𝑟𝑒𝑔𝑒𝑛 Regenerated electrical 
+power 
+𝒊_𝒅,𝒊_𝒒 d-q axis currents 𝜂_𝑚 Mechanical efficiency 
+𝑳_𝒅,𝑳_𝒒 d-q axis inductances 𝜂_𝑐𝑜𝑛𝑣 Converter efficiency 
+𝑹_𝒔 Stator resistance 𝑣_𝑑,𝑣_𝑞 d-q axis voltages 
+𝑪_𝒅𝒄 DC-link capacitance 𝜆_𝑝𝑚 Permanent magnet flux 
+linkage 
+𝒅 Converter duty ratio 𝑈_𝑑𝑐 DC-link voltage 
+𝑰_𝒊𝒏𝒗 Inverter DC current 𝑖_𝐿 Converter inductor current 
+𝒛 Battery state of charge 𝑈_𝑠𝑡𝑜𝑟𝑎𝑔𝑒 Storage terminal voltage 
+𝑶𝑪𝑽 Open-circuit voltage 𝐼_𝑠𝑟𝑐 Upstream source current 
+𝑹_𝒋,𝑪_𝒋 Polarization branch 
+resistance and capacitance 
+ 𝑆𝑜𝐸_𝑆𝐶 Supercapacitor state of 
+energy 
+𝑻_𝒄𝒆𝒍𝒍 Cell temperature 𝐸𝑆𝑅 Equivalent series 
+resistance 
+𝑷_𝒃𝒓𝒂𝒌𝒆 Braking resistor power 𝑄 Battery cell capacity 
+𝑷_𝒍𝒐𝒔𝒔 Power losses 𝜏_𝑓 EMS filter time constant 
+ \n===== PAGE 6 =====\nPage 5 
+1. ABSTRACT 
+Elevators are essential in multistory and high-rise buildings and can represent a significant share 
+of building electricity use. During deceleration and load-driven motion, the traction motor may 
+operate as a generator, converting part of the elevator system’s mechanical energy into electrical 
+energy. In conventional drive systems, this regenerative energy is commonly dissipated as heat 
+through braking resistors. Alternative approaches recover it by feeding it back into the utility 
+grid, utilizing it as thermal energy, or storing it electrically in batteries, supercapacitors, or hybrid 
+configurations through bidirectional DC converters. This study investigates regenerative energy 
+recovery in an actual elevator by analyzing its operating cycle, identifying the regenerative 
+conditions associated with cabin load, velocity, and counterweight balance, and evaluating an 
+electrical regulation and storage system. The assessment accounts for losses in the motor-
+generator, power-electronic converters, protection circuitry, and storage unit to estimate the net 
+energy available for reuse. The study aims to determine the practical contribution of electrical 
+storage to reducing elevator energy consumption and improving building energy efficiency. 
+Keywords: regenerative braking energy; energy feedback; supercapacitor energy storage system; 
+battery energy storage. 
+ 
+2. PROBLEM DEFINITION 
+2.1. Building Energy Context and Elevator Energy Use 
+Energy efficiency has become a major priority as the continuous growth in energy consumption 
+places economic and operational pressure on electrical power systems. Households alone 
+constitute the second-largest group of end-use energy consumers [1], while rapid urbanization has 
+increased the importance of improving energy performance in cities and buildings. Urban areas 
+account for approximately 60–80% of global energy consumption, and buildings in the residential 
+and tertiary sectors account for around 36% of global energy demand. The concentration of 
+buildings, infrastructure, and human activity makes cities major centers of energy demand, 
+despite their relatively small share of the Earth’s land area. Improving building energy efficiency 
+therefore supports the United Nations Sustainable Development Goals, particularly SDG 7 
+(Affordable and Clean Energy), SDG 11 (Sustainable Cities and Communities), and SDG 13 
+(Climate Action) [2]. 
+Research into building energy performance has examined different control and energy-
+management strategies to reduce waste and operating costs. These strategies include model 
+predictive control [4], demand response schemes [5], building management systems [6], 
+supervisory control and data acquisition (SCADA) systems [7], and power-sharing models [8], 
+alongside broader efforts to achieve nearly zero-energy buildings [3,9]. A Zero Energy Building 
+(ZEB) seeks to minimize its energy demand and compensate for the remaining demand through 
+renewable or recovered energy. A Positive Energy Building (PEB) goes further by producing 
+more energy than it consumes over a defined period. Both concepts emphasize reducing 
+consumption and recovering, reusing, or generating energy within buildings [10]. 
+Although heating, ventilation, and air conditioning (HVAC) systems receive considerable 
+attention, other continuously operated electrical and electromechanical systems also offer \n===== PAGE 7 =====\nPage 6 
+opportunities for energy savings. Elevators are essential for vertical transportation in multistory 
+and high-rise buildings, but their energy-saving potential has received comparatively less 
+attention. Reported estimates indicate that elevators typically account for approximately 2–10% 
+of a building’s total energy consumption, with the proportion varying by building type; estimates 
+of 3–10% have been reported for residential, commercial, and industrial buildings [11]. In high-
+rise buildings, this contribution may reach approximately 17–25%, while elevators may account 
+for up to 40% of total building energy demand during peak operating periods [10]. These figures 
+highlight the potential value of improving elevator energy efficiency, particularly in buildings 
+with high traffic density. 
+2.2. Regenerative Operation in Elevator Drive Systems 
+The energy required by an elevator is not limited to the electrical energy consumed while driving 
+the motor. The traction motor has a dual operating role: during acceleration and normal driving 
+motion, it converts electrical energy into mechanical energy; during deceleration or load-driven 
+motion, it can operate as an electrical generator. Regenerative operation occurs, for example, 
+when the cabin moves downward with a heavy load or upward with a light load. Under these 
+conditions, the mechanical energy of the elevator system is converted back into electrical energy. 
+In conventional elevator drive systems, the regenerated energy is commonly dissipated as heat 
+through braking-resistor banks instead of being recovered for useful purposes. This leads to 
+energy loss and additional heat generation within the elevator system [10]. The main approaches 
+for handling regenerative braking energy can be classified as follows: 
+•  Conventional dissipation: the regenerated energy is dissipated as heat across a braking-
+resistor bank. 
+•  Utility-grid feedback: back-to-back or active converters return the regenerated energy to the 
+utility grid, reducing net energy consumption and peak power demand. 
+•  Electrical energy storage: an Energy Storage System (ESS) captures the regenerated energy 
+for later use by the elevator motor or auxiliary building loads. 
+Regenerative recovery is one option for improving elevator efficiency, alongside reducing 
+standby consumption, adopting more efficient motors, optimizing elevator dispatching, and 
+implementing machine-room-less systems. Combining such measures has been reported to 
+achieve energy savings of 40% or more [10]. In the OCT5B building in Hanoi, Vietnam, 
+replacing conventional diode rectifiers with active rectifiers to return regenerative energy to the 
+utility grid achieved reported energy savings of up to 33% [12]. 
+2.3. Research Problem 
+The regenerative energy available from an elevator depends on cabin load, counterweight 
+balance, travel direction, acceleration, deceleration, speed, and trip count. These operating 
+conditions determine when regeneration occurs and how much mechanical energy is converted 
+into electrical energy. The gross energy generated is not equal to the net energy available for 
+reuse because losses occur in the motor-generator, power electronics, protection circuitry, and 
+energy-storage unit. \n===== PAGE 8 =====\nPage 7 
+The problem addressed is the loss and underutilization of potentially recoverable regenerative 
+energy, as well as the need to estimate the net energy available after system losses. Analyzing an 
+actual elevator operating cycle makes it possible to identify regenerative conditions and assess 
+the practical energy-saving potential of a recovery and storage solution. 
+2.4. Study Objectives and Main Contributions 
+The study considers an electrical energy-recovery approach integrated with an Energy Storage 
+System, such as a Battery Energy Storage System (BESS), to regulate and store recovered energy 
+for later elevator operation or auxiliary building loads. This approach is intended to improve 
+system efficiency, reduce demand on the main power supply, and provide a cost-effective, low-
+maintenance, and environmentally friendly solution for high-rise buildings. 
+The work is organized around the following objectives and contributions: 
+•  Operating-cycle analysis: analyze an actual elevator operating cycle and identify the 
+conditions under which regenerative braking energy is generated, based on cabin load, 
+counterweight balance, and motion profiles. 
+•  Energy assessment: quantify both gross and net recoverable regenerative energy while 
+accounting for losses in the motor-generator, power electronics, protection circuitry, and energy-
+storage unit. 
+•  System modeling and evaluation: model and evaluate an electrical energy-regulation and 
+storage architecture to establish the practical energy-saving potential of regenerative recovery and 
+its contribution to building energy efficiency and ZEB/PEB targets. 
+ 
+3. Literature Review 
+Elevator vertical transportation systems represent a significant portion of electrical power 
+demand in modern multi-story buildings, drawing 3% to 15% of total building energy. During 
+overhauling operation—such as a heavily loaded cabin descending or an empty cabin 
+ascending—kinetic and potential energy is converted by the traction motor into regenerative 
+electrical power. Conventionally, this energy is dissipated as waste heat across dynamic braking 
+resistor banks, increasing thermal loads on building HVAC systems. Recent engineering research 
+focuses on capturing, converting, and storing this regenerative braking energy to improve 
+overall building energy efficiency. This literature review evaluates key power electronic 
+topologies, motor drive configurations, control strategies, and energy storage technologies, 
+contextualizing these advancements for the present project's investigation into electrical energy 
+recovery and storage in building microgrids. 
+[1] Sustainable Elevator Design Using Regenerative Energy Storage in Geared and Gearless 
+Machines 
+This study by Srinivasan and Arulvendhan (2025) evaluates regenerative energy recovery 
+in vertical transportation by comparing geared induction motor drives with gearless 
+Permanent Magnet Synchronous Motor (PMSM) drives. Conventional elevator braking 
+dissipates substantial electrical power as thermal waste across resistor banks, accounting \n===== PAGE 9 =====\nPage 8 
+for 3% to 10% of building energy use. The authors proposed an active power recovery 
+pipeline connecting a battery energy storage system (BESS) to the drive DC-link via a 
+bidirectional DC-DC converter. Using MATLAB/Simulink modeling and empirical field 
+validation, the study demonstrated that gearless PMSM direct-drives eliminate worm gear 
+friction losses, achieving a stable peak DC-link voltage of ~220 V compared to ~160 V 
+for geared drives. Experimentally, the gearless PMSM recovered 6.65 kW per operation 
+cycle versus 0.68 kW for the geared system—an ~878% efficiency gain factor. The 
+captured energy was successfully utilized for automatic rescue device (ARD) emergency 
+operation, auxiliary cabin loads, and peak power shaving. 
+[2] Energy Recovery Control in Elevators with Automatic Rescue Application 
+Dalala et al. (2021) investigated an Energy Recovery System (ERS) for elevator traction 
+drives designed to capture regenerative braking energy while providing emergency 
+backup power during grid blackouts. Buildings consume 20% to 40% of national energy 
+in developed nations, with elevators responsible for up to 15% of building electrical 
+demand. The proposed system employs a bidirectional DC/DC buck-boost converter 
+interfaced with the motor drive DC-link and controlled by an Energy Management System 
+(EMS). Comparing energy storage media under identical duty cycles, simulation results 
+showed that supercapacitors outperformed Lithium-ion batteries in peak RMS current 
+shaving, reducing peak current by 77% under full load (versus 15% for Li-ion) and 72% 
+under 75% load (versus 28% for Li-ion). The EMS continuously maintains a minimum 
+State-of-Charge reserve (SOC ≥ 50%), ensuring sufficient energy to drive the elevator 
+cabin to the nearest landing and safely release passengers during grid power outages while 
+achieving up to 20% to 40% net energy savings during regular operation. 
+ 
+[3] A Regenerative Braking Energy Recuperation from Elevator Operation in Building by 
+Active Rectifier 
+This paper investigates using an Active Rectifier (A-Reg) with Voltage Oriented Control 
+(VOC) to recover elevator regenerative braking energy and feed it back into the AC grid 
+instead of dissipating it as heat. The control system uses Clarke and Park transformations, 
+a Phase-Locked Loop (PLL), and closed-loop controllers to maintain a unity power factor 
+and regulate the DC-link voltage. MATLAB/Simulink simulations of a 10-floor building 
+with a 15 kW motor demonstrated a 33% energy recovery ratio, recovering 15.8 Wh 
+during full-load descent. The system also maintained a stable DC-link voltage of 650 V, 
+compared with fluctuations between 620 and 800 V in conventional diode rectifiers. 
+[4] Supercapacitor-Based Energy Storage in Elevators for Improved Energy Efficiency 
+Makar et al. (2022) proposed a Supercapacitor-Based Elevator Energy Storage System 
+(EESS) to capture high-power regenerative braking bursts in building vertical transport. 
+Elevators contribute 2% to 10% of building energy consumption—rising to 25% in high-
+rise structures—where braking energy is traditionally wasted through dynamic resistors. 
+The proposed architecture connects a 300 V nominal supercapacitor bank (operating 
+between 150 V and 300 V to extract 75% of stored energy) to the variable frequency drive 
+(VFD) DC bus (500 V–800 V) via a bidirectional six-phase interleaved DC/DC converter. 
+The interleaved converter structure reduces output current ripple and switching losses 
+while handling peak power up to 80% of nominal drive rating. Simulation results based \n===== PAGE 10 =====\nPage 9 
+on real-world field measurements demonstrated energy savings of up to 52% during 
+reference operating cycles and approximately 35% under stochastic traffic conditions, 
+while significantly shaving peak power demand from the electrical grid. 
+[5] Implementation-Oriented Theoretical Modeling of Regenerative Elevator Braking 
+Anh and Duc (2022) presented a practical theoretical model and closed-loop control 
+scheme for a regenerative elevator braking system using a Bidirectional Buck-Boost DC-
+DC Converter. During generator modes (heavy-load descent or light-load ascent), current 
+fed back from the traction motor causes a rapid voltage rise across the VFD DC-link 
+capacitor, risking drive overvoltage failure. The study implemented Current Mode Control 
+(CMC) featuring two cascaded Proportional-Integral (PI) loops: an outer voltage loop 
+tuned via the symmetry optimal method to maintain DC-link voltage stability (at 650 V), 
+and an inner current loop regulating inductor current based on duty cycle manipulation. 
+The authors derived exact hardware tuning equations for current loop parameters 
+ (Ti = L / RL and Kp = L / (2 · UDC link · Tnl)) using the module optimal method. This 
+mathematical model provides direct formulas for microcontroller implementation, 
+successfully preventing DC-link overvoltage during sudden stops and regulating 
+bidirectional energy flow. 
+[6] Optimization of Energy Consumption in Vertical Mobility Systems 
+Thebuwena et al. (2024) conducted a comprehensive technical and economic optimization 
+of vertical transportation systems in commercial high-rise buildings. Vertical mobility 
+accounts for 5% to 15% of building energy use—spiking to 40% during peak hours—
+while conventional traffic controls cause severe congestion. Applied to a 32-story office 
+tower in Colombo, Sri Lanka, the authors implemented a multi-faceted upgrade 
+combining elevator core reconfiguration (zoning 6 to 8 passenger cars), Destination 
+Management Systems (DMS), gearless PMSM motors with VVVF drives, lightweight 
+synthetic aramid ropes (4x lighter than steel), and regenerative drives. The technical 
+upgrades achieved a 36% to 40% reduction in elevator energy consumption (~300 
+MWh/year saved), while traffic zoning improved average waiting time by 20% (to 34.8 s) 
+and achieved a 5-minute handling capacity of 12%. Financial cost-benefit analysis proved 
+that an incremental investment of $122,500 yielded ~$4,375/month in electricity savings, 
+achieving full payback in 28 months (2.3 years). 
+[7] Energy Recovery Control in Elevators with Automatic Rescue Application 
+A review of the supplied materials reveals that the paper summary provided for [7] is 
+identical in publication details, authors (Zakariya Dalala, Taha Alwahsh, and Osama 
+Saadeh, 2021), topology, and numerical results to Paper [2]. Both summaries describe the 
+same study on bidirectional DC/DC converter control, supercapacitor versus Lithium-ion 
+battery peak current shaving (77% vs. 15% reduction), and emergency automatic rescue 
+reservation (SOC ≥ 50%). To maintain scientific accuracy without duplicating evidence or 
+inventing non-existent studies, this review consolidates the findings under Paper [2] and 
+notes that Paper [7] represents a duplicate summary of the same publication in the source 
+records. 
+[8] ADAPTIVE AI scheduling of building HVAC to charge phase change thermal batteries 
+with elevator regenerative braking heat \n===== PAGE 11 =====\nPage 10 
+Recent research has also investigated the utilization of regenerative braking energy from 
+elevators as part of building energy management strategies. Instead of dissipating the 
+recovered braking energy, the proposed approach converts and stores it as thermal energy 
+in phase-change thermal batteries for subsequent use in HVAC systems. This 
+demonstrates the potential of elevator regenerative braking as a recoverable energy source 
+that can contribute to improving the overall energy efficiency of buildings. However, 
+while this approach focuses on recovering and utilizing the energy in thermal form, the 
+present research investigates the recovery of regenerative braking energy in electrical 
+form and its storage using electrical energy storage systems such as batteries or 
+supercapacitors. This distinction highlights an opportunity to further investigate electrical 
+energy recovery from elevator systems and its direct utilization within the building. 
+ 
+3.1. Summary Comparison & Synthesis of Literature 
+Paper / Title Main Focus Recovery, Conversion, or 
+Storage Approach 
+Relevance to Present 
+Project / Key Distinction 
+[1] Srinivasan & 
+Arulvendhan 
+(2025) 
+Geared vs. gearless 
+PMSM drive 
+comparison for energy 
+recovery. 
+Bidirectional DC-DC 
+converter with Battery 
+Energy Storage System 
+(BESS). 
+Proves gearless PMSM 
+superior recovery (6.65 
+kW/cycle vs 0.68 kW) for 
+auxiliary loads and ARD. 
+[2] Dalala et al. 
+(2021) / [7] 
+Peak current shaving, 
+storage media 
+comparison, and 
+automatic rescue. 
+Bidirectional DC/DC buck-
+boost converter with 
+supercapacitors or Li-ion 
+(SOC ≥ 50%). 
+Proves supercapacitors 
+shave peak current by 77% 
+and sets 50% SOC 
+emergency reserve 
+threshold. 
+[3] Active 
+Rectifier Study 
+(IJPEDS) 
+AC grid power 
+feedback and DC bus 
+stabilization using 
+Active Rectifier. 
+Active Rectifier (A-Reg) 
+using Voltage Oriented 
+Control (VOC) in dq frame. 
+Achieves 33% grid energy 
+recovery and stabilizes DC 
+bus at 650 VDC, replacing 
+diode rectifiers. 
+[4] Makar et al. 
+(2022) 
+Supercapacitor storage 
+for capturing rapid 
+regenerative energy 
+bursts. 
+Interleaved 6-phase 
+bidirectional DC/DC 
+converter with 300V 
+supercapacitors. 
+Demonstrates 35%–52% 
+energy savings and peak 
+shaving under stochastic 
+traffic conditions. 
+[5] Anh & Duc 
+(2022) 
+Implementation 
+theoretical modeling 
+and closed-loop PI 
+controller tuning. 
+Bidirectional Buck-Boost 
+DC-DC converter with 
+Current Mode Control 
+(CMC). 
+Provides mathematical PI 
+parameter tuning formulas 
+(Ti, Kp) to suppress DC 
+link overvoltage. 
+[6] Thebuwena 
+et al. (2024) 
+High-rise vertical 
+mobility optimization, 
+traffic zoning, and 
+financial ROI. 
+PMSM VVVF drives with 
+regen units, aramid ropes, 
+and Destination 
+Management Systems. 
+Demonstrates 36%–40% 
+building energy reduction 
+with a 28-month financial 
+payback ($122.5k 
+investment). 
+[8] Thermal 
+HVAC Study 
+Thermal conversion of 
+elevator braking energy 
+for HVAC system 
+scheduling. 
+Thermal conversion and 
+phase-change thermal 
+battery storage. 
+Focuses on thermal 
+conversion for HVAC, 
+contrasting with present 
+electrical storage 
+(BESS/supercapacitor) 
+focus. 
+ \n===== PAGE 12 =====\nPage 11 
+4. METHODS AND MATHEMATICAL MODELING 
+4.1. Elevator Dynamics and Kinematic Modeling 
+This section develops the mathematical model of the traction-elevator drive, including the motion profile, 
+static load, motor torque, and mechanical power flow. 
+4.1.1. Kinematic Characterization 
+The cabin follows a trapezoidal speed profile composed of three phases [33]. Let 𝑡1 = 𝑣𝑚𝑎𝑥/𝑎𝑚𝑎𝑥 be the 
+end of the acceleration phase, 𝑡2 = 𝑡1 + 𝑡𝑐 the end of the constant-speed phase, and 𝑡3 = 𝑡2 + 𝑣𝑚𝑎𝑥/𝑎𝑚𝑎𝑥 
+the end of the trip. The instantaneous speed 𝑣(𝑡) and acceleration 𝑎(𝑡) are defined along the direction of 
+travel, with positive acceleration when the cabin speeds up. 
+Acceleration phase (0 ≤ 𝑡 < 𝑡1): 
+𝒂(𝒕) = +𝒂𝒎𝒂𝒙 (1) 
+𝒗(𝒕) = 𝒂𝒎𝒂𝒙𝒕 (2) 
+Constant-speed phase (𝑡1 ≤ 𝑡 < 𝑡2): 
+𝒂(𝒕) = 𝟎 (3) 
+𝒗(𝒕) = 𝒗𝒎𝒂𝒙 (4) 
+Deceleration (stopping) phase (𝑡2 ≤ 𝑡 ≤ 𝑡3): 
+𝒂(𝒕) = −𝒂𝒎𝒂𝒙 (5) 
+𝒗(𝒕) = 𝒗𝒎𝒂𝒙 − 𝒂𝒎𝒂𝒙(𝒕 − 𝒕𝟐) (6) 
+Equation (6) uses local time; the shift by 𝑡2 ensures continuity of speed at the start of deceleration. 
+4.1.2. Static Force Due to Weight 
+The net rope force is determined by the difference between the cabin and counterweight weights: 
+𝑴𝒄𝒂𝒃 = 𝑴𝒄 + 𝒎 (7) 
+𝑴𝒄𝒘 = 𝑴𝒄 + 𝟎.𝟒𝒎𝒓𝒂𝒕𝒆𝒅 (8) 
+𝜟𝑭 = (𝑴𝒄𝒂𝒃 − 𝑴𝒄𝒘)𝒈 = (𝑴𝒄 + 𝒎 − 𝑴𝒄𝒘)𝒈 (9) 
+Substituting the cabin and counterweight masses shows that the empty-cabin mass cancels, giving 𝛥𝐹 =
+(𝑚 − 0.4𝑚𝑟𝑎𝑡𝑒𝑑)𝑔. The counterweight therefore balances the cabin at 40% of rated load: 𝛥𝐹 > 0 when 
+the cabin is loaded above 40%, and 𝛥𝐹 < 0 when it is loaded below 40%. 
+Ascent/descent regeneration asymmetry. Because the counterweight offsets 40% of rated load rather 
+than 50%, the magnitude of 𝛥𝐹 is asymmetric between the two regenerative cases identified in Section 
+3.3. For a heavily loaded descending cabin (𝑚 → 𝑚𝑟𝑎𝑡𝑒𝑑), 𝛥𝐹 → +0.6𝑚𝑟𝑎𝑡𝑒𝑑𝑔, whereas for a lightly 
+loaded ascending cabin (𝑚 → 0), 𝛥𝐹 → −0.4𝑚𝑟𝑎𝑡𝑒𝑑𝑔. Heavy-load descent therefore produces a larger 
+imbalance force, and correspondingly more regenerative power and energy per trip, than light-load ascent. 
+This reflects realistic elevator counterweighting [31]. 
+ 
+ 
+4.1.3. Unified Motor-Torque Model \n===== PAGE 13 =====\nPage 12 
+Instead of writing a separate torque equation for every combination of direction and acceleration, the 
+model uses a single set of equations. The direction of travel is handled by the indicator 𝑠, and efficiency is 
+applied according to the direction of power flow. 
+Conventions 
+• 𝑠 = +1 for upward travel and 𝑠 = −1 for downward travel. 
+• 𝑎(𝑡) is signed along the direction of travel: positive when speeding up and negative when slowing 
+down. 
+• 𝑇𝑚 is positive in the direction of travel. 
+Equivalent inertia. The drive is gearless (direct drive), so the gear ratio is 𝑖 = 1: motor speed equals 
+sheave speed, 𝜔𝑚 = 𝜔𝑠, and motor angular acceleration equals sheave angular acceleration, 𝛼𝑚 = 𝛼𝑠 =
+𝑎(𝑡)/𝑅. The equivalent motor-shaft inertia includes the rotating components and the directly coupled 
+cabin and counterweight masses: 
+𝑱𝒆𝒒 = 𝑱𝒓𝒐𝒕𝒐𝒓 + 𝑱𝒔𝒉𝒆𝒂𝒗𝒆 + (𝑴𝒄𝒂𝒃 + 𝑴𝒄𝒘)𝑹𝟐 (10) 
+Ideal shaft torque. The ideal torque (without losses) is the sum of gravitational torque and inertial torque. 
+The gravitational term resists motion when going up (𝑠 = +1) and assists motion when going down 
+(𝑠 = −1). With 𝑖 = 1 and 𝛼𝑚 = 𝑎(𝑡)/𝑅: 
+𝑻𝒊𝒅𝒆𝒂𝒍(𝒕) = 𝒔𝜟𝑭𝑹 + 𝑱𝒆𝒒
+𝒂(𝒕)
+𝑹  (11) 
+Motor speed and ideal power. Speed magnitude is used to preserve the power sign convention in either 
+travel direction. With 𝑖 = 1: 
+𝝎𝒎(𝒕) =
+|𝒗(𝒕)|
+𝑹  (12) 
+𝑷𝒊𝒅𝒆𝒂𝒍(𝒕) = 𝑻𝒊𝒅𝒆𝒂𝒍(𝒕) 𝝎𝒎(𝒕) (13) 
+4.1.4. Efficiency According to Power Flow 
+Mechanical efficiency is applied according to whether the drive is motoring or regenerating: 
+𝑻𝒎(𝒕) = 𝑻𝒊𝒅𝒆𝒂𝒍(𝒕)
+𝜼𝒎
+,  𝑷𝒊𝒅𝒆𝒂𝒍(𝒕) ≥ 𝟎 (14) 
+𝑻𝒎(𝒕) = 𝑻𝒊𝒅𝒆𝒂𝒍(𝒕)𝜼𝒎,  𝑷𝒊𝒅𝒆𝒂𝒍(𝒕) < 𝟎 (15) 
+The first relation applies during motoring operation, whereas the second applies during regenerative 
+operation. 
+4.1.5. Motor Power and Operating Mode 
+𝑷𝒎(𝒕) = 𝑻𝒎(𝒕) 𝝎𝒎(𝒕) (16) 
+• 𝑃𝑚(𝑡) > 0: motoring mode; the motor draws energy from the supply. 
+• 𝑃𝑚(𝑡) < 0: generator (regenerative) mode; the system returns energy, which is stored, fed back to 
+the grid, or dissipated in a braking resistor. 
+• At standstill (𝑣 = 0), motor torque is set to zero once the electromechanical holding brake engages. 
+4.2. Elevator Regenerative Braking - Mathematical Model \n===== PAGE 14 =====\nPage 13 
+Model scope. The model considers a gearless Surface-Mounted Permanent Magnet Synchronous Motor 
+(SPMSM), a two-level Voltage Source Inverter (VSI) using Space Vector PWM (SVPWM), and a non-
+isolated bidirectional synchronous buck-boost converter. The converter model is averaged in Continuous 
+Conduction Mode (CCM). 
+4.2.1. Motor Mathematical Model 
+The selected SPMSM is represented in the synchronous rotating d-q frame [20, 24, 25]. Because a PMSM 
+is inherently synchronous, there is no slip; the electrical angular speed is directly related to mechanical 
+speed through the pole-pair count 𝑝: 
+𝝎𝒆 = 𝒑𝝎𝒎,  𝒅𝜽𝒆
+𝒅𝒕 = 𝝎𝒆 (17) 
+The stator d-q voltage equations are: 
+𝒗𝒅 = 𝑹𝒔𝒊𝒅 + 𝑳𝒅
+𝒅𝒊𝒅
+𝒅𝒕 − 𝝎𝒆𝑳𝒒𝒊𝒒 (18) 
+𝒗𝒒 = 𝑹𝒔𝒊𝒒 + 𝑳𝒒
+𝒅𝒊𝒒
+𝒅𝒕 + 𝝎𝒆𝑳𝒅𝒊𝒅 + 𝝎𝒆𝝀𝒑𝒎 (19) 
+The stator flux linkages are: 
+𝝀𝒅 = 𝑳𝒅𝒊𝒅 + 𝝀𝒑𝒎 (20) 
+𝝀𝒒 = 𝑳𝒒𝒊𝒒 (21) 
+The general electromagnetic torque of a PMSM is: 
+𝑻𝒆 = 𝟑
+𝟐𝒑[𝝀𝒑𝒎𝒊𝒒 + (𝑳𝒅 − 𝑳𝒒)𝒊𝒅𝒊𝒒] (22) 
+For the surface-mounted configuration adopted here, the d- and q-axis inductances are equal 
+(𝐿𝑑 = 𝐿𝑞 = 𝐿𝑠) because the magnets are mounted on the rotor surface with a uniform air gap. The 
+reluctance term therefore vanishes, and the torque equation simplifies to: 
+𝑻𝒆 = 𝟑
+𝟐𝒑𝝀𝒑𝒎𝒊𝒒 (23) 
+Field-Oriented Control (FOC) using the zero d-axis current strategy. The d-axis current reference is 
+set to: 
+𝒊𝒅,𝐫𝐞𝐟 = 𝟎 (24) 
+With 𝑖𝑑 = 0, all stator current is placed on the q-axis, achieving maximum torque per ampere for an 
+SPMSM. No slip or rotor-flux-angle estimation is required; the electrical angle 𝜃𝑒 is obtained directly 
+from a shaft encoder through 𝜃𝑒 = 𝑝𝜃𝑚 [20]. 
+Mechanical and gearless coupling. Let 𝑇𝑠ℎ be the traction-sheave torque and 𝑃𝑠ℎ = 𝑇𝑠ℎ𝜔𝑠. Because the 
+machine is directly coupled to the sheave (gearless), the gear ratio is 𝑖𝑔 = 𝜔𝑚/𝜔𝑠 = 1: 
+𝑻𝒔𝒉 = (𝑻𝒄𝒂𝒓 − 𝑻𝒄𝒘)𝑹𝒔𝒉 + 𝑱𝒔𝜶𝒔 (25) 
+𝝎𝒎 = 𝝎𝒔,  𝜶𝒎 = 𝜶𝒔 (26) 
+With 𝜂𝑚 representing the mechanical sheave/bearing efficiency of the direct-drive system (without worm-
+gearbox losses): \n===== PAGE 15 =====\nPage 14 
+|𝑻𝑳,𝒎| =
+|𝑻𝒔𝒉|
+𝜼𝒎
+,  𝑷𝒔𝒉 > 𝟎 (27) 
+|𝑻𝑳,𝒎| = 𝜼𝒎|𝑻𝒔𝒉|,  𝑷𝒔𝒉 < 𝟎 (28) 
+Here, 𝑇𝐿,𝑚 is the signed resisting torque referred to the motor shaft. The motor mechanical dynamics are: 
+𝑱𝒆𝒒
+𝒅𝝎𝒎
+𝒅𝒕 = 𝑻𝒆 − 𝑻𝑳,𝒎 − 𝑩𝒎𝝎𝒎 (29) 
+ 
+4.2.2. Inverter Mathematical Model 
+The inverter is a three-phase, two-level VSI. The variables 𝑆𝑎, 𝑆𝑏, and 𝑆𝑐 belong to {0,1} and denote the 
+upper-switch states; each lower switch is complementary [21]. 
+𝒗𝒂𝒏 = 𝑼𝒅𝒄
+𝟑 (𝟐𝑺𝒂 − 𝑺𝒃 − 𝑺𝒄), 𝒗𝒃𝒏 = 𝑼𝒅𝒄
+𝟑 (𝟐𝑺𝒃 − 𝑺𝒄 − 𝑺𝒂), 𝒗𝒄𝒏 = 𝑼𝒅𝒄
+𝟑 (𝟐𝑺𝒄 − 𝑺𝒂 − 𝑺𝒃) (30) 
+The stationary-frame output space vector is: 
+𝐯𝜶𝜷 = 𝟐
+𝟑𝑼𝒅𝒄(𝑺𝒂 + 𝒂𝑺𝒃 + 𝒂𝟐𝑺𝒄),  𝒂 = 𝒆𝒋𝟐𝝅/𝟑 (31) 
+Space Vector PWM. In each 60-degree sector, the reference vector is synthesized from two adjacent 
+active vectors and a zero vector. For a local sector angle 0 ≤ 𝜃 ≤ 𝜋/3: 
+𝐯𝒓𝒆𝒇𝑻𝒔 = 𝑽𝒌𝑻𝟏 + 𝑽𝒌+𝟏𝑻𝟐 + 𝑽𝟎𝑻𝟎,
+𝑻𝟏 = √𝟑𝑻𝒔|𝒗𝒓𝒆𝒇|
+𝑼𝒅𝒄
+𝐬𝐢𝐧(𝝅
+𝟑 − 𝜽),
+𝑻𝟐 = √𝟑𝑻𝒔|𝒗𝒓𝒆𝒇|
+𝑼𝒅𝒄
+𝐬𝐢𝐧𝜽,
+𝑻𝟎 = 𝑻𝒔 − 𝑻𝟏 − 𝑻𝟐.
+ (32) 
+The phase voltages are transformed to the synchronous frame using the Clarke-Park transformation: 
+[𝒗𝜶
+𝒗𝜷
+] = 𝟐
+𝟑
+[
+ 
+ 
+ 𝟏 −𝟏
+𝟐 −𝟏
+𝟐
+𝟎 √𝟑
+𝟐 −√𝟑
+𝟐 ]
+ 
+ 
+ 
+[
+𝒗𝒂𝒏
+𝒗𝒃𝒏
+𝒗𝒄𝒏
+] (33) 
+[𝒗𝒅
+𝒗𝒒
+] = [ 𝐜𝐨𝐬𝜽𝒆 𝐬𝐢𝐧𝜽𝒆
+−𝐬𝐢𝐧𝜽𝒆 𝐜𝐨𝐬𝜽𝒆
+][𝒗𝜶
+𝒗𝜷
+] (34) 
+With positive 𝐼𝑖𝑛𝑣 defined from the DC link to the inverter, the AC/DC power balance is: 
+𝑷𝒂𝒄 = 𝟑
+𝟐(𝒗𝒅𝒊𝒅 + 𝒗𝒒𝒊𝒒) = 𝑼𝒅𝒄𝑰𝒊𝒏𝒗 (35) 
+Under zero d-axis current control (𝑖𝑑 = 0), this reduces to 𝑃𝑎𝑐 =
+3
+2𝑣𝑞𝑖𝑞 = 𝑈𝑑𝑐𝐼𝑖𝑛𝑣. Thus, 𝐼𝑖𝑛𝑣 < 0 denotes 
+regenerative electrical power returned from the SPMSM through the VSI to the DC link. 
+ \n===== PAGE 16 =====\nPage 15 
+4.2.3. Bidirectional DC-DC Converter Mathematical Model 
+The non-isolated synchronous buck-boost converter is modeled in CCM [22, 26]. The upper-switch duty 
+ratio is 𝑑 ∈ [0,1], with a complementary lower switch, and the inductor current 𝑖𝐿 is positive from the 
+high-voltage DC link toward the storage interface: 
+𝑳𝒅𝒊𝑳
+𝒅𝒕 = 𝒅𝑼𝒅𝒄 − 𝑼𝒔𝒕𝒐𝒓𝒂𝒈𝒆 − 𝑹𝑳𝒊𝑳 (36) 
+The DC-link capacitor equation couples the inverter and converter, where 𝐼𝑠𝑟𝑐 is the net upstream source 
+current entering the link: 
+𝑪𝒅𝒄
+𝒅𝑼𝒅𝒄
+𝒅𝒕 = 𝑰𝒔𝒓𝒄 − 𝑰𝒊𝒏𝒗 − 𝒅𝒊𝑳 (37) 
+The converter-side current and ideal steady-state voltage ratio are: 
+𝑰𝒄𝒐𝒏𝒗 = 𝒅𝒊𝑳,  𝒅𝟎 =
+𝑼𝒔𝒕𝒐𝒓𝒂𝒈𝒆
+𝑼𝒅𝒄
+ (38) 
+• Buck / regenerative charging: 𝑖𝐿 > 0; power flows from the DC link to the storage interface. 
+• Boost / storage discharge: 𝑖𝐿 < 0; power flows from the storage interface to the DC link. 
+ 
+4.2.4. Power-Flow and Efficiency Relations 
+𝜼𝒎𝒐𝒕𝒐𝒓 = 𝑷𝒎𝒆𝒄𝒉,𝒐𝒖𝒕
+𝑷𝒆𝒍𝒆𝒄,𝒊𝒏
+,  𝜼𝒈𝒆𝒏 = 𝑷𝒆𝒍𝒆𝒄,𝒐𝒖𝒕
+𝑷𝒎𝒆𝒄𝒉,𝒊𝒏
+ (39) 
+𝜼𝒊𝒏𝒗 = 𝑷𝑨𝑪
+𝑷𝑫𝑪
+ (40) 
+𝜼𝒅𝒄−𝒅𝒄 = 𝑷𝒐𝒖𝒕
+𝑷𝒊𝒏
+ (41) 
+Here, 𝜂𝑚𝑜𝑡𝑜𝑟 is defined for motoring operation, while 𝜂𝑔𝑒𝑛 is defined for generating operation. 
+4.3. Regenerative Braking Power and Energy in Elevators 
+Regeneration occurs whenever gravitational imbalance and/or kinetic inertia drives the motor. The 
+recoverable electrical energy is bounded by load imbalance, conversion efficiency, low-speed stator 
+losses, and drive/storage ratings [10, 23]. 
+4.3.1. Regeneration Conditions 
+Let 𝑚𝑐 be the empty-car mass, 𝑚𝑝 the payload mass, and 𝑚𝑤 = 𝑚𝑐 + 0.4𝑚𝑟𝑎𝑡𝑒𝑑 the counterweight mass, 
+consistent with 𝑀𝑐𝑤. Upward motion is defined as positive: 
+𝒎𝒄𝒂𝒓 = 𝒎𝒄 + 𝒎𝒑 (42) 
+𝜟𝒎 = 𝒎𝒄𝒂𝒓 − 𝒎𝒘 (43) 
+𝑭𝒈 = −𝜟𝒎 𝒈 (44) 
+At steady speed, gravity drives the elevator when its force acts in the direction of travel: 
+𝑭𝒈 ⋅ 𝒗 > 𝟎 (45) \n===== PAGE 17 =====\nPage 16 
+• Regenerating steady-speed cases: a lightly loaded car (𝑚𝑝 < 0.4𝑚𝑟𝑎𝑡𝑒𝑑) moving upward, or a 
+heavily loaded car (𝑚𝑝 > 0.4𝑚𝑟𝑎𝑡𝑒𝑑) moving downward. 
+• Motoring steady-speed cases: the elevator moves against the dominant gravitational force. During 
+acceleration and deceleration, inertial forces must also be included; travel direction and load alone 
+do not fully determine the operating mode. 
+4.3.2. Mechanical and Regenerative Power 
+Using shaft or rope quantities: 
+𝑷𝒎𝒆𝒄𝒉 = 𝑻𝝎  or  𝑷𝒎𝒆𝒄𝒉 = 𝑭𝒗 (46) 
+Here, 𝑃𝑚𝑒𝑐ℎ > 0 denotes motoring and 𝑃𝑚𝑒𝑐ℎ < 0 denotes generator operation. The recovered electrical 
+power is: 
+𝑷𝒓𝒆𝒈𝒆𝒏 = 𝜼𝒓𝒆𝒈𝒆𝒏𝐦𝐚𝐱(𝟎,−𝑷𝒎𝒆𝒄𝒉) (47) 
+where 𝜂𝑟𝑒𝑔𝑒𝑛 is the combined generating efficiency of the gearless SPMSM and VSI (typically 0.75-0.90, 
+reflecting the elimination of gearbox friction and rotor copper losses) [10, 16]. 
+4.3.3. Regenerated Energy per Trip: General and Constant-Speed Cases 
+Total trip regenerative energy is the integral of recovered electrical power from trip start 𝑡0 to end 𝑡3: 
+𝑬𝒓𝒆𝒈𝒆𝒏 = ∫ 𝑷𝒓𝒆𝒈𝒆𝒏
+𝒕𝟑
+𝒕𝟎
+(𝒕) 𝒅𝒕 ≈ ∑ 𝑷𝒓𝒆𝒈𝒆𝒏
+𝒌
+(𝒕𝒌)𝜟𝒕 (48) 
+For the constant-speed cruise phase (𝑡1 ≤ 𝑡 < 𝑡2), the travel distance is ℎ𝑐 = 𝑣𝑚𝑎𝑥𝑡𝑐: 
+𝑬𝒓𝒆𝒈𝒆𝒏,𝒄𝒐𝒏𝒔𝒕 ≈ 𝜼𝒓𝒆𝒈𝒆𝒏𝐦𝐚𝐱(𝟎,−𝒔𝜟𝑭)𝒉𝒄 = 𝜼𝒓𝒆𝒈𝒆𝒏𝐦𝐚𝐱(𝟎,−𝒔𝜟𝒎𝒈)𝒉𝒄 (49) 
+𝐸𝑟𝑒𝑔𝑒𝑛,𝑐𝑜𝑛𝑠𝑡 is expressed in joules; divide by 3.6 × 106 to convert to kWh. 
+4.3.4. Regenerative Electrical Power and Energy During Stopping 
+During the stopping (deceleration) interval 𝑡2 ≤ 𝑡 ≤ 𝑡3, the cabin slows linearly from 𝑣𝑚𝑎𝑥 to zero over 
+the stopping duration 𝑡𝑑 = 𝑣𝑚𝑎𝑥/𝑎𝑚𝑎𝑥. The stopping distance is ℎ𝑑 = 𝑣𝑚𝑎𝑥2 /(2𝑎𝑚𝑎𝑥) =
+1
+2𝑣𝑚𝑎𝑥𝑡𝑑, with 
+𝑎(𝑡) = −𝑎𝑚𝑎𝑥 [33, 34]. Substituting 𝑎(𝑡) = −𝑎𝑚𝑎𝑥 into the ideal shaft-torque equation gives: 
+𝑻𝒊𝒅𝒆𝒂𝒍,𝒅𝒆𝒄 = 𝒔𝜟𝑭𝑹 − 𝑱𝒆𝒒
+𝒂𝒎𝒂𝒙
+𝑹  (50) 
+Stopping regeneration threshold. Electrical regeneration occurs during stopping whenever 𝑇𝑖𝑑𝑒𝑎𝑙,𝑑𝑒𝑐 <
+0: 
+𝑱𝒆𝒒
+𝒂𝒎𝒂𝒙
+𝑹 > 𝒔𝜟𝑭𝑹  ⇔ 𝑴𝒆𝒒𝒂𝒎𝒂𝒙 > 𝒔𝜟𝑭 (51) 
+where 𝑀𝑒𝑞 = 𝐽𝑒𝑞/𝑅2 = 𝑀𝑐𝑎𝑏 + 𝑀𝑐𝑤 + (𝐽𝑟𝑜𝑡𝑜𝑟 + 𝐽𝑠ℎ𝑒𝑎𝑣𝑒)/𝑅2 is the total equivalent translational mass. 
+Equation (51) shows that regeneration during stopping occurs not only in load-driven trips (𝑠𝛥𝐹 < 0), but 
+also in balanced trips (𝛥𝐹 = 0) and even in motoring trips (𝑠𝛥𝐹 > 0) whenever the inertial braking force 
+𝑀𝑒𝑞𝑎𝑚𝑎𝑥 exceeds the opposing gravitational imbalance 𝑠𝛥𝐹 [10, 23]. \n===== PAGE 18 =====\nPage 17 
+Instantaneous electrical power during stopping. Multiplying the stopping torque by 𝜔𝑚(𝑡) = 𝑣(𝑡)/𝑅 
+gives the mechanical shaft power during deceleration: 
+𝑷𝒎𝒆𝒄𝒉,𝒅𝒆𝒄(𝒕) = (𝒔𝜟𝑭 − 𝑱𝒆𝒒
+𝑹𝟐 𝒂𝒎𝒂𝒙)[𝒗𝒎𝒂𝒙 − 𝒂𝒎𝒂𝒙(𝒕 − 𝒕𝟐)],  𝒕𝟐 ≤ 𝒕 ≤ 𝒕𝟑 (52) 
+Applying the regenerative-power relation, the instantaneous regenerated electrical power during stopping 
+is a triangular pulse that peaks at the start of deceleration (𝑡 = 𝑡2,  𝑣 = 𝑣𝑚𝑎𝑥) and decreases linearly 
+toward zero as the cabin comes to rest [10, 23]: 
+𝑷𝒓𝒆𝒈𝒆𝒏,𝒅𝒆𝒄(𝒕) = 𝜼𝒓𝒆𝒈𝒆𝒏𝐦𝐚𝐱(𝟎,
+𝑱𝒆𝒒
+𝑹𝟐 𝒂𝒎𝒂𝒙 − 𝒔𝜟𝑭)[𝒗𝒎𝒂𝒙 − 𝒂𝒎𝒂𝒙(𝒕 − 𝒕𝟐)] (53) 
+The peak regenerative stopping power at 𝑡 = 𝑡2 is: 
+𝑷𝒑𝒆𝒂𝒌,𝒅𝒆𝒄 = 𝜼𝒓𝒆𝒈𝒆𝒏𝐦𝐚𝐱(𝟎,
+𝑱𝒆𝒒
+𝑹𝟐 𝒂𝒎𝒂𝒙 − 𝒔𝜟𝑭)𝒗𝒎𝒂𝒙 (54) 
+Closed-form electrical energy generated during stopping. Integrating the stopping regenerative power 
+over 𝑡 ∈ [𝑡2,𝑡3] yields the ideal recoverable stopping energy as the combined kinetic energy of the 
+moving masses and gravitational potential energy over the stopping distance ℎ𝑑 [23, 33]: 
+𝑬𝒓𝒆𝒈𝒆𝒏,𝒅𝒆𝒄 = ∫ 𝑷𝒓𝒆𝒈𝒆𝒏,𝒅𝒆𝒄
+𝒕𝟑
+𝒕𝟐
+(𝒕) 𝒅𝒕 = 𝜼𝒓𝒆𝒈𝒆𝒏𝐦𝐚𝐱(𝟎,𝟏
+𝟐𝑱𝒆𝒒𝝎𝒎𝒂𝒙
+𝟐 − 𝒔𝜟𝑭𝒉𝒅) (55) 
+where 𝜔𝑚𝑎𝑥 = 𝑣𝑚𝑎𝑥/𝑅. In load-driven trips (𝑠𝛥𝐹 < 0), kinetic and potential energies add constructively. 
+In balanced trips (𝛥𝐹 = 0), the recoverable energy is the kinetic-energy contribution alone, 
+1
+2𝐽𝑒𝑞𝜔𝑚𝑎𝑥2 . In 
+motoring trips (𝑠𝛥𝐹 > 0), only the excess of kinetic energy over gravitational work is recovered. 
+SPMSM stator power balance and low-speed stopping cutoff. Under zero d-axis current FOC (𝑖𝑑 = 0) 
+and quasi-steady braking current (𝑑𝑖𝑞/𝑑𝑡 ≈ 0), substituting the q-axis voltage equation into the AC/DC 
+power relation gives the net electrical power returned from the SPMSM stator terminals to the VSI during 
+stopping [23, 24]: 
+𝑷𝒈𝒆𝒏,𝒔𝒕𝒂𝒕𝒐𝒓(𝒕) = −𝑷𝒂𝒄(𝒕) = |𝑻𝒆(𝒕)|𝝎𝒎(𝒕) − 𝟑
+𝟐𝑹𝒔𝒊𝒒
+𝟐(𝒕) − 𝑷𝒇𝒆(𝝎𝒎) (56) 
+Here, 𝑖𝑞 < 0 during braking and 𝑃𝑓𝑒(𝜔𝑚) denotes core (iron) losses. As the cabin approaches zero speed 
+(𝜔𝑚 → 0), mechanical braking power |𝑇𝑒|𝜔𝑚 vanishes, while stator copper loss 
+3
+2𝑅𝑠𝑖𝑞2 remains finite for 
+constant braking torque. Neglecting core losses near standstill, net electrical power generation ceases 
+before complete stop at the regeneration cutoff speed 𝜔𝑐𝑢𝑡 where 𝑣𝑞 = 0 [24]: 
+𝝎𝒄𝒖𝒕 = 𝑹𝒔|𝒊𝒒|
+𝒑𝝀𝒑𝒎
+,  𝒗𝒄𝒖𝒕 = 𝑹𝝎𝒄𝒖𝒕 (57) 
+Below 𝑣𝑐𝑢𝑡, and upon engagement of the mechanical holding brake at final floor leveling, no net electrical 
+energy is recovered (𝑃𝑟𝑒𝑔𝑒𝑛,𝑑𝑒𝑐 = 0). Accounting for this low-speed cutoff over the effective stopping 
+distance ℎ′𝑑 = (𝑣𝑚𝑎𝑥2 − 𝑣𝑐𝑢𝑡
+2 )/(2𝑎𝑚𝑎𝑥), the practically recoverable stopping energy is: 
+𝑬𝒓𝒆𝒈𝒆𝒏,𝒅𝒆𝒄,𝒏𝒆𝒕 = 𝜼𝒓𝒆𝒈𝒆𝒏𝐦𝐚𝐱(𝟎,𝟏
+𝟐𝑱𝒆𝒒(𝝎𝒎𝒂𝒙
+𝟐 − 𝝎𝒄𝒖𝒕
+𝟐 ) − 𝒔𝜟𝑭𝒉′𝒅) (58) \n===== PAGE 19 =====\nPage 18 
+Total regenerated electrical energy per complete trip. Combining the acceleration, constant-speed, and 
+stopping phases gives the total electrical energy recovered per trip [34]: 
+𝑬𝒓𝒆𝒈𝒆𝒏,𝒕𝒓𝒊𝒑 = 𝑬𝒓𝒆𝒈𝒆𝒏,𝒂𝒄𝒄 + 𝑬𝒓𝒆𝒈𝒆𝒏,𝒄𝒐𝒏𝒔𝒕 + 𝑬𝒓𝒆𝒈𝒆𝒏,𝒅𝒆𝒄,𝒏𝒆𝒕 (59) 
+4.3.5. Drive Limits and Losses 
+Recovered power is limited by the rated motor and drive, and by the storage charging capability when 
+storage is used: 
+𝑷𝒂𝒗𝒂𝒊𝒍𝒂𝒃𝒍𝒆 = 𝐦𝐢𝐧(𝑷𝒎𝒐𝒕𝒐𝒓,𝒎𝒂𝒙,𝑷𝒅𝒓𝒊𝒗𝒆,𝒎𝒂𝒙,𝑷𝒔𝒕𝒐𝒓𝒂𝒈𝒆,𝒎𝒂𝒙) (60) 
+𝑷𝒂𝒄𝒕𝒖𝒂𝒍 ≤ 𝑷𝒂𝒗𝒂𝒊𝒍𝒂𝒃𝒍𝒆 (61) 
+𝑃𝑠𝑡𝑜𝑟𝑎𝑔𝑒,𝑚𝑎𝑥 is omitted when no storage unit is used. A simplified efficiency chain is: 
+𝜼𝒐𝒗𝒆𝒓𝒂𝒍𝒍 = 𝜼𝒎𝒐𝒕𝒐𝒓𝜼𝒊𝒏𝒗𝒆𝒓𝒕𝒆𝒓𝜼𝒔𝒕𝒐𝒓𝒂𝒈𝒆 (62) 
+The storage-efficiency term is omitted when energy is returned directly to the building supply. Generated 
+power is reduced by stator copper and iron losses (rotor copper losses are absent in a PMSM because of 
+permanent-magnet excitation), inverter switching and conduction losses, sheave/bearing mechanical 
+friction, and storage losses: 
+𝑷𝒍𝒐𝒔𝒔 = 𝑷𝒈𝒆𝒏𝒆𝒓𝒂𝒕𝒆𝒅 − 𝑷𝒂𝒄𝒕𝒖𝒂𝒍 (63) 
+4.3.6. Braking Torque and Speed Control 
+Generating torque opposes shaft rotation and provides smooth controlled braking [27, 32]. The equivalent 
+rotational dynamics are: 
+∑𝑻 = 𝑱𝒆𝒒𝜶,   𝜶 =
+𝝎𝒇 − 𝝎𝒊
+𝒕𝒅
+ (64) 
+For an ideal gearless traction arrangement without rope slip: 
+𝒗 = 𝑹𝝎𝒎,  𝒂 = 𝑹𝜶 (65) 
+Braking torque is regulated through 𝑖𝑞 to achieve the desired deceleration profile smoothly while 
+accounting for gravity, counterweight imbalance, friction, and transmission efficiency. 
+4.4. Battery Mathematical Model: Enhanced Self-Correcting (ESC) Cell 
+Model 
+The Battery Management System (BMS) of a high-voltage battery infers State of Charge (SOC) from 
+terminal voltage 𝑣(𝑡), current 𝑖(𝑡), and temperature 𝑇(𝑡) using a cell model within an Extended or Sigma-
+Point Kalman Filter. The Enhanced Self-Correcting (ESC) model is a high-fidelity lumped equivalent-
+circuit model for this task [28, 29, 30]. The discharging sign convention is used: 𝑖(𝑡) > 0 during discharge 
+and 𝑖(𝑡) < 0 during charge; 𝑧(𝑡) ∈ [0,1] is SOC (𝑧 = 1 when fully charged); and 𝑄 is total cell capacity 
+in Ah or coulombs. 
+ 
+ \n===== PAGE 20 =====\nPage 19 
+4.4.1. Building Blocks of the ESC Model 
+SOC dynamics and Coulombic efficiency. In an ideal cell, continuous-time Coulomb counting gives: 
+𝒛̇(𝒕) = −𝒊(𝒕)
+𝑸 ,  𝒛(𝒕) = 𝒛(𝒕𝟎) − 𝟏
+𝑸∫ 𝒊
+𝒕
+𝒕𝟎
+(𝝉) 𝒅𝝉 (66) 
+Coulombic efficiency accounts for charge lost to side reactions: 
+𝜼 = Charge Out
+Charge In ,  𝟎 < 𝜼 ≤ 𝟏 (67) 
+By convention, 𝜂[𝑘] = 1 on discharge (𝑖[𝑘] ≥ 0) and 𝜂[𝑘] ≤ 1 (approximately 0.99 for lithium-ion cells) 
+on charge (𝑖[𝑘] < 0): 
+𝒛̇(𝒕) = −𝜼(𝒕)𝒊(𝒕)
+𝑸 ,  𝒛[𝒌 + 𝟏] = 𝒛[𝒌] − 𝜼[𝒌]𝒊[𝒌]𝜟𝒕
+𝑸  (68) 
+Depth of discharge is 𝐷𝑂𝐷(𝑡) = 1 − 𝑧(𝑡). 
+Open-circuit voltage and ohmic drop. In series with the SOC- and temperature-dependent open-circuit 
+voltage 𝑂𝐶𝑉(𝑧(𝑡),𝑇(𝑡)) is the equivalent series resistance 𝑅0: 
+𝒗(𝒕) = 𝑶𝑪𝑽(𝒛(𝒕)) − 𝒊(𝒕)𝑹𝟎,  𝑷𝒍𝒐𝒔𝒔(𝒕) = 𝒊𝟐(𝒕)𝑹𝟎 (69) 
+Diffusion polarization: parallel RC branches. Slow solid-state lithium diffusion (Warburg impedance) 
+is approximated by 𝑁𝑅𝐶 parallel 𝑅𝑗𝐶𝑗 branches: 
+𝒁𝑾(𝒋𝝎) = 𝑨𝑾
+√𝒋𝝎
+≈ ∑
+𝑹𝒋
+𝟏 + 𝒋𝝎𝑹𝒋𝑪𝒋
+𝑵𝑹𝑪
+𝒋=𝟏
+ (70) 
+Using resistor current 𝑖𝑅𝑗 as the state (Plett’s form) gives: 
+𝒅𝒊𝑹𝒋(𝒕)
+𝒅𝒕 = − 𝟏
+𝑹𝒋𝑪𝒋
+𝒊𝑹𝒋(𝒕) + 𝟏
+𝑹𝒋𝑪𝒋
+𝒊(𝒕) (71) 
+A second-order (2RC) model is typical for high-dynamic elevator traction duty cycles, with 𝜏1 = 𝑅1𝐶1 ≈
+1-10 s and 𝜏2 = 𝑅2𝐶2 ≈ 30-300 s. Assuming constant 𝑖[𝑘] over [𝑘𝛥𝑡,(𝑘 + 1)𝛥𝑡]: 
+𝐢𝑹[𝒌 + 𝟏] = 𝑨𝑹𝑪𝐢𝑹[𝒌] + 𝑩𝑹𝑪𝒊[𝒌] (72) 
+The corresponding diagonal-state update for 𝑁𝑅𝐶 branches is: 
+[
+ 
+ 
+ 
+ 𝒊𝑹𝟏[𝒌 + 𝟏]
+𝒊𝑹𝟐[𝒌 + 𝟏]
+⋮
+𝒊𝑹𝑵𝑹𝑪
+[𝒌 + 𝟏]]
+ 
+ 
+ 
+ 
+=
+[
+ 
+ 
+ 𝒆−𝜟𝒕/(𝑹𝟏𝑪𝟏) 𝟎 ⋯ 𝟎
+𝟎 𝒆−𝜟𝒕/(𝑹𝟐𝑪𝟐) ⋯ 𝟎
+⋮ ⋮ ⋱ ⋮
+𝟎 𝟎 ⋯ 𝒆−𝜟𝒕/(𝑹𝑵𝑹𝑪𝑪𝑵𝑹𝑪)]
+ 
+ 
+ 
+[
+ 
+ 
+ 
+ 𝒊𝑹𝟏[𝒌]
+𝒊𝑹𝟐[𝒌]
+⋮
+𝒊𝑹𝑵𝑹𝑪
+[𝒌]]
+ 
+ 
+ 
+ 
++
+[
+ 
+ 
+ 𝟏 − 𝒆−𝜟𝒕/(𝑹𝟏𝑪𝟏)
+𝟏 − 𝒆−𝜟𝒕/(𝑹𝟐𝑪𝟐)
+⋮
+𝟏 − 𝒆−𝜟𝒕/(𝑹𝑵𝑹𝑪𝑪𝑵𝑹𝑪)]
+ 
+ 
+ 
+𝒊[𝒌] (73) \n===== PAGE 21 =====\nPage 20 
+4.4.2. Hysteresis: What Makes the Model Enhanced 
+The ESC model captures path-dependent OCV hysteresis by adding both dynamic hysteresis 𝑀ℎ[𝑘] and 
+instantaneous hysteresis 𝑀0𝑠[𝑘] in series with 𝑂𝐶𝑉(𝑧), 𝑅0, and the 𝑅𝑗𝐶𝑗 branches [29]. 
+Hysteresis decay factor and states. The dimensionless decay factor, where 𝛾 > 0 is the hysteresis rate 
+constant, is: 
+𝑨𝑯[𝒌] = 𝐞𝐱𝐩(−𝜼[𝒌]𝒊[𝒌]𝜸𝜟𝒕
+𝑸 ) (74) 
+The dynamic hysteresis state ℎ[𝑘] ∈ [−1,+1] and instantaneous hysteresis state 𝑠[𝑘] ∈ {−1,+1} update 
+as: 
+𝒉[𝒌 + 𝟏] = 𝑨𝑯[𝒌]𝒉[𝒌] + (𝑨𝑯[𝒌] − 𝟏)𝐬𝐠𝐧(𝒊[𝒌]) (75) 
+𝒔[𝒌] = {𝐬𝐠𝐧(𝒊[𝒌]), |𝒊[𝒌]| > 𝟎
+𝒔[𝒌 − 𝟏], 𝒊[𝒌] = 𝟎  (76) 
+4.4.3. ESC State-Space Equations 
+With state vector 𝐱[𝑘] = [𝑧[𝑘],𝐢𝑅[𝑘]𝑇,ℎ[𝑘]]
+𝑇
+ and input vector 𝐮[𝑘] = [𝑖[𝑘],sgn(𝑖[𝑘])]𝑇: 
+[
+𝒛[𝒌 + 𝟏]
+𝐢𝑹[𝒌 + 𝟏]
+𝒉[𝒌 + 𝟏]
+] = [
+𝟏 𝟎 𝟎
+𝟎 𝑨𝑹𝑪 𝟎
+𝟎 𝟎 𝑨𝑯[𝒌]
+][
+𝒛[𝒌]
+𝐢𝑹[𝒌]
+𝒉[𝒌]
+] +
+[
+ 
+ 
+ −𝜼[𝒌]𝜟𝒕
+𝑸 𝟎
+𝑩𝑹𝑪 𝟎
+𝟎 𝑨𝑯[𝒌] − 𝟏]
+ 
+ 
+ 
+[ 𝒊[𝒌]
+𝐬𝐠𝐧(𝒊[𝒌])] (77) 
+The terminal-voltage output is: 
+𝒗[𝒌] = 𝑶𝑪𝑽(𝒛[𝒌],𝑻[𝒌]) + 𝑴𝟎𝒔[𝒌] + 𝑴𝒉[𝒌] − ∑ 𝑹𝒋
+𝑵𝑹𝑪
+𝒋=𝟏
+𝒊𝑹𝒋[𝒌] − 𝑹𝟎𝒊[𝒌] (78) 
+All parameters (𝜂[𝑘],𝑄,𝛾,𝑅0,𝑅𝑗,𝐶𝑗,𝑀0,𝑀) must be non-negative. 
+4.5. Supercapacitor Mathematical Model 
+4.5.1. Core Physics and Series-RC Model 
+For buffering rapid regenerative-braking pulses, a series-RC supercapacitor model with equivalent series 
+resistance (ESR) provides pulse-energy, voltage, and loss estimates. The charging-current convention is 
+𝑖 > 0 into the positive terminal [10, 23]. 
+𝒒 = 𝑪𝒗𝒄,  𝒊 = 𝑪𝒅𝒗𝒄
+𝒅𝒕  (79) 
+𝒗𝒕 = 𝒗𝒄 + 𝑹𝒔𝒊,  𝑷𝑬𝑺𝑹 = 𝒊𝟐𝑹𝒔 (80) 
+𝑬(𝒗𝒄) = 𝟏
+𝟐𝑪𝒗𝒄
+𝟐,  𝑬𝒖𝒔𝒂𝒃𝒍𝒆 = 𝟏
+𝟐𝑪(𝑽𝒎𝒂𝒙
+𝟐 − 𝑽𝒎𝒊𝒏
+𝟐 ) (81) 
+Including a parallel leakage resistance 𝑅𝐿 for self-discharge, the state-space representation 
+(𝑥 = 𝑣𝑐,  𝑢 = 𝑖,  𝑦 = 𝑣𝑡) is: \n===== PAGE 22 =====\nPage 21 
+𝒙̇ = − 𝟏
+𝑹𝑳𝑪𝒙 + 𝟏
+𝑪𝒖,  𝒚 = 𝒙 + 𝑹𝒔𝒖 (82) 
+4.5.2. Sizing and Bank Scaling 
+For 𝑁𝑠 cells in series and 𝑁𝑝 cells in parallel: 
+𝑪𝒃𝒂𝒏𝒌 = 𝑵𝒑
+𝑵𝒔
+𝑪𝒄𝒆𝒍𝒍,  𝑹𝒃𝒂𝒏𝒌 = 𝑵𝒔
+𝑵𝒑
+𝑹𝒄𝒆𝒍𝒍 (83) 
+The minimum bank capacitance required to absorb a regenerative-energy pulse 𝐸𝑠𝑡𝑜𝑟𝑒,𝑟𝑒𝑞 from pre-event 
+voltage 𝑉𝑠𝑡𝑎𝑟𝑡 up to 𝑉𝑚𝑎𝑥 is: 
+𝑪𝒃𝒂𝒏𝒌 ≥
+𝟐𝑬𝒔𝒕𝒐𝒓𝒆,𝒓𝒆𝒒
+𝑽𝒎𝒂𝒙𝟐 − 𝑽𝒔𝒕𝒂𝒓𝒕
+𝟐  (84) 
+The normalized State of Energy (SoE) of the supercapacitor is: 
+𝑺𝒐𝑬𝑺𝑪 = 𝒗𝒄
+𝟐 − 𝑽𝒎𝒊𝒏
+𝟐
+𝑽𝒎𝒂𝒙𝟐 − 𝑽𝒎𝒊𝒏
+𝟐  (85) 
+5. ANALYTICAL AND EXPERIMENTAL WORK  
+(Energy analysis, hybrid storage modelling and protection design) 
+Case study: Alberto Sassi G-180 T3, 630 kg, 2:1 roping, 0.8 m/s, 10 m trip   
+Table 1. Key results of the case study (equal-weight traffic mix of ten load/direction cases). 
+Quantity Mean per one-way trip At 500 trips/day, 365 
+days/year 
+Gross regenerated energy at the DC link 2.002 Wh 365.4 kWh/year 
+Energy stored in the battery 1.826 Wh 333.2 kWh/year (0.913 
+kWh/day) 
+Energy returned to the drive from storage 1.665 Wh 303.9 kWh/year 
+Grid saving of the traction drive 48.7 % 303.9 of 624.4 kWh/year 
+ 
+The mathematical model reduces regenerative braking to a few relations: F = ma, E = ½mv², P = dW/dt and 
+Pregen = η·Pbrake. This analysis applies them to the gearless Alberto Sassi G-180 T3 [35] fed by an Altivar 71 
+drive [36], with energy terminology from ISO 25745 -2 [37]. It first finds how much energy a trip returns, 
+then follows that energy through storage to the grid saving, and finally models the storage and its protection. 
+5.1. Regenerative Energy of the Elevator 
+5.1.1 Model and input basis 
+The model is a translational-mass model of the car, payload and counterweight, with an aggregate loss factor 
+for the shaft and the motor/drive. Rotor and sheave inertia and separate friction terms are not included. The 
+inputs are listed in Table 2. 
+Table 2. Input register of the case study. 
+Item Value used 
+Traction machine Alberto Sassi G-180 T3, gearless, 20 poles; 3.5 kW and 130 N·m at the selected 
+operating point [1] 
+Payload / roping / speed Q = 630 kg / 2:1 / 0.80 m/s (sheave diameter 120 mm, 254.6 rpm) \n===== PAGE 23 =====\nPage 22 
+Empty car, counterweight mc = 900 kg; balance factor β = 0.45, so mw = mc + β Q = 1,183.5 kg 
+Trip profile 10 m: 2.5 s acceleration, 8 m at 0.8 m/s, 2.5 s deceleration (a = 0.32 m/s²) 
+Efficiencies Shaft ηs = 0.85; motor/drive regeneration ηe = 0.90; ηtotal = 0.765 
+Traffic mix Five loads (0, 25, 45, 75, 100 % of Q) × two directions, equally weighted 
+ 
+The car-side imbalance, the equivalent moving mass, and the motor force and power follow from: 
+ 𝜟𝒎 = 𝒎𝑳 − 𝜷𝑸 (86) 
+ 𝑴𝐞𝐪 = 𝒎𝒄 + 𝒎𝒘 + 𝒎𝑳 (87) 
+ 𝑭𝒎 = 𝑴𝐞𝐪 𝒂 + 𝜟𝒎 𝒈 (89) 
+ 𝑷𝒎 = 𝑭𝒎 𝒗 (90) 
+where mL is the payload mass in the car, Q the rated payload, β the balance factor, mc and mw the car and 
+counterweight masses, a the car acceleration, g = 9.81 m/s² and v the car speed. A negative Pm means the 
+machine is generating. Regeneration therefore occurs whenever the imbalance and the velocity have 
+opposite signs, not only when the car stops. The power seen at the DC link follows from the aggregate 
+efficiency: 
+ 𝜼𝐭𝐨𝐭𝐚𝐥 = 𝜼𝒔𝜼𝒆 = 𝟎.𝟖𝟓 × 𝟎.𝟗𝟎 = 𝟎.𝟕𝟔𝟓 (91) 
+ 𝑷𝐃𝐂,𝐫𝐞𝐠𝐞𝐧 = 𝜼𝐭𝐨𝐭𝐚𝐥(−𝑷𝒎),  𝑷𝒎 < 𝟎 (92) 
+ 𝑷𝐃𝐂,𝐝𝐫𝐚𝐰 = 𝑷𝒎
+𝜼𝐭𝐨𝐭𝐚𝐥
+,  𝑷𝒎 > 𝟎 (93) 
+5.1.2 Regeneration on a single 10 m trip 
+Fig. 1 shows why the trip is integrated in three parts. The full car descending and the empty car ascending 
+return power during acceleration and cruise and keep returning it while stopping. The balanced car recovers 
+only during deceleration and has to draw power to accelerate. 
+ 
+Fig. 1. Car speed and DC-link power for three representative cases. Positive power is returned to the DC link. 
+During the final deceleration (duration td, initial speed v0) the energy absorbed by the machine, and the part 
+that reaches the DC link, are 
+ 𝑬𝐚𝐛𝐬,𝐬𝐭𝐨𝐩 = 𝟏
+𝟐𝑴𝐞𝐪𝒗𝟎
+𝟐 − 𝟏
+𝟐𝒔 𝜟𝒎 𝒈 𝒗𝟎𝒕𝒅 (94) 
+ 𝑬𝐃𝐂,𝐬𝐭𝐨𝐩 = 𝜼𝐭𝐨𝐭𝐚𝐥𝐦𝐚𝐱(𝑬𝐚𝐛𝐬,𝐬𝐭𝐨𝐩,𝟎) (95) 
+where s = +1 for upward and −1 for downward travel. Only the positive part is recoverable. The second term 
+of (8) is the gravitational work of the imbalance along the stopping distance v0td/2: an overhauling load adds 
+to the kinetic energy, whereas a balanced car can only return kinetic energy. 
+\n===== PAGE 24 =====\nPage 23 
+Fig. 2 and Table 3 give the gross energy returned to, and drawn from, the DC link for each load and direction. 
+ 
+Fig. 2. Gross energy returned to, and drawn from, the DC link for each load and direction (10 m trip). 
+Table 3. Energy per one-way trip at the DC link. Regeneration is the sum of acceleration + cruise and the final 
+deceleration. 
+Payload Δm (kg) Up: regen (Wh) Up: draw (Wh) Down: regen 
+(Wh) 
+Down: draw 
+(Wh) 
+Empty (0 %) −283.5 5.910 0.000 0.000 10.099 
+25 % Q −126.0 2.627 0.000 0.000 4.488 
+45 % Q (balanced) 0.0 0.161 0.275 0.161 0.275 
+75 % Q +189.0 0.000 6.732 3.940 0.000 
+Full (100 %) +346.5 0.000 12.343 7.223 0.000 
+ 
+Averaged over the ten equally weighted cases, the mean gross recovery is 2.002 Wh per trip: 1.708 Wh from 
+acceleration and cruise plus 0.294 Wh from deceleration. The mean energy drawn from the DC link is 3.421 
+Wh per trip. Only the four overhauling cases (empty up, 25 % up, 75 % down, full down) are strong sources; 
+the balanced car is a small net consumer. 
+At 0.8 m/s a stop alone returns only 0.16 to 0.91 Wh, about one eighth of the full -car trip total, so cruise -
+phase overhauling dominates the recovery. Lengthening the deceleration ramp raises the energy recovered 
+by an overhauling load and lowers the peak power. The 1.5 s full -car stop would need 145.4 N·m, above 
+the 140 N·m rated torque of the machine, while the 2.5 s ramp needs 128.0 N·m, which is why the 2.5 s 
+ramp is used. 
+5.2. Storage Path, Battery Energy and Grid Saving 
+5.2.1 Energy stored in the battery 
+Recovered energy reaches the store through the bidirectional DC-DC converter and is returned through the 
+same path. The efficiencies in Table 4 are assumptions to be replaced by datasheet values in the detailed 
+storage design. 
+Table 4. Assumed storage-path efficiencies. 
+Stage Efficiency Note 
+Bidirectional DC-DC converter, each direction 0.95 Assumed 
+Battery charge or discharge, each direction 0.96 Assumed 
+Charge path ηin = discharge path ηout 0.912 0.95 × 0.96 
+Storage round trip ηrt = ηin·ηout 0.832 0.912 × 0.912 
+ 
+\n===== PAGE 25 =====\nPage 24 
+The mean trip energy is the average of the ten cases, and the energy stored and later returned follow from 
+the path efficiencies: 
+ 𝑬‾ = 𝟏
+𝟏𝟎∑𝑬𝒊
+𝟏𝟎
+𝒊=𝟏
+ (96) 
+ 𝑬𝐬𝐭𝐨𝐫𝐞𝐝 = 𝜼𝐢𝐧𝑬𝐫𝐞𝐠𝐞𝐧 = 𝟎.𝟗𝟏𝟐 × 𝟐.𝟎𝟎𝟐 𝐖𝐡 = 𝟏.𝟖𝟐𝟔 𝐖𝐡 (97) 
+ 𝑬𝐫𝐞𝐭 = 𝜼𝐨𝐮𝐭𝑬𝐬𝐭𝐨𝐫𝐞𝐝 = 𝟎.𝟗𝟏𝟐 × 𝟏.𝟖𝟐𝟔 𝐖𝐡 = 𝟏.𝟔𝟔𝟓 𝐖𝐡 (98) 
+On average the battery therefore receives 1.83 Wh per trip, or 0.91 kWh/day and 333 kWh/year at 500 
+trips/day. The largest single-trip charge is the full-car descent: 7.223 Wh at the DC link, or 6.59 Wh in the 
+battery. This is a small energy flow; the stor age is sized by power, because the peak regenerative DC -link 
+power reaches about 2.6 kW at the start of the full-car stop. A converter rated for that peak and a store with 
+high power density fit this duty better than a large battery. 
+5.2.2 Grid-electricity saving 
+The baseline is the traction drive without recovery, where all regenerated energy is lost in the braking resistor 
+and every motoring demand is drawn from the grid. With recovery, the energy returned from storage 
+replaces part of that demand one-for-one at the DC link. The grid energy, the saving fraction and the annual 
+energy are 
+ 𝑬𝐠𝐫𝐢𝐝 = 𝑬𝐝𝐫𝐚𝐰 − 𝑬𝐫𝐞𝐭 (99) 
+ 𝑺 = 𝑬𝐫𝐞𝐭
+𝑬𝐝𝐫𝐚𝐰
+=
+𝜼𝐫𝐭𝑬𝐫𝐞𝐠𝐞𝐧
+𝑬𝐝𝐫𝐚𝐰
+= 𝟎.𝟖𝟑𝟐 × 𝟐.𝟎𝟎𝟐
+𝟑.𝟒𝟐𝟏 = 𝟎.𝟒𝟖𝟕 (100) 
+ 𝑬𝐲𝐞𝐚𝐫 = 𝑬‾  𝑵𝐭𝐫𝐢𝐩𝐬𝑵𝐝𝐚𝐲𝐬 (101) 
+where Ntrips is the number of trips per day and Ndays the operating days per year. The mean values give S = 
+48.7 %. With an ideal, lossless store the same trip mix would give 58.5 % (2.002/3.421). Table 5 shows that 
+the percentage does not depend on the trip count; the absolute saving scales linearly with it. 
+Table 5. Annual energy balance of the traction drive at the DC link (365 operating days/year). 
+Trips/day Baseline draw 
+(kWh/y) 
+Gross regen. 
+(kWh/y) 
+Stored 
+(kWh/y) 
+Returned 
+(kWh/y) 
+Grid with 
+recovery (kWh/y) 
+Saving 
+200 249.7 146.2 133.3 121.6 128.2 48.7 % 
+500 624.4 365.4 333.2 303.9 320.5 48.7 % 
+800 999.0 584.6 533.2 486.3 512.7 48.7 % 
+ 
+The saving is fixed by the traffic mix and the efficiencies. Fig. 3 shows its sensitivity to the storage round-
+trip efficiency and the motor/drive efficiency ηe. At the assumed 83.2 % round trip the saving is 43.4 % for 
+ηe = 0.85 and 54.2 % for ηe = 0.95. Holding ηe at 0.90, a 70 % round trip gives 41.0 % and a 95 % round trip 
+gives 55.6 %. 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 3. Sensitivity of the grid saving to the storage round-trip efficiency and the motor/drive efficiency. 
+\n===== PAGE 26 =====\nPage 25 
+How to read these results. 
+• Scope. The percentage refers to the energy the traction drive needs to move the car. Standby power, 
+lighting, door operators, ventilation and control electronics are not in the baseline; including them 
+lowers the whole-elevator saving. 
+• Traffic mix. The equal weighting of five loads and two directions is illustrative. A building with mostly 
+lightly loaded cars, or heavy morning down -traffic, shifts both regeneration and draw, so the 48.7 % 
+should be replaced by a figure from a trip counter or operating log. 
+• Model simplifications.  Rotor and sheave inertia, friction, rope elasticity and brake timing are not 
+modelled, and ηtotal is a study input. The values are analytical estimates, not measurements. 
+• Hardware. The exact ATV71 model, its rating and the motor electrical data are not in the supplied files. 
+The ATV71 manual provides grid feedback only through an external Active Front End [36], so the DC-
+bus connection point and voltage window must be verified before any storage interface is designed. 
+5.3. Energy-Storage Modelling and Hybrid Management 
+5.3.1 Architecture, interface and sign conventions 
+The proposed HESS combines a 13S NMC Li -ion pack (nominal 48 V, 80 Ah) with a 48 V / 165 F 
+supercapacitor (SC) bank behind a bidirectional converter of constant efficiency ηconv = 0.95. The hard 
+constraints exported to the energy-management system (EMS) are 
+ 𝟐𝟒 𝐕 ≤ 𝒗𝒕 ≤ 𝟒𝟖 𝐕,  −𝟖𝟎 𝐀 ≤ 𝒊𝐛𝐚𝐭𝐭 ≤ 𝟏𝟔𝟎 𝐀 (102) 
+i.e. a charge limit of 80 A (1.0C) and a discharge limit of 160 A (2.0C). Literature uses opposite current 
+conventions for the two devices: for the battery ibatt > 0 is discharge, for the SC isc > 0 is charge. They are 
+unified on the DC bus, where Pregen,net > 0 means power entering storage: 
+ 𝑷𝐁𝐚𝐭𝐭,𝐛𝐮𝐬 = −𝜼𝐜𝐨𝐧𝐯
+±𝟏 𝒗𝐛𝐚𝐭𝐭𝒊𝐛𝐚𝐭𝐭 (103) 
+ 𝑷𝐒𝐂,𝐛𝐮𝐬 = 𝜼𝐜𝐨𝐧𝐯
+∓𝟏 𝒗𝒕𝒊𝐬𝐜 (104) 
+The upper sign applies when the current is positive. The bus power balance, including the braking resistor 
+Pbrake and the converter loss, is 
+ 𝑷𝐫𝐞𝐠𝐞𝐧,𝐧𝐞𝐭 = 𝑷𝐒𝐂,𝐛𝐮𝐬 + 𝑷𝐁𝐚𝐭𝐭,𝐛𝐮𝐬 + 𝑷𝐛𝐫𝐚𝐤𝐞 + 𝑷𝐜𝐨𝐧𝐯,𝐥𝐨𝐬𝐬 (105) 
+5.3.2 Lithium-ion battery model 
+Following Plett [ 38], four model levels were compared: static OCV/ Rint, a Randles/Warburg impedance 
+model (physically direct but fractional-order and impractical for real-time use), the 2-RC Thévenin model 
+(separates fast activation and slow diffusion, linear, no hysteresis), and the full 2 -RC enhanced self -
+correcting (ESC) model with dynamic and instantaneous hysteresis. The full ESC model validates cell P14 
+across temperature; the linear 2 -RC Thévenin model ( M = M0 = 0) governs the 13S pack in the dispatch 
+simulations. The state equations are 
+ 𝒅𝒛
+𝒅𝒕 = −𝜼(𝒊𝐛𝐚𝐭𝐭)
+𝑸  𝒊𝐛𝐚𝐭𝐭 (106) 
+ 𝒅𝒊𝑹𝒋
+𝒅𝒕 =
+𝒊𝐛𝐚𝐭𝐭 − 𝒊𝑹𝒋
+𝑹𝒋𝑪𝒋
+,  𝒋 = 𝟏,𝟐 (107) 
+ 𝒗𝐛𝐚𝐭𝐭 = 𝐎𝐂𝐕(𝒛) − 𝑹𝟎𝒊𝐛𝐚𝐭𝐭 − 𝑹𝟏𝒊𝑹𝟏 − 𝑹𝟐𝒊𝑹𝟐 (108) 
+ 𝑷𝐥𝐨𝐬𝐬,𝐛𝐚𝐭𝐭 = 𝑹𝟎𝒊𝐛𝐚𝐭𝐭
+𝟐 + 𝑹𝟏𝒊𝑹𝟏
+𝟐 + 𝑹𝟐𝒊𝑹𝟐
+𝟐  (109) \n===== PAGE 27 =====\nPage 26 
+where z is the state of charge, Q the capacity, iRj the polarisation currents, R0 the ohmic resistance and Rj, Cj 
+the RC branches. The coulombic efficiency is η = 1.00 for ibatt ≥ 0 and 0.99 for ibatt < 0. The full ESC model 
+adds the hysteresis terms M h + M0 s to the terminal voltage. 
+5.3.3 Supercapacitor model 
+Following Zubieta and Bonert [39] and the Simscape conventions [40], [41], a series-RC baseline (vt = vc + 
+Rsi) is benchmarked against a three -branch nonlinear RC model with an immediate branch ( R0, voltage-
+dependent capacitance), delayed and long-term branches (R1C1, R2C2) and a leakage resistance RL: 
+ 𝒗𝒕 = 𝒊𝐬𝐜 + ∑ 𝒗𝒌
+𝟐
+𝒌=𝟎 /𝑹𝒌
+∑ 𝟏𝟐
+𝒌=𝟎 /𝑹𝒌 + 𝟏/𝑹𝑳
+ (110) 
+ 𝒅𝒗𝟎
+𝒅𝒕 = 𝒗𝒕 − 𝒗𝟎
+𝑹𝟎 𝑪𝒅𝟎(𝒗𝟎) (111) 
+ 𝒅𝒗𝒌
+𝒅𝒕 = 𝒗𝒕 − 𝒗𝒌
+𝑹𝒌𝑪𝒌
+,  𝒌 = 𝟏,𝟐 (112) 
+ 𝑪𝒅𝟎(𝒗𝟎) = 𝑪𝟎 + 𝑲𝒗𝐦𝐚𝐱(𝒗𝟎,𝟎) (113) 
+The stored energy, the heat dissipated and the state of energy are 
+ 𝑬𝐒𝐂 = 𝟏
+𝟐𝑪𝟎𝒗𝟎
+𝟐 + 𝟏
+𝟑𝑲𝒗[𝐦𝐚𝐱(𝒗𝟎,𝟎)]𝟑 + 𝟏
+𝟐𝑪𝟏𝒗𝟏
+𝟐 + 𝟏
+𝟐𝑪𝟐𝒗𝟐
+𝟐 (114) 
+ 𝑷𝐡𝐞𝐚𝐭,𝐒𝐂 = ∑
+(𝒗𝒕 − 𝒗𝒌)𝟐
+𝑹𝒌
+𝟐
+𝒌=𝟎
++ 𝒗𝒕
+𝟐
+𝑹𝑳
+ (115) 
+ 𝐒𝐨𝐄𝐒𝐂 = 𝟏𝟎𝟎 𝑬𝐒𝐂 − 𝑬𝐦𝐢𝐧
+𝑬𝐦𝐚𝐱 − 𝑬𝐦𝐢𝐧
+ (116) 
+ 
+5.3.4 Frequency-split energy management 
+A low-pass filter with time constant τf = 60 s routes the smooth base power to the battery and the high -
+frequency surges to the SC: 
+ 𝝉𝒇
+𝒅𝑷𝒇
+𝒅𝒕 + 𝑷𝒇 = 𝑷𝐫𝐞𝐠𝐞𝐧,𝐧𝐞𝐭,  𝑷𝐁𝐚𝐭𝐭,𝐫𝐞𝐟 = 𝑷𝒇, 𝑷𝐒𝐂,𝐫𝐞𝐟 = 𝑷𝐫𝐞𝐠𝐞𝐧,𝐧𝐞𝐭 − 𝑷𝒇 (117) 
+During non-regeneration intervals a reserve ramp (40–46 V) restores SC headroom, and an exact quadratic 
+dispatch enforces all limits using the stiff solver ode15s. Table 6 lists the parameters used in the simulations. 
+Table 6. Assumed parameters for the standalone SC and coupled HESS simulations. 
+Subsystem Value 
+Li-ion pack (2-RC) 13S NMC, nominal 48 V; Q = 80 Ah; OCV range 39.0–54.34 V; R0/R1/R2 = 13/5/8 
+mΩ; C1/C2 = 2000/20000 F; ηchg = 0.99 
+Li-ion limits Ichg,max = 80 A (1.0C); Idis,max = 160 A (2.0C) 
+SC bank (48 V / 165 F) Window 24–48 V; series-RC: 6.3 mΩ, 165 F; three-branch: R0 = 6.5 mΩ, C0 = 80 F, 
+Kv = 1.2 F/V; R1 = 0.35 Ω, C1 = 25 F; R2 = 2.5 Ω, C2 = 20 F; RL = 9.2 kΩ 
+Converter and EMS ηconv = 0.95; τf = 60 s; reserve ramp 40 V / 46 V 
+ 
+ 
+ \n===== PAGE 28 =====\nPage 27 
+5.4. Simulation Results 
+5.4.1 Li-ion cell validation and regenerative limits (cell P14) 
+Across −25 °C to +45 °C (cell P14, ≈14.5 Ah) the full ESC model cuts the +25 °C dynamic-discharge RMSE 
+from 31.2 mV (static OCV) and 7.0 mV (2-RC) to 4.5 mV (−85.6 %), and the CC/CV charge RMSE from 
+29.3 mV to 8.9 mV (−69.6 %). At −25 °C the static OCV error rises to ≈198 mV and the 2-RC error to ≈106 
+mV, whereas the full ESC model holds ≈31 mV. In charging, the full ESC RMSE stays between 7.4 mV 
+(+5 °C) and 17.2 mV (−15 °C), against 25.6–35.2 mV for static OCV (Fig. 4). 
+To further evaluate the predictive performance of the proposed battery model, a comparative validation is 
+conducted across different ambient temperatures. The analysis considers two operating conditions: 
+dynamic discharge and Constant-Current/Constant-Voltage (CC/CV) charging. Four modeling approaches 
+are examined, including the static Open-Circuit Voltage (OCV) model, the R0 model, the 2-RC 
+polarization model, and the full Enhanced Self-Correcting (ESC) model. The Root Mean Square Error 
+(RMSE) is used to quantify the deviation between predicted and measured terminal voltages, providing a 
+direct comparison of model accuracy under different thermal conditions. 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 4(a). Cross-temperature validation of battery voltage prediction accuracy under dynamic discharge 
+conditions, showing the RMSE comparison among the static OCV, R0, 2-RC, and full ESC models. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 29 =====\nPage 28 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 4(b). Cross-temperature validation of battery voltage prediction accuracy during CC/CV charging, comparing the RMSE 
+performance of the four battery models. 
+Under ten 60 s regenerative cycles at +25 °C (−14.5 A sustained, −29 A spikes) the state of charge rises 
+from 60.0 % to 68.6 % at −0.118 kW peaks, and the terminal voltage climbs from 3.90 V to 4.05 V, an over-
+voltage risk missed by the simpler models. In the overpotential decomposition of cycle 3 the ≈3.996 V peak 
+splits into ≈52 mV ohmic drop, ≈20 mV diffusion and 9 –10 mV hysteresis; the slow branch iR2 does not 
+relax during rest, which causes voltage ratcheting (Fig. 5). 
+The dynamic battery response during repetitive regenerative braking is investigated through ten consecutive 
+charging cycles at +25 °C. The applied regenerative current profile, terminal-voltage evolution, cumulative 
+State of Charge (SOC), and instantaneous  electrical power are analyzed to assess the effects of repeated 
+energy recovery on battery operation. In addition, a detailed investigation of the third regenerative cycle is 
+performed to examine the individual contributions of ohmic resistance, diffusion polarization, and hysteresis 
+to the terminal-voltage response. This analysis provides insight into the voltage accumulation and relaxation 
+behavior that may lead to regenerative overvoltage limitations. 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 5(a). Applied regenerative duty-cycle current profile over ten consecutive cycles at +25 °C, where 
+negative current represents battery charging. 
+ 
+ 
+ 
+ 
+ 
+Fig. 5(b). Predicted battery terminal-voltage response during repetitive regenerative charging, illustrating the 
+voltage evolution and comparison among the investigated battery models. 
+\n===== PAGE 30 =====\nPage 29 
+ 
+ 
+ 
+ 
+Fig. 5(c). Cumulative battery State of Charge (SOC) evolution during ten consecutive regenerative braking 
+cycles, showing the gradual increase in stored charge. 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 5(d). Instantaneous battery electrical power during repetitive regenerative operation, illustrating the 
+charging power variations throughout the applied duty cycle. 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 5(e). Comparison of predicted terminal voltage among the investigated battery models during the third 
+regenerative cycle (120–180 s). 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 5(f). Physical overpotential decomposition of the full ESC model during the third regenerative cycle, 
+identifying the ohmic, diffusion, and hysteresis contributions. 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 5(g). Internal RC branch polarization currents during the third regenerative cycle, showing the dynamic 
+response and relaxation behavior of the polarization branches. 
+\n===== PAGE 31 =====\nPage 30 
+The safe regenerative acceptance (30 s pulses, 4.2 V cutoff, SOC = 60 %) falls from 3.0C above +6 °C to 
+≈1.0C at −10 °C and below 0.4C at −25 °C (Fig. 6). Indicatively, 0.4C on an 80 Ah pack is 32 A, about 1.5 
+kW at 48 V, which is below the 2.6 kW regenera tive peak of Section 2. This motivates supercapacitor 
+hybridisation. 
+The regenerative charging capability of the lithium-ion battery is further evaluated under different thermal 
+conditions. An electro-thermal assessment is performed at an initial SOC of 60%, considering a maximum 
+allowable cell voltage of 4.2 V and regenerative pulses with a duration of 30 s. The analysis determines the 
+maximum permissible regenerative C-rate as a function of cell temperature. The resulting voltage contours 
+and charging -acceptance limits illustrate the significant reduction in battery chargi ng capability at low 
+temperatures and identify the operating conditions under which additional energy storage support becomes 
+necessary. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 6(a). Peak terminal-voltage contours as a function of regenerative pulse C-rate and cell temperature, with 
+the red boundary indicating the 4.2 V maximum safety limit. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 6(b). Maximum permissible regenerative charging C-rate for 30 s pulses at an initial SOC of 60%, 
+illustrating the temperature-dependent charging acceptance limit. 
+ 
+ 
+\n===== PAGE 32 =====\nPage 31 
+5.4.2 Supercapacitor model benchmark 
+The series-RC (6.3 mΩ, 165 F) and three -branch models were compared under +100 A for 10 s (after 2 s 
+pre-rest) and 60 s rest from 30 V. Both match the 0.64 V ESR step and the ohmic drop. The three -branch 
+model charges faster (0.74 V/s, peaking at 38.0 V ag ainst 36.7 V) and captures a −1.110 V redistribution 
+during rest, whereas the series -RC model stays flat at 36.06 V. Its dissipation ramps to ≈125 W with a 60  
+W→1 W redistribution tail, against a flat 63 W for the series-RC model; the stored-energy gain is ≈33.5 kJ 
+with ≈0.5 kJ lost during rest (Fig. 7). 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 7. Supercapacitor pulse-rest voltage transient and thermal dissipation / stored energy, series-RC versus three-
+branch model. 
+\n===== PAGE 33 =====\nPage 32 
+5.4.3 Coupled HESS versus battery-only system 
+Scenario A is three cycles of [10 s at +10 kW regeneration, 15 s rest, 10 s at −6 kW motoring, 15 s rest] 
+(300 kJ regenerated). Scenario B starts from VSC,0 = 45 V and applies +12 kW for 10 s. The results are 
+summarised in Table 7 and Fig. 8. 
+Table 7. System-level comparison (Scenario A cyclic operation, Scenario B stress test). 
+Indicator Battery-only Proposed HESS Impact 
+A: peak battery current |ibatt| 137.0 A (1.71C) 31.5 A (0.39C) −77.0 % stress 
+A: peak regen charge / 
+motoring discharge 
+−80.0 A (clamped) / 
++137.0 A 
+−31.5 A / ≈0.0 A SC covers 100 % of 
+motoring 
+A: braking-resistor power 
+Pbrake 
+> 0 kW (surplus wasted) 0.0 kW 100 % bus regen 
+capture 
+A: SC voltage and SoE window N/A 27.1–46.6 V (20–76 %) Inside [24, 48] V 
+B: SC saturation clamping N/A Clamped at 48.0 V (t = 
+0.9 s) 
+Zero overshoot, safe 
+spillover 
+The dynamic performance of the proposed Hybrid Energy Storage System (HESS) is evaluated through 
+two simulation scenarios to investigate its effectiveness in managing regenerative braking energy and 
+protecting the battery from excessive current and voltage stress. Scenario A examines repetitive 
+regenerative braking and motoring cycles, focusing on the power-sharing strategy between the battery and 
+supercapacitor. Scenario B investigates the system response to a high-power regenerative pulse under a 
+high initial supercapacitor voltage condition. The analysis covers DC-bus power allocation, supercapacitor 
+voltage and State of Energy (SoE), overvoltage protection, and regenerative power spillover management. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 8(a). Frequency-split Energy Management System (EMS) power allocation during repetitive regenerative 
+braking and motoring cycles, showing the contributions of the supercapacitor, battery pack, and braking 
+resistor. 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 34 =====\nPage 33 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 8(b). Supercapacitor bank terminal-voltage and State of Energy (SoE) trajectories during repetitive 
+operating cycles, illustrating the utilization of the available energy-storage window. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 8(c). Supercapacitor overvoltage protection response during a high-power regenerative pulse, 
+demonstrating voltage clamping at the maximum allowable terminal voltage of 48 V. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 8(d). Regenerative power distribution between the supercapacitor, battery pack, and dynamic braking 
+resistor during the high-power stress test, illustrating the management of excess regenerative energy. 
+ 
+ 
+ 
+\n===== PAGE 35 =====\nPage 34 
+In Scenario A the battery -only baseline hits its −80.0 A charge clamp on every braking pulse and draws 
++137.0 A motoring spikes; the HESS removes the spikes and keeps the battery power below 1.6 kW while 
+the SC absorbs all +10 kW of braking and supplies th e −6 kW of motoring. In Scenario B the SC voltage 
+clamps at 48.0 V at t = 0.9 s with zero overshoot; PSC tapers from 12 kW to 0.2 kW as PBatt caps at ≈4.2 kW 
+(80 A) and the resistor absorbs ≈7.6 kW; during rest the SC returns energy to the battery. 
+Relation to the case study. The stress profiles move 300 kJ (≈83 Wh) in one test, about 45 times the 1.83 
+Wh mean trip of Section 2, at 10 –12 kW against the 2.6 kW peak of the G -180 T3 case. At that peak the 
+battery bus current is only about 54 A at 48 V (≈0.68C on 80 Ah), but the cold-weather limit of Section 4.1 
+cuts acceptance well below it. The qualitative conclusion therefore transfers: the duty is power-dominated, 
+and an SC stage protects the battery in cold or repetitive operation. A battery -only store suffices for low -
+traffic elevators (< 0.5C), whereas repetitive multi -kilowatt duty favours the HESS. Regarding model 
+choice, the series-RC SC model suffices for rough sizing, the three-branch model is essential for relaxation 
+and thermal loss, the full  ESC model is needed for cold -weather and LFP BMS estimation, and the 2 -RC 
+Thévenin model balances accuracy and speed for NMC dispatch. 
+5.5. Protection System Design 
+The storage branch is an add -on: it must preserve the original, manufacturer -approved braking path. 
+Protection is therefore layered (component hardware protection, battery-management protection, drive-level 
+protection and independent elevator safety functi ons) and follows the applicable standards [ 42]–[45] as 
+design references, not as a claim of certification. The add-on has not been certified against any of them. 
+ 
+Fig. 9. Conceptual protection architecture: the storage branch is an add-on, and the OEM-approved braking path 
+remains independent. 
+ 
+Table 8. Main protection functions (conceptual). 
+Hazard / fault Monitoring or detection Required response 
+DC-link overvoltage DC-link voltage Vdc; rate of rise Limit or inhibit storage operation; coordinate 
+with the drive’s approved braking path 
+DC-DC overcurrent / 
+short circuit 
+Inductor and port currents; converter 
+fault status 
+Hardware current protection; controlled 
+isolation of the add-on branch 
+Battery limit violation BMS cell voltage, pack current, 
+temperature, SOC 
+BMS blocks charge/discharge outside limits; 
+converter follows BMS permission 
+Thermal overload Converter, inductor and storage 
+temperatures 
+Derate or inhibit the storage branch before 
+component limits are exceeded 
+Insulation / ground fault Insulation or ground-fault monitoring Isolate the added subsystem according to the 
+earthing design 
+Sensor / 
+communication failure 
+Plausibility checks, watchdog, stale 
+data 
+Reject invalid AI commands; revert to 
+deterministic fallback and OEM drive 
+behaviour 
+ 
+The converter is enabled only while every permissive condition holds: 
+ 𝐄𝐧𝐚𝐛𝐥𝐞𝐬𝐭𝐨𝐫𝐞 = 𝑽𝒅𝒄,𝐨𝐤 ∧ 𝒊𝑳,𝐨𝐤 ∧ 𝑻𝐬𝐭𝐨𝐫𝐞,𝐨𝐤 ∧ 𝐒𝐎𝐂𝐨𝐤 ∧ 𝑯𝒔 (118) 
+\n===== PAGE 36 =====\nPage 35 
+where Vdc,ok: Vdc,min ≤ Vdc ≤ Vdc,max; iL,ok: |iL| ≤ IL,max; Tstore,ok: Tstore ≤ Tmax; SOCok: SOCmin ≤ SOC ≤ SOC max; 
+and Hs = 1 indicates valid sensors and communication. Thresholds are not assigned here; they must come 
+from the selected drive, converter, battery and design documentation. If any condition is lost, the supervisor 
+removes the charge/discharge request and raises a fault. Simply disconnecting the branch during 
+regeneration without a verified alternate energy path is not acceptable, so regenerative power must still be 
+handled by the drive’s approved braking arrangement (Fig. 10). 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 10. High-level protection decision flow. “Valid” means within the manufacturer- and design-approved limits. 
+Verification plan. Each fault case is checked in simulation or design review and its evidence recorded: DC-
+link voltage high (the branch inhibits or limits charging; the OEM braking path stays available), converter 
+current limit reached (the reference is limited; hardware protection acts independently of software), battery 
+temperature or SOC limit (BMS permission withdrawn), sensor disconnected or stale data (AI output 
+rejected; deterministic fallback selected), and loss of controller communication (the branch enters its defined 
+safe state). 
+Standards and boundary. IEC 61800-5-1 covers electrical, thermal and energy hazards of adjustable-speed 
+drive systems [42]; IEC 61800-5-2 covers their functional safety [43]; ISO 8100-1:2026 gives safety rules 
+for passenger and goods -passenger lifts [ 44]; and IEC 62619:2022 covers industrial lithium cells and 
+batteries [45]. The add-on controller must never disable, bypass or replace the certified overspeed, brake, 
+door-interlock, emergency or unintended-car-movement protections, and any physical integration requires 
+a qualified lift/drive engineering assessment. 
+These findings define what the storage add-on must deliver: a power-dominated duty with a peak of about 
+2.6 kW that a battery alone handles poorly in cold weather, all within the protection boundaries above. The 
+Proposed System that follows is built around exactly these requirements. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 37 =====\nPage 36 
+6. Proposed System: Hybrid Storage Add-On for the Elevator Drive 
+The proposed system adds a battery and supercapacitor storage branch to the DC link of the existing elevator 
+drive. The drive, motor, brake and safety chain stay as they are. The storage branch takes over the job that 
+the braking resistor does today, which is to receive the regenerated power, but it keeps the energy instead of 
+turning it into heat. The resistor is kept as the fallback path. 
+6.1. Implementation on the real elevator 
+1. Confirm the DC -link interface. Identify the DC -bus connection point, the voltage window and the 
+braking-resistor terminals of the installed Altivar 71. The exact drive model, its rating and the motor 
+electrical data are not in the supplied files, so this is the first check. 
+2. Connect the storage branch.  A bidirectional DC-DC converter (efficiency 0.95) is connected to the 
+same DC link as the braking resistor and feeds a 48 V storage bus with a 13S NMC battery (80 Ah) and 
+a 48 V / 165 F supercapacitor. The resistor stays in place. 
+3. Run the energy management.  A low-pass filter with τf = 60 s sends the smooth base power to the 
+battery and the short surges to the supercapacitor, and a reserve ramp (40–46 V) restores supercapacitor 
+headroom between regenerations. 
+4. Add the protection layers. The converter is enabled only while the DC-link voltage, converter current, 
+temperature, SOC and sensors are all valid (Eq. 32). If any condition is lost, the branch is isolated and 
+the drive’s approved braking path handles the regeneration. 
+5. Commission and measure. Replace the assumed efficiencies of Table 4 with datasheet values, replace 
+the equal-weight traffic mix with a trip log, and compare the DC-link and storage-port energy with the 
+model before any saving is claimed. 
+6.2. System block diagram and power flow 
+ 
+Fig. 11. Block diagram of the proposed system. The storage branch (green) is added to the DC link; the OEM braking 
+path (orange) is retained. 
+• Motoring. The grid supplies the drive and the drive supplies the motor, as today (blue). 
+\n===== PAGE 38 =====\nPage 37 
+• Regeneration. When the load overhauls, the motor returns power to the DC link. The converter sends 
+the surge (peak about 2.6 kW in the case study) to the supercapacitor and the smooth base power to the 
+battery (green). 
+• Reuse. At the next motoring demand, the storage returns energy through the same converter to the DC 
+link, so the grid supplies less: 1.665 Wh returned against 3.421 Wh drawn per mean trip. 
+• Fallback. If the storage is full or the branch is inhibited, the surplus goes to the braking resistor as it 
+does now (orange). 
+6.3. Comparison with the existing system 
+Table 9. Existing braking-resistor drive compared with the proposed system. 
+Aspect Existing system / baseline Proposed system 
+Regenerated energy Lost as heat in the braking resistor Stored and reused by the drive 
+Grid energy of the traction 
+drive (case study, 500 
+trips/day) 
+624.4 kWh/year 320.5 kWh/year, 48.7 % lower (303.9 kWh/year 
+returned) 
+Peak battery current, 
+Scenario A 
+137.0 A (1.71C), battery-only 
+baseline 
+31.5 A (0.39C), 77.0 % lower 
+Braking-resistor power, 
+Scenario A 
+Above 0 kW: surplus wasted 
+(battery-only baseline) 
+0.0 kW: all regeneration captured 
+Cold-weather charge 
+acceptance 
+Battery falls below 0.4C at −25 °C Supercapacitor takes the surge, so the battery 
+sees only the base power 
+Heat in the machine room Every regeneration becomes heat Heat only when the storage is full or inhibited 
+Safety chain OEM braking and protections Unchanged: the add-on cannot disable them; 
+extra protection layers added 
+Added complexity and cost None Converter, storage, BMS and EMS; cost and 
+payback are not assessed here 
+ 
+What the system adds. About half of the traction-drive energy in the case study is recovered, the battery is 
+shielded from current spikes and cold -weather limits, and the percentage saving does not depend on the 
+number of trips, while the absolute saving grows with it. These results agree with the literature: Dalala et al. 
+report a 77 % peak-current reduction with supercapacitors, Makar et al. report 35–52 % savings on a much 
+larger drive, and Kermani et al. propose the same battery plus ultracapacitor split. Dalala et al. also  keep a 
+minimum SOC of 50 % to drive the car to a landing during a blackout; this is an optional use that is not 
+modelled here. 
+Limits. The 48.7 % is an analytical estimate for the traction drive only, with assumed efficiencies. Scenarios 
+A and B are 10–12 kW stress profiles, not the 2.6 kW case-study duty, and the hardware interface still has 
+to be verified on the real drive. 
+6.4. Fit with building energy goals and the literature 
+Elevators account for about 2–10 % of a building’s energy use, and up to 17 –25 % in high-rise buildings, 
+so energy that is now lost in the braking resistor is a real target for Zero and Positive Energy Buildings and 
+for SDG 7, 11 and 13. The proposed system recovers this energy locally, in electrical form, and uses it again 
+at the same DC link, so no grid-side converter is needed. 
+The 48.7 % saving of the case study is higher than the 33 % reported for an active-rectifier system in a Hanoi 
+building and falls inside the 35–52 % range reported by Makar et al. for a supercapacitor system. The three 
+results are not directly comparable, because the drives, the traffic and the boundaries of the energy 
+accounting differ. The grid -feedback route also needs an active rectifier, whereas the storage route keeps 
+the energy inside the elevator. 
+The same literature leaves two gaps open: control that adapts to unpredictable building traffic, and dispatch 
+of the recovered energy to other building loads. The proposed system is the base on which both can be 
+studied. 
+ \n===== PAGE 39 =====\nPage 38 
+7. Conclusion 
+Elevators use about 2 –10 % of a building’s energy, and up to 17 –25 % in high -rise buildings, yet a 
+conventional drive turns the energy it regenerates into heat in a braking resistor. This project asked how 
+much of that energy a real machine, the Alberto Sa ssi G-180 T3 with an Altivar 71 drive, can give back, 
+and what system is needed to recover it safely. The literature shows that recovery can cut elevator energy 
+by 18–52 %, but it leaves open how a shared battery and supercapacitor store should split the p ower, how 
+control can adapt to unpredictable traffic, and how recovered energy can serve the rest of the building. 
+The analysis began with a mass-based model of a 10 m trip, which showed that regeneration comes mainly 
+from four overhauling cases and from the cruise phase rather than from the stop itself: the mean gross 
+recovery is 2.002 Wh per trip at the DC link, whil e a stop alone returns only 0.16 to 0.91 Wh. A 2.5 s 
+deceleration ramp keeps the full-car stop at 128.0 N·m, inside the 140 N·m rating of the machine. Following 
+this energy through the storage path, 1.826 Wh reaches the battery and 1.665 Wh returns to the drive per 
+trip, which lowers the grid energy of the traction drive by 48.7 %, or 303.9 of 624.4 kWh/year at 500 
+trips/day. This figure depends on the efficiencies, and it stays between 41.0 % and 55.6 % for storage round-
+trip efficiencies from 70 % to 95 %. 
+The same analysis showed that the recovered energy is small but arrives as a power-dominated flow, with a 
+peak of about 2.6 kW. This is why the storage was modelled in detail. The Li -ion models showed that 
+regenerative charge acceptance falls below 0.4C at  −25 °C, and the three -branch supercapacitor model 
+captured a −1.110 V redistribution that a simple series-RC model misses. In the coupled stress tests, adding 
+the supercapacitor cut the peak battery current from 137.0 A to 31.5 A (77.0 %), left no power in the braking 
+resistor, and clamped at 48.0 V without overshoot. The storage branch is protected in layers and is enabled 
+only while every limit is valid, so it can never disable the certified lift safety functions or the OEM braking 
+path. 
+These findings lead to the proposed system: a bidirectional DC -DC converter and a battery and 
+supercapacitor store connected to the existing DC link, with a frequency -split strategy sharing the power 
+and the braking resistor kept as a fallback. It turns energy that is now lost into a measurable saving, protects 
+the battery and removes the heat of regeneration, at the cost of extra hardware whose payback has not been 
+assessed. These results are analytical estimates for the traction drive, based on assumed ef ficiencies, and 
+they still have to be verified on the real elevator. Overall, the study shows that adding a hybrid battery –
+supercapacitor storage to the existing DC link can turn about half of the traction -drive energy that is now 
+lost into a saving. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ \n===== PAGE 40 =====\nPage 39 
+8. Future Work 
+If additional time and resources were available, several further developments could be explored 
+to improve the proposed system and expand its capabilities. These developments include 
+verifying the design on a real elevator, improving energy management through adaptive and AI-
+based control, and exploring the possibility of supplying other building loads with recovered 
+energy. These ideas represent potential extensions beyond the scope of the current project and are 
+discussed in the following sections. 
+8.1. Verification and extension of the present work 
+• Verification on the real elevator.  Confirm the DC -link connection point and voltage window of the 
+installed Altivar 71, record real trips to replace the equal -weight traffic mix, and compare the energy 
+measured at the DC link and at the storage port with the model. 
+• Adaptive power split. Replace the fixed low-pass filter (τf = 60 s) with a split that accounts for battery 
+ageing and supercapacitor state of charge together, which the literature identifies as an open gap for a 
+shared-DC-link hybrid store. 
+• Building microgrid integration. Dispatch the recovered energy to other electrical loads of the building 
+according to the instantaneous demand, instead of returning it only to the drive. 
+• Economics and whole-elevator accounting. Estimate the cost and payback of the add-on, and extend the 
+energy baseline to standby, lighting and door loads, so that the saving refers to the whole elevator and 
+not only to the traction drive. 
+• Emergency rescue. Study the use of the stored energy to bring the car to the nearest landing during a 
+supply outage, with a reserved minimum SOC, as proposed in the literature. This use is not modelled in 
+the present work. 
+8.2. AI-based predictive energy management 
+Beyond these steps, the main new direction is to let the storage react to the actual operating conditions 
+instead of following fixed rules. 
+The AI layer is a supervisory optimiser that predicts regenerative energy from operating data and supports 
+storage decisions. The physics -based model and the measured electrical power remain the reference for 
+energy accounting, and the AI never makes safety trips, overrides BMS limits or controls elevator braking 
+(Fig. 12). 
+ 
+Fig. 12. Proposed AI energy-management pipeline with measured-energy feedback and independent hard limits. 
+8.3. Inputs, prediction and energy accounting 
+For each trip a feature vector is built from the available operating data; acceleration, trip duration, DC-link 
+measurements and storage status are useful additional features: 
+ 𝒙𝒌 = [𝒎𝐩𝐚𝐲𝐥𝐨𝐚𝐝,𝒎𝐜𝐰, 𝒗,𝒂,𝒅, 𝜟𝒕,𝑽𝒅𝒄,𝑰𝒅𝒄,𝐒𝐎𝐂]
+𝑻
+ ( 11 9) 
+\n===== PAGE 41 =====\nPage 40 
+ 𝑬̂𝐫𝐞𝐠𝐞𝐧,𝒌 = 𝒇𝜽(𝒙𝒌) (120) 
+With one consistent sign convention (positive Pdc = energy returned to the DC link), the recovered energy 
+is integrated at the DC link, and the energy actually accepted by storage is measured separately at the storage 
+port: 
+ 𝑷𝒅𝒄(𝒕) = 𝑽𝒅𝒄(𝒕) 𝑰𝒅𝒄,𝐫𝐞𝐠𝐞𝐧(𝒕) (121) 
+ 𝑬𝐫𝐞𝐠𝐞𝐧,𝐃𝐂 = ∫ 𝐦𝐚𝐱
+𝑻
+𝟎
+(𝑷𝒅𝒄(𝒕),𝟎) 𝒅𝒕 (122) 
+ 𝑬𝐬𝐭𝐨𝐫𝐞𝐝 = ∫ 𝐦𝐚𝐱
+𝑻
+𝟎
+(𝑽𝐬𝐭𝐨𝐫𝐞(𝒕) 𝑰𝐬𝐭𝐨𝐫𝐞(𝒕),𝟎) 𝒅𝒕 (123) 
+This distinction prevents DC-link recovered energy being reported as stored energy; converter and storage 
+losses follow from the difference between compatible energy-boundary measurements. 
+Learning, validation and supervisory decision 
+• Dataset. One record per complete trip: payload estimate, direction, speed/acceleration profile, travel 
+time, DC-link voltage/current, storage SOC and temperature, and a measured or validated -simulation 
+energy label. 
+• Training. Start from the physics -based simulation to generate labelled scenarios; later add approved, 
+quality-checked measurements. Simulated and measured datasets must stay clearly identified. The few 
+normal/abnormal sensor examples available so far are not a sufficient dataset. 
+• Validation. Split by trip or operating period, not by random adjacent samples, to avoid leakage, and 
+report the errors on unseen trips: 
+ 𝐌𝐀𝐄 = 𝟏
+𝑵∑|𝑬𝒊 − 𝑬̂𝒊|
+𝑵
+𝒊=𝟏
+ (124) 
+ 𝐑𝐌𝐒𝐄 = √𝟏
+𝑵∑(𝑬𝒊 − 𝑬̂𝒊)
+𝟐
+𝑵
+𝒊=𝟏
+ (125) 
+• Decision. The AI may recommend a bounded charging-power reference from the predicted energy and 
+the available charging window (tch); the BMS, converter current limits, DC-link limits and independent 
+protection keep final authority: 
+ 𝑷𝒄𝒉
+∗ = 𝐁𝐌𝐒𝐩𝐞𝐫𝐦𝐢𝐭 ⋅ 𝐦𝐢𝐧(
+𝑬̂𝐫𝐞𝐠𝐞𝐧
+𝒕𝒄𝒉
+, 𝑷𝒄𝒉,𝐦𝐚𝐱),  𝐁𝐌𝐒𝐩𝐞𝐫𝐦𝐢𝐭 ∈ {𝟎,𝟏} (126) 
+• Fallback. If prediction confidence is low, data are missing or communication fails, AI optimisation is 
+disabled and a deterministic rule-based supervisor is used, with the OEM braking system unchanged. 
+Recommended evaluation. Compare AI-assisted management with a rule -based baseline under identical 
+trip, payload, speed, SOC and temperature conditions, and report prediction MAE/RMSE, DC-link energy 
+recovered, energy actually stored, losses, curtailed energy and protection inter ventions. No AI energy -
+saving percentage should be claimed until this comparison is completed. 
+ \n===== PAGE 42 =====\nPage 41 
+9. REFERENCES  
+[1] X. Cao, X. Dai, and J. Liu, "Building energy-consumption status worldwide and the state-of-the-art technologies for zero-
+energy buildings during the past decade," Energy and Buildings, vol. 128, pp. 198–213, 2016, doi: 10.1016/j.enbuild.2016.06.089. 
+ 
+[2] F. J. Zarco-Soto, I. M. Zarco-Soto, S. S. S. Ali, and P. J. Zarco-Periñán, "Energy consumption in buildings: A compilation of 
+current studies," Energy Reports, vol. 13, pp. 1293–1307, 2025, doi: 10.1016/j.egyr.2024.12.069. 
+ 
+[3] H. Goudarzi and A. Mostafaeipour, "Energy saving evaluation of passive systems for residential buildings in hot and dry 
+regions," Renewable and Sustainable Energy Reviews, vol. 68, pp. 432–446, 2017, doi: 10.1016/j.rser.2016.10.002. 
+ 
+[4] H. Huang, L. Chen, and E. Hu, "A new model predictive control scheme for energy and cost savings in commercial buildings: 
+An airport terminal building case study," Building and Environment, vol. 89, pp. 203–216, 2015, doi: 
+10.1016/j.buildenv.2015.01.037. 
+ 
+[5] J. H. Yoon, R. Baldick, and A. Novoselac, "Demand response for residential buildings based on dynamic price of electricity," 
+Energy and Buildings, vol. 80, pp. 531–541, 2014, doi: 10.1016/j.enbuild.2014.05.002. 
+ 
+[6] S. Alfieri, S. Piccini, and M. Kermani, "Feasibility study of nearly zero energy building in a real microgrid case study," in 
+Proc. IEEE Int. Conf. Environment and Electrical Engineering and IEEE Industrial and Commercial Power Systems Europe 
+(EEEIC/I&CPS Europe), Genoa, Italy, Jun. 2019, doi: 10.1109/EEEIC.2019.8783429. 
+ 
+[7] M. Kermani, B. Adelmanesh, E. Shirdare, C. A. Sima, D. L. Carnì, and L. Martirano, "Intelligent energy management based 
+on SCADA system in a real microgrid for smart building applications," Renewable Energy, vol. 171, pp. 1115–1127, 2021, doi: 
+10.1016/j.renene.2021.03.008. 
+ 
+[8] L. Martirano, S. Rotondo, M. Kermani, F. Massarella, and R. Gravina, "Power sharing model for energy communities of 
+buildings," IEEE Transactions on Industry Applications, vol. 57, no. 1, pp. 170–178, 2021, doi: 10.1109/TIA.2020.3036015. 
+ 
+[9] M. Kermani, D. L. Carnì, S. Rotondo, A. Paolillo, F. Manzo, and L. Martirano, "A nearly zero-energy microgrid testbed 
+laboratory: Centralized control strategy based on SCADA system," Energies, vol. 13, no. 8, Art. no. 2106, 2020, doi: 
+10.3390/en13082106. 
+ 
+[10] M. Makar, L. Pravica, and M. Kutija, "Supercapacitor-based energy storage in elevators to improve energy efficiency of 
+buildings," Applied Sciences, vol. 12, no. 14, Art. no. 7184, 2022, doi: 10.3390/app12147184. 
+ 
+[11] A. T. H. T. Anh and L. H. Duc, "A regenerative braking energy recuperation from elevator operation in building by active 
+rectifier," International Journal of Power Electronics and Drive Systems, vol. 12, no. 2, pp. 811–821, 2021, doi: 
+10.11591/ijpeds.v12.i2.pp811-821. 
+ 
+[12] P. Srinivasan and K. Arulvendhan, "Sustainable elevator design using regenerative energy storage in geared and gearless 
+machines," AVE Trends in Intelligent Applied Sciences, vol. 1, no. 2, pp. 96–107, 2025, doi: 10.64091/ATIAS.2025.000179. 
+ 
+[13] Z. Dalala, T. Alwahsh, and O. Saadeh, "Energy recovery control in elevators with automatic rescue application," Journal of 
+Energy Storage, vol. 43, Art. no. 103168, 2021, doi: 10.1016/j.est.2021.103168. 
+ \n===== PAGE 43 =====\nPage 42 
+[14] A. T. H. T. Anh and L. H. Duc, "Super-capacitor energy storage system to recuperate regenerative braking energy in elevator 
+operation of high buildings," International Journal of Electrical and Computer Engineering, vol. 12, no. 2, pp. 1358–1367, 2022, 
+doi: 10.11591/ijece.v12i2.pp1358-1367. 
+ 
+[15] M. Kermani, E. Shirdare, S. Abbasi, G. Parise, and L. Martirano, "Elevator regenerative energy applications with 
+ultracapacitor and battery energy storage systems in complex buildings," Energies, vol. 14, no. 11, Art. no. 3259, 2021, doi: 
+10.3390/en14113259. 
+ 
+[16] A. C. H. J. Thebuwena, S. M. Samindi M. K. Samarakoon, and R. M. Chandima Ratnayake, "Optimization of energy 
+consumption in vertical mobility systems of high-rise office buildings: A case study from a developing economy," Energy 
+Efficiency, vol. 17, Art. no. 68, 2024, doi: 10.1007/s12053-024-10246-5. 
+ 
+[17] Y. Ikhe, A. S. Hajare, D. Pandey, J. A. Lichade, K. Jain, M. D. Mate, and S. A. Dahiwade, "Regenerative braking in elevators 
+with BESS," International Journal for Multidisciplinary Research, vol. 7, no. 6, Nov.–Dec. 2025, doi: 
+10.36948/ijfmr.2025.v07i06.59553. 
+ 
+[18] "ADAPTIVE AI scheduling of building HVAC to charge phase change thermal batteries with elevator regenerative braking 
+heat," Measurement: Energy, vol. 9, Art. no. 100079, Mar. 2026, doi: 10.1016/j.meaene.2025.100079. 
+ 
+[19] imperix, "Field-oriented control (FOC) of a permanent magnet synchronous machine (PMSM)," Technical Note TN111, Mar. 
+23, 2021, doi: 10.66800/0111. 
+ 
+[20] imperix, "Space vector modulation (SVM)," Technical Note TN145, Aug. 9, 2021, doi: 10.66800/0145. 
+ 
+[21] T. Sutikno, R. A. Aprilianto, and H. S. Purnama, "Application of non-isolated bidirectional DC-DC converters for renewable 
+and sustainable energy systems: A review," Clean Energy, vol. 7, no. 2, pp. 293–311, 2023, doi: 10.1093/ce/zkac070. 
+ 
+[22] N. Jabbour and C. Mademlis, "Supercapacitor-based energy recovery system with improved power control and energy 
+management for elevator applications," IEEE Transactions on Power Electronics, vol. 32, no. 12, pp. 9389–9399, 2017, doi: 
+10.1109/TPEL.2017.2655119. 
+ 
+[23] R. Krishnan, Permanent Magnet Synchronous and Brushless DC Motor Drives. Boca Raton, FL, USA: CRC Press, 2010. 
+ 
+[24] MathWorks, "Surface Mount PMSM," Motor Control Blockset Documentation. [Online]. Available: 
+https://www.mathworks.com/help/mcb/ref/surfacemountpmsm.html. Accessed: Dec. 4, 2026. 
+ 
+[25] P. Nayak, "How using bi-directional DC/DC converters for an elevator automatic rescue device improves efficiency and 
+reduces cost," Texas Instruments, Technical Article SSZT421, 2019. 
+ 
+[26] Z. Tian, H. He, and Y. Zhou, "Modeling and numerical computation of the longitudinal non-linear dynamics of high-speed 
+elevators," Applied Sciences, vol. 14, no. 5, Art. no. 1821, 2024, doi: 10.3390/app14051821. 
+ 
+[27] G. L. Plett, Battery Management Systems, Volume I: Battery Modeling. Boston, MA, USA: Artech House, 2015. 
+ 
+[28] G. L. Plett, Battery Management Systems, Volume II: Equivalent-Circuit Methods. Boston, MA, USA: Artech House, 2015. 
+ \n===== PAGE 44 =====\nPage 43 
+[29] G. L. Plett, Battery Management Systems, Volume III: Physics-Based Methods. Norwood, MA, USA: Artech House, 2024. 
+ 
+[30] T. Tukia, S. Uimonen, M.-L. Siikonen, H. Hakala, and M. Lehtonen, "A study for improving the energy efficiency of lifts 
+with adjustable counterweighting," Building Services Engineering Research and Technology, vol. 38, no. 4, pp. 421–435, 2017, 
+doi: 10.1177/0143624417697773. 
+ 
+[31] Yaskawa Electric Corporation, L1000E AC Drive Technical Manual for Elevator Applications, document SIEPYAIL1E01, 
+rev. 3, Jan. 20, 2016. 
+ 
+[32] G. Barney and L. Al-Sharif, Elevator Traffic Handbook: Theory and Practice, 2nd ed. London, U.K.: Routledge, 2016. 
+ 
+[33] ISO 25745-1:2012, Energy Performance of Lifts, Escalators and Moving Walks—Part 1: Energy Measurement and 
+Verification, 2012. 
+ 
+[34] Alberto Sassi S.p.A., Catalogue Gearless, rev. 1, Jan. 2024, pp. 11, 14. 
+ 
+[35] Schneider Electric, Altivar 71 Programming Manual, document 1755855, Feb. 2016. 
+ 
+[36] ISO 25745-2:2015, Energy Performance of Lifts, Escalators and Moving Walks—Part 2: Energy Calculation and 
+Classification for Lifts (Elevators), 2015. 
+ 
+[37] L. Zubieta and R. Bonert, "Characterization of double-layer capacitors for power electronics applications," IEEE 
+Transactions on Industry Applications, vol. 36, no. 1, pp. 199–205, Jan./Feb. 2000. 
+ 
+[38] MathWorks, "Supercapacitor," Simscape Electrical Documentation. [Online]. Available: 
+https://www.mathworks.com/help/sps/ref/supercapacitor.html. Accessed: Dec. 4, 2026. 
+ 
+[39] MathWorks, "Supercapacitor Equivalent Circuit," Simscape Battery Documentation, R2026b, 2026. 
+ 
+[40] IEC 61800-5-1:2022, Adjustable Speed Electrical Power Drive Systems—Safety Requirements—Part 5-1: Electrical, 
+Thermal and Energy, 2022. 
+ 
+[41] IEC 61800-5-2:2016+AMD1:2026, Adjustable Speed Electrical Power Drive Systems—Safety Requirements—Part 5-2: 
+Functional, 2026. 
+ 
+[42] ISO 8100-1:2026, Safety Rules for the Construction and Installation of Passenger and Goods Passenger Lifts, 2026. 
+ 
+[43] IEC 62619:2022, Secondary Cells and Batteries Containing Alkaline or Other Non-Acid Electrolytes—Safety Requirements 
+for Secondary Lithium Cells and Batteries for Use in Industrial Applications, 2022. 
+ 
+ 

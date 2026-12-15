@@ -1,0 +1,456 @@
+{
+  "catalog_format": "elevator_ai_source_catalog",
+  "catalog_format_version": 1,
+  "evidence": [],
+  "relationships": [
+    {
+      "relation": "conflicts_with",
+      "source_id": "stage1-final-report",
+      "target_source_id": "stage1-methodology"
+    }
+  ],
+  "sources": [
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:0c87981c841c06b6d19c8326f6685d26bab9e8483c46bd957427f3d5e57429ff",
+          "extraction_status": "ocr_needed",
+          "reason": "Stage 1 explicit registration; scanned PDF quarantined (OCR_NEEDED / PENDING). Values must NOT be treated as evidence until visually reviewed. PDF structure page count: 12 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T20:43:18.053727+00:00",
+          "reviewer": "stage1_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/analysis/Braking_Bad_Experimental_Work_and_Results.pdf",
+      "revision": null,
+      "scope": "unknown",
+      "source_class": "primary_project_document",
+      "source_id": "stage1-experimental-results",
+      "title": "Braking Bad — Experimental Work and Results (Scanned / Quarantined)",
+      "versions": [
+        {
+          "content_version_id": "sha256:0c87981c841c06b6d19c8326f6685d26bab9e8483c46bd957427f3d5e57429ff",
+          "sha256": "0c87981c841c06b6d19c8326f6685d26bab9e8483c46bd957427f3d5e57429ff",
+          "size_bytes": 7721408
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:262e97cf805a6294a0dc2433808ba55c758a5787c11c21ebef33c1bfae9b223f",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1 explicit registration; G-180 T3 case-study report (45% balance factor case-study input). Metadata and hash only; no text extracted. PDF structure page count: 44 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T20:43:18.020264+00:00",
+          "reviewer": "stage1_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Full Report/final report.pdf",
+      "revision": null,
+      "scope": "g180_t3_case_study",
+      "source_class": "primary_project_document",
+      "source_id": "stage1-final-report",
+      "title": "Full Report — Alberto Sassi G-180 T3 / Altivar 71 Case Study",
+      "versions": [
+        {
+          "content_version_id": "sha256:262e97cf805a6294a0dc2433808ba55c758a5787c11c21ebef33c1bfae9b223f",
+          "sha256": "262e97cf805a6294a0dc2433808ba55c758a5787c11c21ebef33c1bfae9b223f",
+          "size_bytes": 2706559
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:ed03bee2ab8117531f02f8baf1ff77c000d74ded714b9233c6c6e4cf290a0bce",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1 explicit registration; literature-reported external research context only. Metadata and hash only; no text extracted. PDF structure page count: 6 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T20:43:18.043230+00:00",
+          "reviewer": "stage1_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Literature Review/Braking_Bad_literature_review.pdf",
+      "revision": null,
+      "scope": "named_external_research",
+      "source_class": "external_research_summary",
+      "source_id": "stage1-literature-review",
+      "title": "Braking Bad — Literature Review",
+      "versions": [
+        {
+          "content_version_id": "sha256:ed03bee2ab8117531f02f8baf1ff77c000d74ded714b9233c6c6e4cf290a0bce",
+          "sha256": "ed03bee2ab8117531f02f8baf1ff77c000d74ded714b9233c6c6e4cf290a0bce",
+          "size_bytes": 472363
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:29066c67d96d94e5731065b088f0059bed221ef94e28babb0e8e19ae266e5385",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1 explicit registration; general methodology (50% counterweight convention kept separate from G-180 T3 45% input). Metadata and hash only; no text extracted. PDF structure page count: 13 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T20:43:18.033342+00:00",
+          "reviewer": "stage1_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Math Model/Braking_Bad_Methodology & Problem Formulation.pdf",
+      "revision": null,
+      "scope": "general_methodology",
+      "source_class": "primary_project_document",
+      "source_id": "stage1-methodology",
+      "title": "Braking Bad — Methodology & Problem Formulation",
+      "versions": [
+        {
+          "content_version_id": "sha256:29066c67d96d94e5731065b088f0059bed221ef94e28babb0e8e19ae266e5385",
+          "sha256": "29066c67d96d94e5731065b088f0059bed221ef94e28babb0e8e19ae266e5385",
+          "size_bytes": 972035
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:dfbeb538a5e124c5867b84114626dc26968d453dd5734bc37f76b8248f50630f",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1 explicit registration; project context mapped to DesignScope.PROJECT_DOCUMENTATION. Metadata and hash only; no text extracted. PDF structure page count: 3 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T20:43:18.036499+00:00",
+          "reviewer": "stage1_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Problem Definition/Braking Bad_Problem Definition.pdf",
+      "revision": null,
+      "scope": "project_documentation",
+      "source_class": "primary_project_document",
+      "source_id": "stage1-problem-definition",
+      "title": "Braking Bad — Problem Definition",
+      "versions": [
+        {
+          "content_version_id": "sha256:dfbeb538a5e124c5867b84114626dc26968d453dd5734bc37f76b8248f50630f",
+          "sha256": "dfbeb538a5e124c5867b84114626dc26968d453dd5734bc37f76b8248f50630f",
+          "size_bytes": 268309
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:9fd4b4a1ae47dd9cbcfcaf60a11911adc2ed123bf350a19d267036b1fefd44d0",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1B explicit registration; bibliography/reference list mapped conservatively to SourceClass.EXTERNAL_RESEARCH_SUMMARY and DesignScope.NAMED_EXTERNAL_RESEARCH. Metadata and hash only; no text extracted. PDF structure page count: 3 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T21:30:07.316450+00:00",
+          "reviewer": "stage1b_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/References/References.pdf",
+      "revision": null,
+      "scope": "named_external_research",
+      "source_class": "external_research_summary",
+      "source_id": "stage1b-references",
+      "title": "Project References List",
+      "versions": [
+        {
+          "content_version_id": "sha256:9fd4b4a1ae47dd9cbcfcaf60a11911adc2ed123bf350a19d267036b1fefd44d0",
+          "sha256": "9fd4b4a1ae47dd9cbcfcaf60a11911adc2ed123bf350a19d267036b1fefd44d0",
+          "size_bytes": 205529
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:90aa1d0d082b1837d7191ab011a8deb4e47d1f643bfd84d44797825a95e5beeb",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1B explicit registration; external research paper (literature-reported context only). Metadata and hash only; no text extracted. PDF structure page count: 19 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T21:30:07.298056+00:00",
+          "reviewer": "stage1b_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Math Model/Researches/research 1 math model.pdf",
+      "revision": null,
+      "scope": "named_external_research",
+      "source_class": "external_research_paper",
+      "source_id": "stage1b-research-1",
+      "title": "External Research Paper 1 (Math Model Reference)",
+      "versions": [
+        {
+          "content_version_id": "sha256:90aa1d0d082b1837d7191ab011a8deb4e47d1f643bfd84d44797825a95e5beeb",
+          "sha256": "90aa1d0d082b1837d7191ab011a8deb4e47d1f643bfd84d44797825a95e5beeb",
+          "size_bytes": 1355520
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:22d28bbb1621376eec214e60ac1a4899b217aa6c75ec19bc0e2c52eb0ed2cc5d",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1B explicit registration; external research paper (literature-reported context only). Metadata and hash only; no text extracted. PDF structure page count: 9 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T21:30:07.301469+00:00",
+          "reviewer": "stage1b_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Math Model/Researches/research 2 math model.pdf",
+      "revision": null,
+      "scope": "named_external_research",
+      "source_class": "external_research_paper",
+      "source_id": "stage1b-research-2",
+      "title": "External Research Paper 2 (Math Model Reference)",
+      "versions": [
+        {
+          "content_version_id": "sha256:22d28bbb1621376eec214e60ac1a4899b217aa6c75ec19bc0e2c52eb0ed2cc5d",
+          "sha256": "22d28bbb1621376eec214e60ac1a4899b217aa6c75ec19bc0e2c52eb0ed2cc5d",
+          "size_bytes": 502399
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:9794826d6debf04fe2bc767731e3d2ea7519da778fa646671c6681a48f7dad39",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1B explicit registration; external research summary (literature-reported context only). Metadata and hash only; no text extracted. PDF structure page count: 4 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T21:30:07.292218+00:00",
+          "reviewer": "stage1b_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Math Model/Researches/Elevator_Paper_Main_Points_Summary research 3.pdf",
+      "revision": null,
+      "scope": "named_external_research",
+      "source_class": "external_research_summary",
+      "source_id": "stage1b-research-3-summary",
+      "title": "Elevator Paper Main Points Summary (Research 3)",
+      "versions": [
+        {
+          "content_version_id": "sha256:9794826d6debf04fe2bc767731e3d2ea7519da778fa646671c6681a48f7dad39",
+          "sha256": "9794826d6debf04fe2bc767731e3d2ea7519da778fa646671c6681a48f7dad39",
+          "size_bytes": 36481
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:e94c58806673647065c41a02bb30281d0c2af83945a4aaa1531eb0a8666c3804",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1B explicit registration; external research paper (literature-reported context only). Metadata and hash only; no text extracted. PDF structure page count: 9 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T21:30:07.304266+00:00",
+          "reviewer": "stage1b_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Math Model/Researches/research 5 math model.pdf",
+      "revision": null,
+      "scope": "named_external_research",
+      "source_class": "external_research_paper",
+      "source_id": "stage1b-research-5",
+      "title": "External Research Paper 5 (Math Model Reference)",
+      "versions": [
+        {
+          "content_version_id": "sha256:e94c58806673647065c41a02bb30281d0c2af83945a4aaa1531eb0a8666c3804",
+          "sha256": "e94c58806673647065c41a02bb30281d0c2af83945a4aaa1531eb0a8666c3804",
+          "size_bytes": 406966
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:a7a5c30b6c4ece784f20908cc6cfc779d086f6d86951aee99a7ce5932e59201b",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1B explicit registration; external research paper (literature-reported context only). Metadata and hash only; no text extracted. PDF structure page count: 12 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T21:30:07.308169+00:00",
+          "reviewer": "stage1b_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Math Model/Researches/research 6 math model.pdf",
+      "revision": null,
+      "scope": "named_external_research",
+      "source_class": "external_research_paper",
+      "source_id": "stage1b-research-6",
+      "title": "External Research Paper 6 (Math Model Reference)",
+      "versions": [
+        {
+          "content_version_id": "sha256:a7a5c30b6c4ece784f20908cc6cfc779d086f6d86951aee99a7ce5932e59201b",
+          "sha256": "a7a5c30b6c4ece784f20908cc6cfc779d086f6d86951aee99a7ce5932e59201b",
+          "size_bytes": 1076990
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:38c6ad15a89328eb1f817385285b047c0afa1b8bc20bbe59bcc3848a5b766084",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1B explicit registration; external research paper (literature-reported context only). Metadata and hash only; no text extracted. PDF structure page count: 14 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T21:30:07.313581+00:00",
+          "reviewer": "stage1b_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Math Model/Researches/research 7 math model.pdf",
+      "revision": null,
+      "scope": "named_external_research",
+      "source_class": "external_research_paper",
+      "source_id": "stage1b-research-7",
+      "title": "External Research Paper 7 (Math Model Reference)",
+      "versions": [
+        {
+          "content_version_id": "sha256:38c6ad15a89328eb1f817385285b047c0afa1b8bc20bbe59bcc3848a5b766084",
+          "sha256": "38c6ad15a89328eb1f817385285b047c0afa1b8bc20bbe59bcc3848a5b766084",
+          "size_bytes": 1819990
+        }
+      ]
+    },
+    {
+      "author_or_publisher": "Alberto Sassi S.p.A.",
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": "Alberto Sassi",
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:e539209e4e5c2a97a40e0b7dc64735f7613f64de884b39ebb268bef412e286b9",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 3A explicit registration; general manufacturer catalogue (filename revision: rev 2023_01). DesignScope has no manufacturer_datasheet member so DesignScope.UNKNOWN is used conservatively with SourceClass.MANUFACTURER_DATASHEET. Metadata and hash only; not promoted to Datasheet Verified. PDF structure page count: 86 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T21:55:25.540667+00:00",
+          "reviewer": "stage3a_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Manufacturer Data/Catalogue Gearless rev 2023_01.pdf",
+      "revision": "rev 2023_01",
+      "scope": "unknown",
+      "source_class": "manufacturer_datasheet",
+      "source_id": "stage3a-alberto-sassi-gearless-catalogue-2023-01",
+      "title": "Alberto Sassi Gearless Catalogue (rev 2023_01)",
+      "versions": [
+        {
+          "content_version_id": "sha256:e539209e4e5c2a97a40e0b7dc64735f7613f64de884b39ebb268bef412e286b9",
+          "sha256": "e539209e4e5c2a97a40e0b7dc64735f7613f64de884b39ebb268bef412e286b9",
+          "size_bytes": 9720076
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1416 @@
+\n===== PAGE 1 =====\n 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+CT Chest CAD System to Classify 
+between Pneumonia and Normal Scans 
+Using Deep Learning 
+ 
+ 
+ 
+ 
+Systems & Biomedical Engineering Department 
+Special Functions & Partial Differential Equations 
+(MTH2245) 
+ChestQuest Team 
+\n===== PAGE 2 =====\n1 
+  
+Table of contents:  
+ 
+Figures & Tables              3 
+1. Abstract                 5 
+2. Problem definition               6 
+3. Literature review                       7 
+4. Mathematical Modeling             11 
+4.1. CNN                               11 
+4.1.1. Convolution layer                        11 
+I. Kernel             11 
+II. Padding             12 
+III. Stride             12 
+  4.1.2. Pooling layer            12     
+4.1.3. Fully connected layer           13 
+4.2. Forward and Backward Propagation           13 
+4.2.1. Forward Propagation           13 
+4.2.2. Backward Propagation                14  
+5. Methods                       17 
+5.1. Dataset                                  17 
+5.1.1. Data Preparation             17 
+5.1.2. Data Preprocessing             17 
+5.1.2.1. Adjusting lung setting           17 
+5.1.2.2. Resampling             18 
+5.1.2.3. Lung Segmentation            18 
+5.1.2.4. Resizing             18 \n===== PAGE 3 =====\n2 
+5.1.2.5. Normalization            18 
+5.2.1. Dataset Annotation                    19 
+5.2. Model                                    19 
+6. Experimental Work             21 
+6.1. Data Manipulation & Visualization                              21 
+6.2. Data Preparation               21 
+6.3. Experimental Scenarios & their Analysis                   21 
+6.3.1. Experiment I                             21 
+6.3.2. Experiment II               22 
+6.3.3. Experiment III              23 
+6.3.4. Experiment IV                                                                                24 
+6.3.5. Experiment V                                                                                            24 
+7. Results and Analysis             27 
+8. Conclusion                        30 
+9. Future Work               31 
+10. References                32 
+10.1. Papers Citation                         32                  
+10.2. Figures Resources              33 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ \n===== PAGE 4 =====\n3 
+Figures & Tables:  
+ 
+Fig.1. A CNN Sequence to classify images                                11 
+Fig.2. Kernel                                12 
+Fig.3. Padding                               12 
+Fig.4. Stride                               12 
+Fig.5. Max pooling                              12 
+Fig.6. Simple neural network with one hidden layer                          13 
+Fig.7. A neural network with 2 hidden layers                 13 
+Fig.8. The notation                            14 
+Fig.9. Sigmoid Function                            14 
+Fig.10. Back propagation                          15 
+Fig.11. How gradient descent works to reach minima                16 
+Fig.12. Mediastinal Window                    17 
+Fig.13. Lung Window                              17 
+Fig.14. Image Before Resampling                   18 
+Fig.15. Image After Resampling                              18 
+Fig.16. Marking two regions for lung segmentation                18 
+Fig.17. Lung segmented by SAM                   18 
+Fig.18. Image before normalization                  19 
+Fig.19. Image after normalization                             19 
+Fig.20. Processes made to dataset from acquisition till fed into the model.                                                          19 
+Fig.21. Summary of layers, output size, and number of parameters of CT_image model                          20 
+Fig.22. Series of images of pneumonia CT scan                 21 
+Fig.23. Composition of VGG19                   21 
+Fig.24. Layers of VGG19                          22 
+Fig.25. Layers of CT-Images pre trained model                           23 
+Fig.26. Scan at its start                    24 
+Fig.27. Scan at its end                    24 
+Fig.28. Final label for image                   25 
+Fig.29. Final label for scan                   25 
+Fig.30. Chart summarizing all experiments done and in progress indicating their results             26 
+Fig.31. Confusion matrix for experiment #2                 28 \n===== PAGE 5 =====\n4 
+Fig.32. Confusion matrix for experiment #3                 28 
+Fig.33. Confusion matrix for experiment #4 29 
+Fig.34. Confusion matrix for experiment #5                 29 
+Fig35.Training and Validation Accuracy experiment #5                                                                                        29 
+Fig36.Training and Validation Loss experiment #5                                                                                                29 
+ 
+Table.1. Comparative analysis of models in literature review with performances mentioned            10 
+Table.2. Number of CT scans taken from both sources                17 
+Table.3. Coding system to name scans and images inside each scan               19  
+Table.4. How feature vectors of scan appear in the csv file fed to the SVM               23 
+Table.5. Experiment #2 Performance                  28 
+Table.6. Experiment #3 Performance                  28 
+Table.7. Experiment #4 Performance                                                                                                                       29 
+Table.8. Experiment #5 Performance                  29 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ \n===== PAGE 6 =====\n5 
+1. Abstract:
+ 
+Artificial Intelligence has revolutionized medicine generally and radiology specifically. Using AI, 
+CAD “computer aided diagnostic” can make a difference in the radiology sector in healthcare. It 
+serves as a second eye for the radiologist, specifically with a larger number of scans and a smaller 
+number of experienced radiologists. This paper aims to make a CT CAD Chest system that can 
+differentiate between pneumonia and normal scans and can be implemented into Picture Archiving 
+and Communication System (PACs) workflow and gain trust of medical staff. To achieve this, we 
+considered all the real-world scenarios to bridge the gaps between CAD in research and usage in 
+radiology centers, specifically, in Egypt. First, we collected CT scans from a local radiology center 
+and international database for pneumonia to ensure data diversity. Throughout this paper, we used 
+60 total CT scans: 30 normal and 30 pneumonias  to avoid data bias . Secondly, the data were 
+preprocessed using four main steps: resampling, lung segment ation, resizing, and normalization. 
+Thirdly, the data were annotated and confirmed by a medical consultant.  Throughout the five 
+experimental scenarios, we used both deep learning and machine learning algorithms to make the 
+CAD system take in one scan (series of 2d images) and detect whether it’s “normal” or 
+“pneumonia.” The best experiment was found to use a  pretrained convolutional neural network  
+model on CT images. Then, using our dataset, composed of 1435 pneumonia and 1435 normal 
+images, the model was modified by adding three trainable and three dropout layers. To enable the 
+model to be implemented into PACS workflow, the model takes a whole scan then passes through 
+each image giving it a label whether normal “0” or pneumonia “1”. Because pneumonia doesn’t 
+appear through all images in the scan, the ratio of 0’s and 1’s was taken, and a threshold of this 
+ratio was determined to label the whole scan. Additionally, the model returns the image that has 
+label of 1 if pneumonia is  detected to make it self -explanatory. The model achieves accuracy of 
+97%, recall of 0.97 for normal and 0.96 for pneumonia, and precision of 0.96 for normal and 0.98 
+for pneumonia. In future work, the study aims to enhance the CAD system interpretability by 
+enabling it to identify precise areas within each image in a scan where pneumonia is present. 
+Furthermore, the upcoming stages will include all diseases detection from CT imaging.  
+ 
+ 
+ 
+ 
+Keywords: Computer-Aided Diagnosis, Pneumonia Detection, CT Chest Imaging, Deep 
+Learning, Transfer Learning, Workflow Integration, Real-World Implementation. 
+ 
+ 
+ 
+\n===== PAGE 7 =====\n6 
+ 2. Problem Definition: 
+ 
+  Medical imaging and radiology have become the primary pillars of all healthcare facilities. It is 
+a basic stage in primary (PC), secondary (SC) and tertiary (TC) care. However, the increasing 
+reliance on medical imaging has placed a substantial burden on radiologists and healthcare 
+professionals, especially in countries wit h high population density like Egypt. The growing 
+demand for accurate and timely diagnoses, coupled with the limitations of human interpretation, 
+has underscored the need for advanced technological solutions to support and enhance the 
+capabilities of radiologists. 
+The integration of data science and artificial intelligence, encompassing machine learning and deep 
+learning, along with image processing and computer vision techniques, has led to the development 
+of computer-aided diagnosis (CAD) systems in the field of m edical imaging. CAD systems have 
+emerged as significant advancements, offering invaluable assistance to radiologists by providing 
+second opinions, reducing workload, and delivering accurate diagnostic support. These systems 
+address the challenges associated with radiologists working long hours, which can lead to fatigue 
+and potential errors. Additionally, CAD systems help overcome the limitations of time constraints 
+and less experienced radiologists, enhancing the overall efficiency and effectiveness of med ical 
+image interpretation and diagnosis. 
+Despite the research in this field started in the 1960s, there exist notable gaps and challenges that 
+hinder their widespread adoption and integration into clinical workflows. These challenges include 
+issues related to dataset quality, generalization, clin ical validation, and seamless integration into 
+existing healthcare systems. So, this research focuses on using a real diverse, anonymous, and 
+balanced dataset to ensure the reliability and effectiveness of the CAD system. Furthermore, the 
+absence of harmonious integration between the disciplines of engineering and medicine, coupled 
+with the absence of medical consultants to provide critical review of the  outcomes, has hindered 
+the successful implementation of CAD systems in real-world clinical settings.  
+The choice to focus on computerized tomography (CT) as the primary imaging modality is driven 
+by its widespread use across all healthcare classifications (primary, secondary, and tertiary) and in 
+emergency departments. According to a study by the Mayo Clin ic in 2014, “of 179,032 PC 
+patients, 55,683 (31%) underwent CT” [0].. We prioritized CT chest imaging due to its prevalence 
+in diagnosing lung diseases, given the significant impact of respiratory conditions on mortality in 
+Egypt. The rise in respiratory diseases, attributed to air pollution, underscored the need for a CAD 
+system for pneumonia detection in CT chest imaging. Thus, our aim is to make a CAD system to 
+diagnose pneumonia lung disease (as an initial stage) from CT imaging using the transfer learning 
+technique of the CNN (convolutional neural network) deep learning model and machine learning 
+classifier taking into c onsideration the areas for improvement of the current available systems. 
+Despite the pressing need for advanced technological solutions, Egypt has faced challenges in 
+achieving significant progress in thi s field. Factors such as currency differences, divergent 
+standards of reporting, and the lack of compatible integration between engineering and medicine 
+have contributed to the slow adoption of efficient technologies in radiology centers . In the 
+upcoming stages, we will work on more diseases and more areas, such as abdomen, brain, etc. 
+\n===== PAGE 8 =====\n7 
+3. Literature Review: 
+ 
+ 
+In our search, we focused on CT imaging, specifically targeting CAD to enhance the efficiency 
+and accuracy of radiological processes, with a primary emphasis on the chest area, particularly the 
+lungs. Employing search terms such as ("CT" OR "Computed Tomog raphy") AND ("Chest" or 
+"Lung") AND ("CAD" OR "Computer Aided Diagnosis") AND "Diagnosis*," we conducted 
+searches on Google Scholar, PubMed, and Springer. Our initial focus was on binary classification, 
+distinguishing between NORMAL and PNEUMONIA cases, with future plans to expand the scope 
+to include additional diseases. The review encompasses the period from 2008 to 2022, highlighting 
+the development and enhancement of CAD systems for automated pneumonia detection in chest 
+CT scans. We explored various models, noting their accuracies, addressing gaps encountered, and 
+expressing optimism for ongoing advancements in the field. Here’s a summary: 
+ 
+[1] A Review Computer -Aided Diagnosis of Lung Cancer and Pulmonary Embolism in 
+Computed Tomography: 
+ 
+A paper published in 2008 aimed to detect lung cancer and pulmonary embolism in CT 
+scans. They used ELCAP (The Early Lung Cancer Action Project) which demonstrated a 
+workup protocol of repeated CT scans for a better accuracy at the cost of increased 
+workload for radiologists leading to the need of using Computer -Aided Detection (CAD) 
+systems. 
+[2] Computer-Aided Diagnosis of Pulmonary Fibrosis Using Deep Learning and CT Images: 
+A paper published in October 2019 focused on the computer -aided diagnosis (CAD) of 
+pulmonary fibrosis using deep learning and CT images. The CAD system, called INTACT, 
+was developed. The INTACT system consists of a sequential pipeline where lung structures 
+are first segmented, followed by the identification and characterization of different types 
+of pathological lung tissue, then used by a random forest classifier to recommend a 
+radiological diagnosis. The Accuracy was similar between the CAD system and the  
+radiologists. 
+ 
+[3] Lung nodule detection from feature engineering to deep learning in thoracic CT Images: 
+Research published in January 2020  covered the previous published works from 2009 to 
+2018, about different nodule detection approaches. This work focuses on different types of 
+CNN architectures and how they can be applied for nodule detection and analysis, these 
+types are mentioned in  Table[1]. There are two sources of CT images that are used for 
+evaluating CAD systems that detect nodules in the lungs. The images are 2-D slices of 512 
+× 512 pixels in DICOM format. The sources are: 
+• LIDC-IDRI: A database of 1018 scans from 1010 patients.  
+\n===== PAGE 9 =====\n8 
+• ANODE09: A database of 55 scans, annotated by two radiologists. Five scans are for 
+training and 50 are for testing. 
+[4] Open resource of clinical data from patients with pneumonia for the prediction of COVID -
+19 outcomes via deep learning: 
+A paper published in November 2020 addresses the urgent need for the early diagnosis and 
+outcome prediction in patients with pneumonia, particularly with COVID -19 pandemic. 
+The authors divides the dataset of 1,521 patients, 1,170 for training and 351 for validation 
+using deep learning algorithm, HUST -19, which demonstrates high accuracies with areas 
+under the receiver operating characteristics curve(AUC) of 0.944, 0.860, and 0.884 for 
+discriminating between negative, mild, and severe cases, respectively.  
+[5] MA-Net: Mutex attention network for COVID-19 diagnosis on CT images 
+A paper published in December 2020 proposes a deep learning network called MA-Net for 
+the auxiliary diagnosis of COVID -19 using CT images. The MA -Net model combines 
+mutex attention blocks (MAB) and fusion attention blocks (FAB) to improve the diagnostic 
+accuracy. MAB uses the distance between positive and negative samples as a weight to 
+make features more distinguishable, while FAB fuses feature to obtain more representative 
+features. The proposed model also includes an adaptive multi weight loss function f or 
+better diagnostic results. It uses the M3Lung -Sys model. The study was obtained by a 
+dataset consisting of 245 patients with COVID -19 pneumonia, 105 patients with H1N1 
+pneumonia, 133 patients with CAP and 251 healthy subjects from the hospital information 
+system of the Shanghai Public Health Clinical Center, Fudan University. The accuracy, 
+specificity, and sensitivity of the MA -Net model were reported to be as high as 98.17%, 
+97.25%, and 98.79%. 
+ 
+[6] Hyperparameter Optimization for COVID-19 Pneumonia Diagnosis Based on Chest CT: 
+A paper published in 2021 investigates the use of the Hyperband optimization algorithm in 
+optimizing a Convolutional Neural Network (CNN) for diagnosing COVID-19 pneumonia 
+through chest CT scans, proposing an automatic methodology based on deep transfer 
+learning and hyperparameter optimization techniques. Researchers trained CNNs on a 
+dataset of 2175 chest CT images. The optimization process aimed to optimize four key 
+hyperparameters: (1) backbone architecture, (2) number of inception modules, (3) number 
+of neurons in fully connected layers, and (4) learning rate. The proposed CNN architecture 
+resulting from the optimization process was a VGG16 model with five inception modules, 
+128 neurons in the fully connected layers, and a learning rate of 0.0027 which a chieved a 
+sensitivity of 97%, precision of 82%, and accuracy of 88%. These results outperformed the 
+sensitivity of Real -Time Polymerase Chain Reaction (RT -PCR) tests (53 -88%) and the 
+accuracy of diagnoses performed by human experts (72%). \n===== PAGE 10 =====\n9 
+[7] VGG19 network assisted joint segmentation and classification of lung nodules in CT images: 
+Research published in November 2021 used several classifiers and DL schemes to detect 
+the more accurate classification of lung nodules on CT images. The authors used the Lung-
+PET-CT-DX and LIDC -IDRI datasets to collect images for their study. They used 
+manually generated features such as the Grey Level Co-occurrence Matrix (GLCM), Local 
+Binary Pattern (LBP), and Pyramid Histogram of Oriented Gradient (PHOG) to improve 
+the accuracy of disease detection. They compared 10 lung nodule detection techniques, and 
+the most accurate was VGG19 with accuracy (94.20%), sensitivity (94.0%), and specificity 
+(94.40%). The experiment was repeated using VGG19 with DF(achieved at fully connected 
+layer3 (FC3))+HCF (Combined GLCM, LBP, and PHOG.) using five different classifiers 
+to determine which o ne provided us with the highest accuracy. Therefore, SVM -RBF is 
+the best classifier. Finally, the classification performance of CT images of VGG19 is again 
+verified by DF and HCF showing that the SVM -RBF classifier's classification accuracy 
+can be improved by (97.83%), as confirmed by the obtained results. 
+[8] A deep transfer learning -based convolution neural network model for covid -19 detection 
+using computed tomography scan images for medical applications: 
+A paper published in October 2022 focuses on detecting COVID -19 using deep transfer 
+learning-based convolutional neural network (CNN) models. The dataset they are utilizing 
+is divided into two categories: COVID and non -COVID. The researchers used chest CT 
+scan images to develop their models for COVID-19 detection. They employed various pre-
+trained CNN models, including VGG16, VGG19, Densenet121, InceptionV3, Xception, 
+and Resnet50, as the foundation models for their work. The performance of each model 
+was evaluated using metrics such as accuracy, recall, precision, f1 -score, loss, and ROC. 
+CT scans are converted from BGR to RGB to enhance accuracy, The model was trained 
+with 80% of this image and the remaining 20% was tested.  The VGG architecture (VGG-
+16, VGG-19) is the model that is more accurate based on the results as it is designed to 
+incorporate more layers of CNN with few kernels. Their accuracy was 98% and 96.389% 
+respectively. 
+After reviewing these papers over past years, main gaps were concluded: 
+• The problems in datasets, whether in its size (not enough) or bias. 
+• It didn’t cover challenges associated with integration into radiology centers workflow.  
+• Performance and accuracy were not mentioned in some of them. 
+• The models presented operate on individual CT images, which, from a practical standpoint, 
+deviates from the requisite realism. Our research necessitates a model capable of processing entire 
+CT scans to ascertain the normalcy or pathology of the patient comprehensively. 
+• Some papers didn’t mention generalizability of the proposed framework and impact of variations 
+in imaging protocols or equipment. \n===== PAGE 11 =====\n10 
+ 
+Methods/Models Performance 
+Pre-trained VGG-s network with merge CNN for 
+lung nodule detection 
+ Accuracy = 76.79%, ROC = 0.87 
+Three 3-D CNN applied with fusion technique for 
+lung nodule detection 
+  Sensitivity = 94.4% and sensitivity = 92.2% at 
+8FPs/scan 
+Genetic algorithm-based CNN for lung nodule 
+detection 
+Sensitivity = 94.66%, specificity = 95.14%, accuracy 
+of 94.78%, (AUC) = 0.949 
+2-D convolution-based architecture for lung nodule 
+detection 
+Area under curve (AUC) = 0.868 
+Multiple streams of 2-D ConvNets (multi-view 
+architecture) for lung nodule detection 
+Sensitivity = 85.4% with 1 FP/scan and 90.1% with 
+4 FPs/scan 
+Pre-trained VGG network followed by CNN based 
+features with handcraft-based features (multi-view 
+multi-scale CNN) for lung nodule detection 
+Overall accuracy = 93.1% (LIDC dataset) and 93.9% 
+(ELCAP dataset) 
+VGG16 DL scheme to segment and classify the lung 
+nodules using deep and handcrafted features.  
+Accuracy: 97.67%, Sensitivity: 96.67%, Specificity: 
+98.67% 
+SVM-RBF classifier's classification  Accuracy: (97.83%) 
+VGG19 Network Assisted Joint Segmentation and 
+Classification 
+accuracy (94.20%), sensitivity (94.0%), and 
+specificity (94.40%). 
+VGG16 for COVID-19 vs Non COVID-19 
+pneumonia Diagnosis 
+Accuracy: 98%, Loss: 0.14, Precision:96.38% , 
+Sensitivity: 96.38%, F1 score: 96.38, AUC: 97.23 
+VGG19 for COVID-19 vs Non COVID-19 
+pneumonia Diagnosis 
+ Accuracy: 96.389%, Loss: 0.1, Precision: 97.99% , 
+Sensitivity: 97.99%, F1 score: 97.99, AUC: 97.90 
+ResNet101 for COVID-19 vs Non COVID-19 
+pneumonia Diagnosis 
+Accuracy:86.25%, Precision: 93.41%, Sensitivity: 
+78% F1 score: 86.25 
+DenseNet169 for COVID-19 vs Non COVID-19 
+pneumonia Diagnosis 
+Accuracy: 88%, Precision:92.70% Sensitivity: 
+82.5%, F1 Score: 88 
+Inception V3 for COVID-19 vs Non COVID-19 
+pneumonia Diagnosis 
+Accuracy: 93.96% Loss: 0.17, Precision: 93.97%, 
+Sensitivity: 93.97% F1 Score:93.97 AUC: 92.11 
+MA-Net model for Pneumonia Diagnosis Accuracy: 98.17%, Specificity: 97.25%, Sensitivity: 
+98.79% 
+VGG16 model with five inception modules for 
+COVID-19 Pneumonia Diagnosis 
+Accuracy: 88%, Sensitivity: 97%, Precision: 82%, 
+Sensitivity of (RT-PCR) tests (53-88%) 
+HUST-19  for COVID-19 Pneumonia Diagnosis AUC: 0.944, 0.860, 0.884 for negative, mild, severe 
+cases, respectively.  
+ 
+ 
+ 
+Table 1- showing comparative analysis of models used in papers mentioned in literature review 
+and the performance of each model. 
+ \n===== PAGE 12 =====\n11 
+4. Mathematical Modeling:
+ 
+Mathematical modeling is simply an abstract representation of reality in mathematical terms. It 
+makes a compact description of a system, gives mechanistic insights, and extracts latent 
+information. Due to the dynamic characteristics of the world, most real -world problems can be 
+described by differential equations, especially pa rtial differential equations (PDE).  PDEs have 
+played a significant role in the development of algorithms for deep learning (DL). 
+In line with our research objective of creating a CAD system based on neural networks and 
+machine learning, we will explore a fundamental DL model known as convolutional neural 
+networks. We will examine how these networks learn through forward and backward propagation 
+and explore their connection to PDEs.  
+4.1. Convolutional neural network (CNN): 
+A class of artificial neural networks that has become dominant in various computer vision tasks, 
+is important for many domains such as radiology. CNN is a type of deep learning model for 
+processing data that has a grid pattern, such as images and designed to learn spatial hierarchies of 
+features automatically and adaptively, from low- to high-level patterns. CNN is composed of three 
+types of layers, as shown in figure 1 , the first two layers (convolution, pooling) us ed for features 
+extraction, the third (Fully connected) maps the extracted features into final output.  
+CNN stands out from other radiomics techniques because there is no requirement for handcrafted 
+features or organ segmentation by human experts. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+4.1.1. Convolution Layer: linear operation used for feature extraction using kernels. 
+I. Kernel: The kernel (Filter), shown in figure 2, is a matrix that moves over the input 
+data(tensor), performs dot product with the sub-region of the input data, and gets the output as 
+the matrix of dot products.  
+ 
+Fig[1] 
+ 
+Figure 1- A CNN sequence of layers to classify images by feature extraction then classification. \n===== PAGE 13 =====\n12 
+Output size =  [n1 − F + 1] ∗ [n2 − F + 1],  eq. (1)      
+where input size n1*n2 and filter size F*F    
+This operation does not allow filter to overlap the outermost 
+elements of the input tensor and reduce the input tensor size.  
+ 
+          II. Padding:  
+The filter can overlap all elements in the input tensor by 
+adding rows and columns of zeros on each side , as 
+shown on figure 3. It keeps the output size the same as 
+the input size.                                                                                  
+Output size =  n + 2p and P =  F − 1.2, where input 
+size n*n, Filter size F *F   eq. (2) 
+ 
+III. Stride:  
+It is parameter describe the amount of movement the 
+filter over input tensor, as shown in figure 4.  
+Output size=[
+𝑛1+2𝑃−𝐹
+𝑠 + 1] ∗ [
+𝑛2+2𝑃−𝐹
+𝑠 + 1]   eq. (3) 
+ 
+,where input size n1*n2, filter size F*F and P is 
+padding. 
+ 
+ 
+      
+4.1.2 Pooling Layer: 
+ It is a down sampling operation that reduces the image 
+size which leads to reduce the computational cost and 
+helps the network recognize features independent of their 
+location in the image. There is no learnable parameter in it.  
+Max pooling: it maps a patch of pixels to a single value, 
+as shown in figure [5]. 
+The output features extracted by convolution layer and 
+downsampling by pooling layer are flattened into a one-
+dimensional (1D) array and then connected to the FC. 
+ 
+ 
+ 
+ 
+Fig[2] 
+Fig[3] 
+     Fig[4] 
+    Fig[5] 
+Figure 2- kernel of size 3*3 passing over the input. 
+Figure 3- zero padding for the input.  
+Figure 4- stride of size 1 or 2 
+Figure 5- max pooling to take significant features. \n===== PAGE 14 =====\n13 
+ 
+4.1.3 Fully connected layer: 
+In it, every input is connected to every output by 
+learnable weight through hidden layers. The final FC 
+layer has neurons with the same number of classes. It 
+works as a usual deep neural network, as shown in 
+figure 6. 
+ 
+ 
+4.2. Forward propagation & Backpropagation: 
+Forward propagation is the process of computing the 
+output of a neural network for a given input, while 
+backpropagation is the algorithm used to adjust the 
+network's weights based on the calculated errors 
+during training. Together, forward propagation and 
+backpropagation form the basis for training neural networks and enabling them to learn from data. 
+       
+4.2.1. Forward propagation: 
+Forward propagation is the process of feeding input data through a neural network in a forward 
+direction to generate an output. During forward propagation, input data is processed by hidden 
+layers through a combination of weighted sums and activation functions, as shown in figure 7.  
+ 
+ 
+- The weighted sum, known as preactivation, is calculated by multiplying the inputs with the 
+corresponding weights  
+- The activation function introduces non -linearity to the network by applying a mathematical 
+function to the preactivation output. 
+ Fig[6] 
+Fig[7] 
+Figure 6- A simple neural network with one hidden layer 
+                   Figure 7: shows the forward propagation and how the value of each neuron calculated from    
+                                                                   neurons of previous layer. \n===== PAGE 15 =====\n14 
+- From the common types of activation functions is  sigmoid 
+function, shown in figure 8, especially for binary classification:     
+Sigmoid: 
+1
+1+𝑒−𝑥                   eq. (4) 
+ 
+• Math for Forward Propagation: 
+Assuming the input of a neural network is a vector 𝑥𝑖, the output is 
+ŷ, as shown in figure 9. 
+𝑎𝑗
+[𝑙]=𝐺(𝑤𝑗
+[𝑙].𝑎[𝑙−1] + 𝑏𝑗
+[𝑙])     eq. (5)                                                             where 𝐺() is the 
+activation function (Sigmoid), l is the layer number, j is the unit neuron in the layer, w&b are 
+parameters or weights of layer l neuron j.  
+ 
+About the output layer: In the sigmoid function, the output is 
+between 0 and 1: 
+- If the output of neuron ≥ 0.5 → it is typically 
+interpreted as a positive or "true" class prediction  
+ 
+- If the output ≤ 0.5 → it is typically interpreted as a 
+negative or "false" class prediction. 
+ 
+ 
+2.2. Backpropagation: 
+The back propagation of errors, which are propagated backward through the network, starting from 
+the output layer. The errors are used to update the weights and biases of each layer in a way that 
+reduces the overall error. This adjustment of weights and biases  is typically performed using 
+gradient descent optimization  techniques, where the gradients of the error with respect to the 
+weights and biases are computed. 
+Gradient descent equations:   
+  w=w-α= 
+𝜕
+𝜕𝑤 𝐽(𝑤, 𝑏) ,where 𝐽(𝑤, 𝑏) is the cost function. eq. (6) 
+  b = b − α =
+𝜕
+𝜕𝑏 𝐽(𝑤, 𝑏)                                           eq. (7)                                                
+      
+Cost function equation:  
+ J(w, b)= 
+1
+2𝑚 ∑ (𝑓(𝑤,𝑏)(𝑥(𝑖)) −  𝑦(𝑖))^2    𝑚
+𝑖=1                      eq. (8)                     
+    
+, where m is the number of the training examples and 𝑓(𝑤,𝑏)(𝑥) is the linear regression model. 
+ 
+ 
+ 
+ 
+ 
+Fig[9] 
+Fig[8] 
+Figure 8- sigmoid function graph 
+Figure 9- A neural network with 2 hidden layers \n===== PAGE 16 =====\n15 
+• Math for Backpropagation:  
+The error generated is backpropagated from the same nodes and 
+same edges through which forward propagation takes place and 
+reaches from input edges from the output node, shown in figure 10. 
+The first step, the output node: 
+ 
+𝜕𝐸
+𝜕𝑌𝑜𝑢𝑡𝑝𝑢𝑡
+ = (𝑌𝑎𝑐𝑡𝑢𝑎𝑙 − 𝑌𝑜𝑢𝑡𝑝𝑢𝑡)                                 eq. (9) 
+ 
+This is the derivative of the error with respect to the Y output at the 
+final node. 
+ 
+ 
+𝜕𝐸
+𝜕𝑋6
+ = 
+𝜕𝐸
+𝜕𝑌𝑜𝑢𝑡𝑝𝑢𝑡
+.
+𝜕𝑌𝑜𝑢𝑡𝑝𝑢𝑡
+𝜕𝐸                                                  eq. (10) 
+𝜕𝑌𝑜𝑢𝑡𝑝𝑢𝑡
+𝜕𝐸 =  𝐹̇ 2(𝑋6).                                               eq. (11) 
+From chain rule. Now consider 𝐹̇2 as sigmoid function, 
+𝐹̇ 2(𝑥)=𝐹̇2(𝑥). (1 − 𝐹̇2(𝑥)). ( 𝑌𝑎𝑐𝑡𝑢𝑎𝑙 − 𝑌𝑜𝑢𝑡𝑝𝑢𝑡)= P    eq. (12) 
+For sigmoid 𝐹̇ 2(𝑥) has that property. 
+Now, we need to find 
+𝜕𝐸
+𝜕𝑊56
+, 
+𝜕𝐸
+𝜕𝑊56
+ = 
+𝜕𝐸
+𝜕𝑋6
+.
+𝜕𝑋6
+𝜕𝑊56
+                                                                                                           eq. (13) 
+, 𝑋6 =  𝑊56. 𝑌5 +  𝑊46. 𝑌4 + 𝐵6                                                                                 eq. (14) 
+𝜕𝑋6
+𝜕𝑊56
+= 𝑌5                                                                                                    eq. (15)  
+ 
+Using the chain rule, we obtain the values: 
+𝜕𝐸
+𝜕𝑊56
+=𝑌5. 𝑃                                                                                                                    eq. (16) 
+Similarly, 
+𝜕𝐸
+𝜕𝑊46
+=𝑌4. 𝑃.                                                                                                        eq. (17) 
+We try to calculate 
+𝜕𝐸
+𝜕𝑌5
+ so that we could move to the next level. 
+𝜕𝐸
+𝜕𝑌5
+=
+𝜕𝐸
+𝜕𝑋6
+.
+𝜕𝑋6
+𝜕𝑌5
+ →  
+𝜕𝐸
+𝜕𝑌5
+= 𝑊46.P                                                                             eq. (18) 
+Now we go for the change in error for the change in input for nodes 5 and 4. 
+𝜕𝐸
+𝜕𝑋5
+=
+𝜕𝐸
+𝜕𝑌5
+.
+𝜕𝑌5
+𝜕𝑋5
+  →  𝑌5=𝐹̇1(𝑋5) . →  
+𝜕𝑌5
+𝜕𝑋5
+= 𝐹̇ 1(𝑋5).                                         eq. (19) 
+Then,  
+𝜕𝐸
+𝜕𝑋5
+= 𝑊56. 𝑃. 𝐹̇ 1(𝑋5)= q                                               eq. (20)                                      
+Similarly, 
+𝜕𝐸
+𝜕𝑋4
+= 𝑊46. 𝑃. 𝐹̇ 1(𝑋4)= r                                          eq. (21)                                                
+ 
+Now we can calculate the change in error with the change in weights using the same method we 
+used for 𝑊56:     
+   
+𝜕𝐸
+𝜕𝑊24
+= 𝑌2. 𝑟                                                                               eq. (22) 
+   
+𝜕𝐸
+𝜕𝑊34
+= 𝑌3. 𝑟                                                                              eq. (23) 
+   
+𝜕𝐸
+𝜕𝑊25
+= 𝑌2. 𝑞                                                                                 eq. (24) 
+   
+𝜕𝐸
+𝜕𝑊35
+= 𝑌3. 𝑞                                                                              eq. (25) 
+Fig[10] 
+Figure 10- showing backpropagation. \n===== PAGE 17 =====\n16 
+                                                                                                         
+These are the changes of error with a change in the weights of edges. 
+ 
+Now, calculate for 𝑌2 𝑎𝑛𝑑 𝑌3. But one thing to notice is when we are going to calculate the change 
+in error with a change in 𝑌2and 𝑌3from backpropagation, they will be affected by both the edges 
+from 𝑌5 and 𝑌4. 
+ 
+So, the change will be a sum of the effect of change in node 4 and node 5. 
+We can calculate the effects in a similar way we calculated 
+𝜕𝐸
+𝜕𝑌5
+, 
+𝜕𝐸
+𝜕𝑌2
+= 𝑊24.r + 𝑊25.q                                                                                              eq. (26) 
+𝜕𝐸
+𝜕𝑌3
+= 𝑊34.r + 𝑊35.q                                                                                              eq. (27) 
+ 
+We can generalize it to: 
+  
+𝜕𝐸
+𝜕𝑌𝑖
+=∑𝑊𝑖𝑗. 
+𝜕𝐸
+𝜕𝑥𝑗
+                                                                   eq. (28) 
+, where the ith node is in the Lth layer and the jth node is at the (L+1)th layer. 
+ 
+Now, once we find, the change in error with a change in weight for all the edges.  
+We can update the weights and start learning for the next epoch using the formula.  
+𝑊𝑛𝑒𝑤 = 𝑊𝑜𝑙𝑑 − 𝛼
+𝜕𝐸
+𝜕𝑊𝑜𝑙𝑑
+ , where 𝛼  is the learning rate.                                                  eq. (29) 
+This is how the backpropagation algorithm works, shown in fig 11. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig[11] 
+Figure 11- how the gradient descent work 
+to reach minima. \n===== PAGE 18 =====\n17 
+5. Methods:
+ 
+5.1. Dataset: 
+5.1.1. Data Preparation: 
+CT chest scans of both normal and pneumonia cases were collected from two sources: A local 
+radiology center in Egypt and a database containing scans of 1521 cases with pneumonia, with 
+number of scans from each source as shown in table 2. We have a total of 30 normal scans and 
+30 pneumonia scans to overcome the problem of data bias. Two different sources locally and 
+internationally were used to ensure diversity of data.  
+Cases A local Radiology Center Pneumonia Database 
+Source [4] 
+Normal 30 - 
+Pneumonia 10 20 
+    
+ 
+ 
+All the taken data was anonymized to ensure patient security and data ethics.  
+5.1.2 Data Preprocessing 
+In the context of our research on CT chest scan images, data preprocessing plays a pivotal role in 
+optimizing image quality and standardizing datasets for subsequent analysis and model training. 
+This section outlines the specific preprocessing steps employed in our pipeline. 
+5.1.2.1 Adjusting Lung Setting 
+The adjustment of lung settings, illustrated in Figure [12] and Figure [13] where same image has 
+two different views depending on window settings, involves manipulating the window level and 
+window width of the images. The window level is finely tuned to control brightness and 
+darkness, while the window width allows for contrast manipulation. This process enables 
+enhanced visualization of various tissue densities within the lung, focusing on the optimization 
+of abnormality visualization. The defined lung window range is (W:1600, L: -600). 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 12- mediastinal window Figure 13- lung window 
+Table 2- describes number of CT scans taken from both sources. \n===== PAGE 19 =====\n18 
+ 5.1.2.2. Resampling:  
+Resampling proves to be a crucial technique for addressing spatial resolution “pixel spacing” 
+variations in images originating from different scanners or diverse CT protocols. Our approach 
+involves standardizing pixel size and slice thickness, ensuring a uniform dataset for seamless 
+comparison and analysis. By resampling images to a lower resolution, computational efficiency is 
+improved, reducing the workload in processing and analysis. 
+By checking the pixel spacing for different scans in the dataset, it was found that they range from 
+0.568 up to 1.06 with most scans having 0.763 pixel spacing. Thus, by averaging, we chose 0.75 
+as pixel spacing value and modified all scans to have same value. 
+ 
+ 
+ 
+ 
+ 
+ 
+5.1.2.3. Lung segmentation:  
+Lung segmentation  is an important step to remove unneeded details using 
+SAM[9](segmentation-assisted Method) Model, employing a distinctive two-step 
+process as shown in figures [16] and [17]. Initially, two regions are identified —
+namely, the thorax and the surrounding areas (bed, air, background)  to remove 
+them and the lung to segment it. Subsequently, SAM is employed to extract the 
+lung region from the entire image. 
+ 
+5.1.2.4. Resizing:  
+Resizing medical images to fixed predefined size helps standardize all images to a 
+common size, which is important for training deep learning models as dimensions 
+get smaller, it reduces memory usage and speeds up computations during training 
+and inference. Furthermore, a certain input size is needed for the transfer learning 
+model input layer.          
+5.1.2.5. Normalization: Normalization is a main step in image preprocessing that 
+aims to bring pixel values into a standardized range. By applying normalization, we transform 
+the pixel intensities of an image to be within a specific range: [0, 1], shown the results before and 
+after in figures [18] and [19]. 
+To achieve this, we iterate over all the pixels in each image within the dataset and perform a 
+scaling operation. 
+Normalized_value = (pixel_value - Min_val) / (Max_val - Min_val).                       eq. (30) 
+Figure 15- the image after resampling 
+Figure 16- marking two regions 
+       for lung segmentation 
+Figure 14- the image before resampling 
+Figure 17- lung segmented 
+                   by SAM \n===== PAGE 20 =====\n19 
+Normalization serves two primary purposes. Firstly, it can enhance the speed and efficiency of 
+gradient descent during training by ensuring that the pixel values are within a comparable range. 
+Secondly, it standardizes the maximum and minimum pixel values across all images, making 
+them more consistent and facilitating fair comparisons and analyses. 
+ 
+. 
+                          
+ 
+ 
+ 
+5.1.3. Dataset Annotation: 
+For the open-source database, all the scans downloaded were categorized under pneumonia 
+diseases. However, for the data from the local radiology center, hundreds of anonymized scans 
+were downloaded with the report file with each case. Then, with the help of a medical consultant, 
+we collected the cases of pneumonia. A csv file was made that contains two columns, one for 
+scan path and another for labeling. We put each scan directory path with a binary label beside it 
+where “0” indicates normal and “1” indicates pneumonia.  
+Path to Scan Label (0 normal, 1 pneumonia) 
+path/to/normal_scan_001 0 
+path/to/pneumonia_scan_001 1 
+    
+ 
+ 
+ 
+ 
+5.2. Model: 
+ 
+Transfer Learning has become a popular technique in deep learning, especially with small datasets. 
+Transfer learning is based on the idea of using pretrained models on huge datasets in similar tasks 
+to give faster results as the model has initial weights. Then, we can apply the same model by 
+changing the decoder “head” of the model such as changing the output layer or last few layers. 
+Figure 19- the image after 
+         normalization 
+Figure 18- the image before  
+          normalization 
+Figure 20- shows the preprocessing steps made for dataset from acquisition      
+                                     till fed into the model 
+Table 3- A coding system was used to name the scans and the images inside each scan.  
+ \n===== PAGE 21 =====\n20 
+In this research paper, we employ a pre -trained 
+convolutional neural network “CNN” model called "CT -
+Images" found on past paper [4] that is trained on 19,685 CT 
+slices, including 5705 non -informative CT (NiCT), 4001 
+positive CT (CT) and 9979 negative CT (nCT) slices, 
+randomly selected from 61 and 43 patients with and without 
+COVID-19 pneumonia. It comprises multiple hidden layers 
+that facilitate the extraction of meaningful features from 
+input images, followed by fully connected layers that act as 
+deep neural network “DNN” for classification purposes. 
+ 
+The model is composed of six convolutional layers, which 
+are used for extracting relevant features from the input 
+images. These convolutional layers have a kernel size of 
+3x3, with one step stride. Three max -pooling layers with a 
+kernel size of 2x2 and a t wo-step stride are interspersed 
+between the convolutional layers, as shown in figure [21]. 
+ 
+For our specific research objective, we have made certain 
+adjustments to the original model, explained in the 
+experimental work section. We have removed some top 
+layers in certain experiments where our purpose is feature 
+maps extraction only. On other experiments, we added more 
+trainable and dropout layers. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 21- a summary of CT_image model layers 
+sequence indication output size of each layer and 
+number of parameters \n===== PAGE 22 =====\n21 
+ 
+6. Experimental Work:
+ 
+6.1.  Data Manipulation & Visualization: 
+ 
+ We work on classifying CT scans not individual images.  A CT scan is a series of 2D images 
+“frames”, as shown in figure [22], that can range from 30 images to 800 images or more depending 
+on slice thickness and other parameters. Classifying a scan is the real -world scenario, where the 
+radiologist has a whole scan to classify not one image. Hence, to integrate our CAD system in to 
+the PACs or CT software workflow, our model takes a whole scan and gives a result whether it’s 
+normal or pneumonia. 
+  
+ 
+6.2.  Data Preparation: 
+All scans were passed through three main preprocessing functions: 
+ I.  Resample: where all the scans were set to have pixel Spacing of 
+[0.75,0.75]. 
+  II.  Resizing: the scan images are resized to be  compatible with the 
+input layer of the DL model.  
+  III.  Normalization: all pixel values were normalized from [0-1]. 
+ 
+6.3. Experimental Scenarios & their Analysis: 
+6.3.1. Experiment I: Using VGG19 model to detect scan is 
+normal or pneumonia: 
+VGG19 is a pretrained CNN architecture with 19  layers (16 
+convolution layers, 3 Fully connected layer, 5 MaxPool layers 
+and 1 SoftMax layer). It’s input layer has  shape of 
+(batch_size, 224,224,3), where batch_size  indicates number 
+of training images, 2nd and 3rd dimension indicates the length 
+and width of image, and 4 th dimension is the depth of image 
+indicating three channels (RGB).          
+ 
+                                                                                                     
+                                                     
+Figure 22- shows series of images of 
+pneumonia CT scan. 
+Figure 23- shows composition of VGG19.\n===== PAGE 23 =====\n22 
+Training Data were labeled so that one scan has one label, i.e., 
+label was given to scan not to individual images. A planned 
+scenario was to change and add a new output layer in VGG19 and 
+train it. 
+A noteworthy limitation arose as VGG19 was found to be 
+incapable of training on scan basis, being restricted to training on 
+image basis, i.e., it needs label for each image. This limitation is 
+incongruent with real -world scenarios where complete lung CT 
+scans are essential for accurate predictions of normal or 
+pneumonia status. 
+The solution to this challenge was to modify the input layer to 
+accept scans but the scan size has to be constant, that is all scans 
+have same number of images. This also is incompatible with real 
+scans where different patients have scans of different numb ers of 
+images.  
+ 
+6.3.2. Experiment II:  
+Part I: Using VGG19 to give feature map for each scan: 
+ Instead of using VGG19 to give output “normal” or “pneumonia”, 
+which needs training that is incompatible with us. We removed the 
+top layers as shown in figures [23], [24]: 
+# model= VGG19(include_top=False, weights='imagenet ’)                                          
+include_top = false: removed the fully connected and output layers 
+Now, no need to train the model to predict the features, the last layer of the model is MaxPooling2D 
+with dimensions (None, 7,7,512). Therefore, the output from the model is a 3D feature matrix with 
+dimensions 7 x 7 x512. 
+predict ():is a built-in method used that takes in the batch_size “images of one scan” and returns 
+the output of the model: 3D feature matrix for each image. Afterwards, we aggregate the matrices 
+of all images and output one feature matrix for the scan. Then, the 3D matrix is flattened into a 1D 
+vector. 
+Looping over all scans, we have a total of 60 feature vectors for 60 scans. Each vector has a length 
+of 7 x 7 x512= 25088 features. 
+Part II: Feeding the 60 feature vectors into Support vector machine (SVM)  classifier to 
+classify normal and pneumonia: 
+In a csv file, the feature vectors for all scans were appended and fed to support vector machine 
+classifiers, as shown in table [4].  
+ 
+ 
+Figure 24- shows layers of VGG19. \n===== PAGE 24 =====\n23 
+scan feature1 feature2 feature3 …………………. feature25088 label 
+scan1 0.0165 0.010 0   0.5271 0 or 1 
+scan2 … … …   … .. 
+ 
+SVM was trained to classify between pneumonia and normal features using different values for its 
+parameters: C, kernel, Gamma , where kernel determine the shape of decision boundary that 
+separates two classes, C “regularization parameter” controls the tradeoff between smooth decision 
+boundary and complex decision boundary. Gamma controls the extent of influence that individual 
+training examples have on the decision boundary. 
+6.3.3. Experiment III: 
+Part I: Using CT_image pre trained model to give feature map for each scan: 
+This experiment is like experiment#2 except that we use 
+different pre trained CNN model to give the feature map. 
+This model is explained in detail in the model sub -section 
+in methods section. 
+To use it for extracting features, the top six layers were 
+removed, so that the last layer is MaxPooling2D of output 
+shape (None, 25,25,16), as shown in figure [25].  
+After predicting each scan image and outputting the feature 
+matrix for each image in the scan, aggregation and 
+flattening were applied so that each scan has 1D feature 
+vector but now it’s of length 10000, instead of 25088. 
+This model has the following advantages over VGG19: 
+1- Pretrained on CT scans of lung “similar dataset.” 
+2- Has a lower number of features.  
+Part II: Feeding the 60 feature vectors into SVM classifier to classify normal and 
+pneumonia: 
+The 60 feature vectors each of length 10000 are concatenated into a csv file and fed to SVM, as 
+in experiment II.  
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 25- shows layers of CT image pretrained model. 
+Table 4- shows how feature vectors of scans appear in the csv file that is fed to SVM.  
+ \n===== PAGE 25 =====\n24 
+ 
+6.3.4. Experiment IV: 
+Part I: Crop the scans from start and end. 
+Here each scan was cropped first before getting its feature map. Each scan in the CT has some 
+images at its start and its end where the lung has not appeared, for example, the images shown in 
+figures [26] and [27]. These are examples of only two slices, but because the scan has 2d slices as 
+frames of video, a series of images at the start and end has no lung appearance.  
+ 
+ 
+ 
+ 
+ 
+These images have no importance as the lungs are not shown, and they affect the apparent 
+difference in features of pneumonia vs. normal. Therefore, we cropped the images in between the 
+start and the end of the scan at which the lung starts to appear.  
+The used Function: crop_scan (input folder path, output folder path, first slice location, final slice 
+location). first slice location, final slice location are determined by DICOM tags of each image. 
+We only determine them for each scan and then the function takes all slices that have location 
+between the two values of first and second slice location from the input folder path and outputs 
+these slices in the output folder. 
+Part II: Using CT_image pre trained model to give feature map for each scan: 
+Part III: Feeding the 60 feature vectors into SVM classifier to classify normal and 
+pneumonia: 
+Part II and part III are done the same way as part I and part II in experiment#3, 
+respectively, except that now scans have lower but more valuable number of images. 
+ 
+6.3.5 Experiment V: 
+This experiment is based on the fact that not all the images of pneumonia scan show pneumonia, 
+sometimes the scan has 100 images, but it appears to have pneumonia on 40 images only , 
+depending on the degree of pneumonia. 
+We used the images in scans cropped from part I experiment# IV. All images were lung-segmented 
+to let the model focus on the organ that has the disease without details of the thorax or background. 
+Preprocessing for lung segmentation: 
+The input images for SAM model for segmentation are in png, so all DICOM images are rescaled 
+based on windowing settings of scan to transform it from HU (Hounsfield unit) [ -2000,2000] to 
+Figure 26- showing scan at its start. 
+ Figure 27- showing scan at its end. \n===== PAGE 26 =====\n25 
+pixel gray scale units [0 -255], the output images are also in png.  Other preprocessing steps are 
+just resizing and normalization. No need for resample because images now are in PNG not DICOM 
+extension. 
+Part I: Lung segmentation for 1435 pneumonia images and 1435 normal images. 
+Part II:  Modify and training CT_image pre trained model: 
+Here, we removed the last 5 layers in the model, other layers were set to have trainable = False. 
+We added 6 layers of (Dense, Dropout), and activation function in output was changed from 
+SoftMax to Sigmoid to be compatible with binary classification. Then, we trained the model using 
+processed images and we used 35 epochs. 
+Part III: Using Modified CT_image pre trained model to detect scan is normal or 
+pneumonia: 
+Using this method, the image_label is in a range between [0,1] . Based on experiments we used a 
+threshold “0.5” to give a final label either “1” or “0” to the image as shown in figure [28]. Then, 
+for a whole scan, a threshold is taken for the percentage of number of images having “1” label to 
+all images in this scan. If it has pneumonia images, its output label will be “1” . Additionally, the 
+model will print the images that have “1” label to interpret its final scan label. For other images in 
+the scan that have no pneumonia appearance, it will output the label “0”, shown in figure [29]. 
+ 
+ 
+  
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 28- shows final label for image. 
+Final label for the 
+image
+"1"
+if sigmoid output> 0.5
+"1"
+if sigmoid output< 0.5
+Figure 29- shows final label for scan. 
+Final label for 
+the scan
+"1"
+if percentage> threshold
+"1"
+if percentage< threshold
+For all images: ratio        
+of “1” label to all labels 
+is taken. A threshold    
+ratio is determined. \n===== PAGE 27 =====\n26 
+•  Figure [30] summarizes all the experimental scenarios: 
+Figure 30- shows chart summarizing all experiments done Indicating whether they have results or not 
+suitable, and whether results are bad, intermediate, good, or best. 
+ \n===== PAGE 28 =====\n27 
+7. Results & Analysis:
+ 
+To evaluate the performance of the model, the following metrics were used: 
+1. Precision: Precision should ideally be 1 (high) for a good classifier, As FP increases the 
+value of denominator becomes greater than the numerator and precision value decreases 
+(which we don’t want).  
+           𝑝𝑟𝑒𝑐𝑖𝑠𝑖𝑜𝑛 =
+𝑇𝑃
+𝑇𝑃+𝐹𝑃                                                                                             eq. (31) 
+where TP: True positive, FP: False positive 
+2. Recall: recall should ideally be 1 (high) for a good classifier, As FN increases the value of 
+denominator becomes greater than the numerator and recall value decreases (which we 
+don’t want). 
+           𝑅𝑒𝑐𝑎𝑙𝑙 =
+𝑇𝑃
+𝑇𝑃+𝐹𝑁                                                                                                    eq. (32) 
+      Where FN: False Negative  
+3. Accuracy: Accuracy represents the number of correctly classified data instances over the 
+total number of data instances. 
+   𝐴𝑐𝑐𝑢𝑟𝑎𝑐𝑦 =  
+𝑇𝑁+𝑇𝑃
+𝑇𝑁+𝐹𝑃+𝑇𝑃+𝐹𝑁                                                                                        eq. (33) 
+       Where FP: False positive 
+4. F1 score: F1 Score becomes 1 only when precision and recall are both 1, F1 score is the 
+harmonic mean of precision and recall and is a better measure than accuracy. 
+           𝐹̇1 𝑆𝑐𝑜𝑟𝑒 = 2 ∗
+𝑃𝑟𝑒𝑐𝑖𝑠𝑜𝑛∗𝑅𝑒𝑐𝑎𝑙𝑙
+𝑃𝑟𝑒𝑐𝑖𝑠𝑖𝑜𝑛+𝑅𝑒𝑐𝑎𝑙𝑙                                                                           eq. (34) 
+5. Confusion matrix (C): is a square matrix Cij represents the number of data instances 
+which are known to be in group i (true labeled) and predicted to be in group j(predicted 
+label). 
+-For binary classification problem:  
+C00 represents the count of true negative. 
+ C01 represents the count of false positive. 
+ C10 represents the count of false negative. 
+ C11 represents the count of true positive. 
+ 
+ 
+ 
+ 
+ 
+C00 C01 
+C10 C11 \n===== PAGE 29 =====\n28 
+ 
+For experiment #2: 
+Best parameters for the SVM: {'C': 0.01, 'degree': 2, 'gamma':0.01, 'kernel': 'poly'} 
+SVM classifier results are as the following, shown in table[5] and confusion matrix in figure[31]: 
+ 
+The results show extreme overfitting. Overfitting occurs when a model 
+captures noise or random fluctuations in the training data, rather than the 
+underlying patterns that generalize well to unseen data. The SVM was 
+able to make complex relations to fit the training and validation data. When trying to make this 
+mode predict new unseen seven scans, it predicts two of them only true. 
+This is due to the large number of features “25088” for each scan in the 60 scans. Extremely large 
+number of features and relatively small number of scans. 
+For Experiment #3: 
+Best parameters for the SVM: {'C': 0.1, 'degree': 2, 'gamma':1, 'kernel': 'poly'} 
+Evaluation metrics shown in table [6] and confusion matrix in figure [32]. 
+ 
+The classifier was bad at predicting pneumonia cases. Out of seven unseen scans, 
+ it predicts 4 normal true, but 3 pneumonias false. 
+ 
+For Experiment #4: 
+Best parameters for the SVM: {'C': 10, 'degree': 1, 'gamma': 10, 'kernel': 'poly'} 
+Evaluation metrics shown in table [7] and confusion matrix in figure [33]. 
+Class Precision Recall F1_ score Accuracy 
+“0” 1 1 1 100% 
+“1” 1 1 1   
+Class Precision Recall F1_ score Accuracy 
+“0” 0.6 0.6 0.6  67% 
+“1” 0.71 0.71 0.71   
+Figure 32- shows confusion 
+matrix for experiment #3 
+Figure 31- shows confusion matrix 
+for experiment #2. 
+Table 5- shows experiment #2 performance. 
+ 
+Table 6- shows experiment #3 performance. 
+ \n===== PAGE 30 =====\n29 
+ 
+ 
+After cropping the scan, and applying same steps, the classifier has a jump 
+in predicting both normal and pneumonia case. Additionally, the accuracy 
+goes from 67% to 83% for same number of scans which emphasizes that 
+cropping non valuable images results in better features variance between pneumonia and normal 
+scans. These results show the classifier is excellent at predicting normal cases and quite good at 
+predicting pneumonia. 
+For Experiment #5: 
+Evaluation metrics shown in table [8] , confusion matrix in figure [34],Training and validation 
+Accuracy in Figure[35]and Training and validation Loss in figure[36] . 
+ 
+ 
+ 
+ 
+ 
+In this experiment we used segmented images to improve the accuracy but 
+firstly when we change only activation function in output layer from SoftMax to Sigmoid to be 
+compatible with binary classification and the accuracy was found 54%. To improve this accuracy, 
+we removed the last 7 layers and add (3 Dense layers, 3 Dropout) and output layer changed also 
+to the sigmoid, with a specific number of neurons for sigmoid , we get the best number based on 
+experiments and the accuracy becomes 97% . Figures 36 and 35 show the loss and accuracy 
+changes across epochs. 
+ 
+ 
+ 
+ 
+ 
+Class Precision Recall F1_ score Accuracy 
+“0” 0.71 1 0.83  83% 
+“1” 1 0.71 0.83   
+Class Precision Recall F1_ score Accuracy 
+“0” 0.96 0.97 0.97  97% 
+“1” 0.98 0.96 0.97   
+Figure 33- shows confusion 
+matrix for experiment #4 
+ 
+Table 7- shows experiment #4 performance. 
+ 
+Table 8- shows experiment #5 performance. 
+ 
+Figure 34- shows confusion 
+matrix for experiment #5 
+Figure 35- shows Training and validation for 
+experiment #5 
+Figure 36- shows training and validation loss for 
+experiment #5 \n===== PAGE 31 =====\n30 
+8. Conclusion:
+ 
+In this paper, the 18 layer pretrained CNN model proves its effectiveness in differentiating between 
+pneumonia and normal scans, with overall accuracy of 97%, f1 score of 0.97, precision of 0.96 for 
+normal and 0.98 for pneumonia.  Analysis done shows that this experiment gives best results due 
+to training on lung segmented images. Furthermore, the addition of trainable layers and dropout 
+layers to avoid overfitting enhances the performance of the model. The model not only detects 
+whether the scan is normal or pneumonia, but also it returns the images that show pneumonia. 
+Hence, medical staff can trust it as it explains why it gives them this specific result. Noteworthy, 
+the model was trained on diverse dataset with no bias, which solves the gaps regarding da tasets 
+detected on past CAD models. This paper contribution to previous work summarized as the 
+following: general equal dataset, good integration between engineering and medical staff as all 
+process and data were reviewed with a medical consultant, interpr etive model, and ability be 
+integrated in radiology centers workflow. Not to mention, the goal is to implement it in Egyptian 
+radiology centers as all international CAD systems done before did not reach Egypt due to currency 
+difference and economic state.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 32 =====\n31 
+9. Future Work:
+ 
+After being able to predict the required initial classification of Normal vs. Pneumonia with great 
+accuracy particularly focusing on CT scans. Our forthcoming efforts aim to expand the scope, 
+diversity diseases addressed, refine classification methods, and introduce automated diagnostic 
+reporting. These endeavors signify our commitment to pushing the boundaries of technology in 
+clinical diagnostics, here’s what we want to do next: 
+1. Comprehensive Disease Detection: Change from a binary to a non-binary classification 
+scheme that covers a wider range of diseases than pneumonia till ChestQuest is a complete 
+CAD chest system 
+2. Diagnosis Depth: Boost the model's ability to offer in -depth diagnostic insights, like 
+determining how serious a medical condition is. This entails going more in-depth with case 
+analysis. 
+3. Multimodal Integration: Include a variety of imaging modalities in the classification 
+framework in addition to CT,  such as: Magnetic Resonance Imaging (MRI), X -Ray, 
+Ultrasound Imaging (US), etc. We started our project with a focus on CT scans because of 
+the imaging modality's complexity and the quantity of images it produces per scan. 
+4. Automated Report Generation: capable of producing reports that provide detailed 
+information about the severity and scope of the disease that has been diagnosed, in addition 
+to classifying health status. 
+5-Explainable AI (XAI) Implementation:  Incorporate XAI techniques to enhance 
+transparency and interpretability, enabling the system to identify specific areas within each 
+image in a scan where pneumonia appears. This enhancement aims to provide a more 
+detailed and nuanced diagnostic output, enabling the system to pinpoint the exact locations 
+within a scan that exhibits signs of pneumonia. 
+6. Try using Principal Component Analysis (PCA) to extract features: with the goal of 
+reducing the dimensionality of the feature matrix, subsequently leading to a more compact 
+aggregated feature vector after flattening. 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 33 =====\n32 
+10. References:
+ 
+10.1. Paper Citation: 
+ 
+[0]   L. R. H. N. D. S. R. J. S. C. R. D. S. J. S. J. o. P. S. Erik P. Hess, "Tends in Computed 
+Tomography Utilization Rate," A Longitudinal Practice-Based Study, pp. 52-58 (7 pages), 
+March 2014.  
+[1]   L. H. P. C. Z. P. B. S. P. Heang-Ping Chan PhD, "Computer-Aided Diagnosis of Lung 
+Cancer and Pulmonary Embolism in Computed Tomography," April 2008.  
+[2]   A. A. P. D. D. J. T. H. T. G. T. S. S. C. M. A. S. G. M. a. L. E. Andreas Christe, 
+"Computer-Aided Diagnosis of Pulmonary Fibrosis Using Deep Learning and CT 
+Images," March 2019.  
+[3]   D. D. &. A. K. S. Amitava Halder, "Lung Nodule Detection from Feature Engineering to 
+Deep Learning in Thoracic CT Images," 29 January 2020.  
+[4]   S. L. J. Y. Y. C. P. J. Q. Y. J. Z. X. W. F. C. Z. G. L. X. H. Z. Y. G. Y. Z. H. S. L. W. Y. 
+X. &. Z. W. Wanshan Ning, "Open resource of clinical data from patients with pneumonia 
+for the prediction of COVID-19 outcomes via deep learning," 18 November 2020.  
+[5]   X. Qian, H. Fu, W. Shi, T. Chen, Y. Fu, F. Shan and X. Xue, "A Deep Learning System 
+for Multi-Class Lung Pneumonia Screening From CT Imaging," December 2020.  
+[6]   B. B. C. A. a. A. C. Paulo Lacerda, "Hyperparameter Optimization for COVID-19 
+Pneumonia Diagnosis Based on Chest CT," 1 March 2021.  
+[7]   V. R. S. C. S. D. T. J. R. M. U. T. a. R. D. Muhammad Attique Khan, "VGG19 Network 
+Assisted Joint Segmentation and Classification of Lung Nodules in CT Images," 26 
+November 2021.  
+[8]   S. S. Q. H. L. S. M. H. P. S. C. M. S. A. J. A. M. M. A. Z. Nirmala Devi Kathamuthu, "A 
+deep transfer learning-based convolution neural network model for COVID-19 detection 
+using computed tomography scan images for medical applications," 17 November 2022.  
+[9]   M. S. F. M. Alberto Carraro, "The Segment Anything Model (SAM) for accelerating the 
+smart farming revolution," November 2023.  
+[10]   T. A. R. a. M. Eghtedari, "Expanding Horizons: The Realities of CAD, the Promise of 
+Artificial Intelligence, and Machine Learning’s Role in Breast Imaging beyond Screening 
+Mammography," June 2023.  
+[11]   N. S. S. Z. N. V. d. V. G. J. P. R. V. P. v. O. Jingxuan Wang, "Preparing CT imaging 
+datasets for deep learning in lung nodule analysis: Insights from four well-known 
+datasets," June 2023.  
+   \n===== PAGE 34 =====\n33 
+ 
+ 
+ 
+[12]  K. K. R. O. A. L. L. G. L. I. P. R. F. P. P. G. a. K. L. Oliver Diaz, "Data preparation for 
+artificial intelligence in medical imaging: A comprehensive guide to open-access 
+platforms and tools," March 2021. 
+[13]  C. H. C. Marcus T. Cicerone, "Computer-Aided Diagnosis," 2019. 
+[14] 
+ 
+[15] 
+  W. A. K. C. H. J. W. D. F. H. H. L. R. F. R. M. S. D. L. R. a. M. P. L. Martin J. 
+Willemink, "Preparing Medical Imaging Data for Machine Learning," April 2020.  
+S. A. A. H. S. M. S. M. W. H. R. U. B. P. L. C. B. T. Samira Masoudi, "Quick guide on 
+radiology image pre-processing for deep learning applications in prostate cancer research," 
+6 January 2021. 
+[16]   K. H. W. S.-C. B. L. Y. L. a. S. B. Seong K. Mun, "Artificial Intelligence for the Future 
+Radiology Diagnostic Service," January 2021. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  \n===== PAGE 35 =====\n34 
+10.2. Figures Resources: 
+Fig [1]. Shah, S. (2022, March 15). Convolutional Neural Network: An overview. Analytics Vidhya. 
+https://www.analyticsvidhya.com/blog/2022/01/convolutional-neural-network-an-overview/ 
+Fig[2]. Convolutional Neural Networks - Basics. Convolutional Neural Networks - Basics · Machine Learning 
+Notebook. (n.d.). https://mlnotebook.github.io/post/CNN1/ 
+Fig[3]. Dharmaraj. (2021, September 21). Zero-padding in Convolutional Neural Networks. Medium. 
+https://medium.com/@draj0718/zero-padding-in-convolutional-neural-networks-bf1410438e99 
+Fig[4]. Swapna. (2022a, January 25). Convolutional Neural Network: Deep learning. Developers Breach. 
+https://developersbreach.com/convolution-neural-network-deep-learning/ 
+Fig[5]. Papers with code - max pooling explained. Explained | Papers With Code. (n.d.). 
+https://cs.paperswithcode.com/method/max-pooling 
+Fig[6]. Back-propagation, Weight Update. Ebrary. (n.d.). https://ebrary.net/190741/engineering/propagation 
+Fig[7]. Google image result for https://www.jasonosajima.com/images/nn_3.png. (n.d.). 
+https://images.app.goo.gl/CgF51wyqRtwvqe8n8 
+Fig[8]. Google image result for https://img-blog.csdnimg.cn/d635ecf37fdc4c3c961911fa0d402cbd.png. (n.d.-a). 
+https://images.app.goo.gl/2dLDX5XRgozYQhUX6 
+Fig[9].   Audu, S. (2023, June 15). ML concepts: Exploring classification algorithms. Medium. 
+https://medium.com/@shakiraudu/exploring-classification-algorithms-549a8c407d43 
+Fig[10]. Roy, A. (2020, June 14). An introduction to gradient descent and backpropagation. Medium. 
+https://towardsdatascience.com/an-introduction-to-gradient-descent-and-backpropagation-81648bdb19b2 
+Fig[11]. Joshi, T. (2020, November 5). The gradient descent algorithm. Medium. https://tanay-
+blogs.medium.com/the-gradient-descent-algorithm-f0c14efff5ad 
+Fig[23]. Non-linear SVM - Scaler Topics. (n.d.-a). https://www.scaler.com/topics/machine-learning/non-
+linear-svm/ 
+Fig[24]. Non-linear SVM - Scaler Topics. (n.d.-a). https://www.scaler.com/topics/machine-learning/non-
+linear-svm/ 
+Fig[27]. VGG19. DataScientest. (2023b, December 6). https://datascientest.com/en/  
+ 
+ 

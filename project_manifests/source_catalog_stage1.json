@@ -1,0 +1,184 @@
+{
+  "catalog_format": "elevator_ai_source_catalog",
+  "catalog_format_version": 1,
+  "evidence": [],
+  "relationships": [
+    {
+      "relation": "conflicts_with",
+      "source_id": "stage1-final-report",
+      "target_source_id": "stage1-methodology"
+    }
+  ],
+  "sources": [
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:0c87981c841c06b6d19c8326f6685d26bab9e8483c46bd957427f3d5e57429ff",
+          "extraction_status": "ocr_needed",
+          "reason": "Stage 1 explicit registration; scanned PDF quarantined (OCR_NEEDED / PENDING). Values must NOT be treated as evidence until visually reviewed. PDF structure page count: 12 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T20:43:18.053727+00:00",
+          "reviewer": "stage1_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/analysis/Braking_Bad_Experimental_Work_and_Results.pdf",
+      "revision": null,
+      "scope": "unknown",
+      "source_class": "primary_project_document",
+      "source_id": "stage1-experimental-results",
+      "title": "Braking Bad — Experimental Work and Results (Scanned / Quarantined)",
+      "versions": [
+        {
+          "content_version_id": "sha256:0c87981c841c06b6d19c8326f6685d26bab9e8483c46bd957427f3d5e57429ff",
+          "sha256": "0c87981c841c06b6d19c8326f6685d26bab9e8483c46bd957427f3d5e57429ff",
+          "size_bytes": 7721408
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:262e97cf805a6294a0dc2433808ba55c758a5787c11c21ebef33c1bfae9b223f",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1 explicit registration; G-180 T3 case-study report (45% balance factor case-study input). Metadata and hash only; no text extracted. PDF structure page count: 44 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T20:43:18.020264+00:00",
+          "reviewer": "stage1_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Full Report/final report.pdf",
+      "revision": null,
+      "scope": "g180_t3_case_study",
+      "source_class": "primary_project_document",
+      "source_id": "stage1-final-report",
+      "title": "Full Report — Alberto Sassi G-180 T3 / Altivar 71 Case Study",
+      "versions": [
+        {
+          "content_version_id": "sha256:262e97cf805a6294a0dc2433808ba55c758a5787c11c21ebef33c1bfae9b223f",
+          "sha256": "262e97cf805a6294a0dc2433808ba55c758a5787c11c21ebef33c1bfae9b223f",
+          "size_bytes": 2706559
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:ed03bee2ab8117531f02f8baf1ff77c000d74ded714b9233c6c6e4cf290a0bce",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1 explicit registration; literature-reported external research context only. Metadata and hash only; no text extracted. PDF structure page count: 6 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T20:43:18.043230+00:00",
+          "reviewer": "stage1_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Literature Review/Braking_Bad_literature_review.pdf",
+      "revision": null,
+      "scope": "named_external_research",
+      "source_class": "external_research_summary",
+      "source_id": "stage1-literature-review",
+      "title": "Braking Bad — Literature Review",
+      "versions": [
+        {
+          "content_version_id": "sha256:ed03bee2ab8117531f02f8baf1ff77c000d74ded714b9233c6c6e4cf290a0bce",
+          "sha256": "ed03bee2ab8117531f02f8baf1ff77c000d74ded714b9233c6c6e4cf290a0bce",
+          "size_bytes": 472363
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:29066c67d96d94e5731065b088f0059bed221ef94e28babb0e8e19ae266e5385",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1 explicit registration; general methodology (50% counterweight convention kept separate from G-180 T3 45% input). Metadata and hash only; no text extracted. PDF structure page count: 13 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T20:43:18.033342+00:00",
+          "reviewer": "stage1_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Math Model/Braking_Bad_Methodology & Problem Formulation.pdf",
+      "revision": null,
+      "scope": "general_methodology",
+      "source_class": "primary_project_document",
+      "source_id": "stage1-methodology",
+      "title": "Braking Bad — Methodology & Problem Formulation",
+      "versions": [
+        {
+          "content_version_id": "sha256:29066c67d96d94e5731065b088f0059bed221ef94e28babb0e8e19ae266e5385",
+          "sha256": "29066c67d96d94e5731065b088f0059bed221ef94e28babb0e8e19ae266e5385",
+          "size_bytes": 972035
+        }
+      ]
+    },
+    {
+      "author_or_publisher": null,
+      "design_id": null,
+      "document_date": null,
+      "file_format": ".pdf",
+      "language": null,
+      "manufacturer": null,
+      "metadata_history": [],
+      "metadata_review_status": "pending",
+      "model": null,
+      "processing_history": [
+        {
+          "content_version_id": "sha256:dfbeb538a5e124c5867b84114626dc26968d453dd5734bc37f76b8248f50630f",
+          "extraction_status": "not_attempted",
+          "reason": "Stage 1 explicit registration; project context mapped to DesignScope.PROJECT_DOCUMENTATION. Metadata and hash only; no text extracted. PDF structure page count: 3 (read from PDF structure via pypdf).",
+          "recorded_at": "2026-12-09T20:43:18.036499+00:00",
+          "reviewer": "stage1_registration_script",
+          "text_review_status": "pending"
+        }
+      ],
+      "project_relative_path": "project_sources/Problem Definition/Braking Bad_Problem Definition.pdf",
+      "revision": null,
+      "scope": "project_documentation",
+      "source_class": "primary_project_document",
+      "source_id": "stage1-problem-definition",
+      "title": "Braking Bad — Problem Definition",
+      "versions": [
+        {
+          "content_version_id": "sha256:dfbeb538a5e124c5867b84114626dc26968d453dd5734bc37f76b8248f50630f",
+          "sha256": "dfbeb538a5e124c5867b84114626dc26968d453dd5734bc37f76b8248f50630f",
+          "size_bytes": 268309
+        }
+      ]
+    }
+  ]
+}

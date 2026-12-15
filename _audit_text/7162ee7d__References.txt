@@ -1,0 +1,133 @@
+\n===== PAGE 1 =====\nPage 41 
+9. REFERENCES  
+[1] X. Cao, X. Dai, and J. Liu, "Building energy-consumption status worldwide and the state-of-the-art technologies for zero-
+energy buildings during the past decade," Energy and Buildings, vol. 128, pp. 198–213, 2016, doi: 10.1016/j.enbuild.2016.06.089. 
+ 
+[2] F. J. Zarco-Soto, I. M. Zarco-Soto, S. S. S. Ali, and P. J. Zarco-Periñán, "Energy consumption in buildings: A compilation of 
+current studies," Energy Reports, vol. 13, pp. 1293–1307, 2025, doi: 10.1016/j.egyr.2024.12.069. 
+ 
+[3] H. Goudarzi and A. Mostafaeipour, "Energy saving evaluation of passive systems for residential buildings in hot and dry 
+regions," Renewable and Sustainable Energy Reviews, vol. 68, pp. 432–446, 2017, doi: 10.1016/j.rser.2016.10.002. 
+ 
+[4] H. Huang, L. Chen, and E. Hu, "A new model predictive control scheme for energy and cost savings in commercial buildings: 
+An airport terminal building case study," Building and Environment, vol. 89, pp. 203–216, 2015, doi: 
+10.1016/j.buildenv.2015.01.037. 
+ 
+[5] J. H. Yoon, R. Baldick, and A. Novoselac, "Demand response for residential buildings based on dynamic price of electricity," 
+Energy and Buildings, vol. 80, pp. 531–541, 2014, doi: 10.1016/j.enbuild.2014.05.002. 
+ 
+[6] S. Alfieri, S. Piccini, and M. Kermani, "Feasibility study of nearly zero energy building in a real microgrid case study," in 
+Proc. IEEE Int. Conf. Environment and Electrical Engineering and IEEE Industrial and Commercial Power Systems Europe 
+(EEEIC/I&CPS Europe), Genoa, Italy, Jun. 2019, doi: 10.1109/EEEIC.2019.8783429. 
+ 
+[7] M. Kermani, B. Adelmanesh, E. Shirdare, C. A. Sima, D. L. Carnì, and L. Martirano, "Intelligent energy management based 
+on SCADA system in a real microgrid for smart building applications," Renewable Energy, vol. 171, pp. 1115–1127, 2021, doi: 
+10.1016/j.renene.2021.03.008. 
+ 
+[8] L. Martirano, S. Rotondo, M. Kermani, F. Massarella, and R. Gravina, "Power sharing model for energy communities of 
+buildings," IEEE Transactions on Industry Applications, vol. 57, no. 1, pp. 170–178, 2021, doi: 10.1109/TIA.2020.3036015. 
+ 
+[9] M. Kermani, D. L. Carnì, S. Rotondo, A. Paolillo, F. Manzo, and L. Martirano, "A nearly zero-energy microgrid testbed 
+laboratory: Centralized control strategy based on SCADA system," Energies, vol. 13, no. 8, Art. no. 2106, 2020, doi: 
+10.3390/en13082106. 
+ 
+[10] M. Makar, L. Pravica, and M. Kutija, "Supercapacitor-based energy storage in elevators to improve energy efficiency of 
+buildings," Applied Sciences, vol. 12, no. 14, Art. no. 7184, 2022, doi: 10.3390/app12147184. 
+ 
+[11] A. T. H. T. Anh and L. H. Duc, "A regenerative braking energy recuperation from elevator operation in building by active 
+rectifier," International Journal of Power Electronics and Drive Systems, vol. 12, no. 2, pp. 811–821, 2021, doi: 
+10.11591/ijpeds.v12.i2.pp811-821. 
+ 
+[12] P. Srinivasan and K. Arulvendhan, "Sustainable elevator design using regenerative energy storage in geared and gearless 
+machines," AVE Trends in Intelligent Applied Sciences, vol. 1, no. 2, pp. 96–107, 2025, doi: 10.64091/ATIAS.2025.000179. 
+ 
+[13] Z. Dalala, T. Alwahsh, and O. Saadeh, "Energy recovery control in elevators with automatic rescue application," Journal of 
+Energy Storage, vol. 43, Art. no. 103168, 2021, doi: 10.1016/j.est.2021.103168. 
+ \n===== PAGE 2 =====\nPage 42 
+[14] A. T. H. T. Anh and L. H. Duc, "Super-capacitor energy storage system to recuperate regenerative braking energy in elevator 
+operation of high buildings," International Journal of Electrical and Computer Engineering, vol. 12, no. 2, pp. 1358–1367, 2022, 
+doi: 10.11591/ijece.v12i2.pp1358-1367. 
+ 
+[15] M. Kermani, E. Shirdare, S. Abbasi, G. Parise, and L. Martirano, "Elevator regenerative energy applications with 
+ultracapacitor and battery energy storage systems in complex buildings," Energies, vol. 14, no. 11, Art. no. 3259, 2021, doi: 
+10.3390/en14113259. 
+ 
+[16] A. C. H. J. Thebuwena, S. M. Samindi M. K. Samarakoon, and R. M. Chandima Ratnayake, "Optimization of energy 
+consumption in vertical mobility systems of high-rise office buildings: A case study from a developing economy," Energy 
+Efficiency, vol. 17, Art. no. 68, 2024, doi: 10.1007/s12053-024-10246-5. 
+ 
+[17] Y. Ikhe, A. S. Hajare, D. Pandey, J. A. Lichade, K. Jain, M. D. Mate, and S. A. Dahiwade, "Regenerative braking in elevators 
+with BESS," International Journal for Multidisciplinary Research, vol. 7, no. 6, Nov.–Dec. 2025, doi: 
+10.36948/ijfmr.2025.v07i06.59553. 
+ 
+[18] "ADAPTIVE AI scheduling of building HVAC to charge phase change thermal batteries with elevator regenerative braking 
+heat," Measurement: Energy, vol. 9, Art. no. 100079, Mar. 2026, doi: 10.1016/j.meaene.2025.100079. 
+ 
+[19] imperix, "Field-oriented control (FOC) of a permanent magnet synchronous machine (PMSM)," Technical Note TN111, Mar. 
+23, 2021, doi: 10.66800/0111. 
+ 
+[20] imperix, "Space vector modulation (SVM)," Technical Note TN145, Aug. 9, 2021, doi: 10.66800/0145. 
+ 
+[21] T. Sutikno, R. A. Aprilianto, and H. S. Purnama, "Application of non-isolated bidirectional DC-DC converters for renewable 
+and sustainable energy systems: A review," Clean Energy, vol. 7, no. 2, pp. 293–311, 2023, doi: 10.1093/ce/zkac070. 
+ 
+[22] N. Jabbour and C. Mademlis, "Supercapacitor-based energy recovery system with improved power control and energy 
+management for elevator applications," IEEE Transactions on Power Electronics, vol. 32, no. 12, pp. 9389–9399, 2017, doi: 
+10.1109/TPEL.2017.2655119. 
+ 
+[23] R. Krishnan, Permanent Magnet Synchronous and Brushless DC Motor Drives. Boca Raton, FL, USA: CRC Press, 2010. 
+ 
+[24] MathWorks, "Surface Mount PMSM," Motor Control Blockset Documentation. [Online]. Available: 
+https://www.mathworks.com/help/mcb/ref/surfacemountpmsm.html. Accessed: Dec. 4, 2026. 
+ 
+[25] P. Nayak, "How using bi-directional DC/DC converters for an elevator automatic rescue device improves efficiency and 
+reduces cost," Texas Instruments, Technical Article SSZT421, 2019. 
+ 
+[26] Z. Tian, H. He, and Y. Zhou, "Modeling and numerical computation of the longitudinal non-linear dynamics of high-speed 
+elevators," Applied Sciences, vol. 14, no. 5, Art. no. 1821, 2024, doi: 10.3390/app14051821. 
+ 
+[27] G. L. Plett, Battery Management Systems, Volume I: Battery Modeling. Boston, MA, USA: Artech House, 2015. 
+ 
+[28] G. L. Plett, Battery Management Systems, Volume II: Equivalent-Circuit Methods. Boston, MA, USA: Artech House, 2015. 
+ \n===== PAGE 3 =====\nPage 43 
+[29] G. L. Plett, Battery Management Systems, Volume III: Physics-Based Methods. Norwood, MA, USA: Artech House, 2024. 
+ 
+[30] T. Tukia, S. Uimonen, M.-L. Siikonen, H. Hakala, and M. Lehtonen, "A study for improving the energy efficiency of lifts 
+with adjustable counterweighting," Building Services Engineering Research and Technology, vol. 38, no. 4, pp. 421–435, 2017, 
+doi: 10.1177/0143624417697773. 
+ 
+[31] Yaskawa Electric Corporation, L1000E AC Drive Technical Manual for Elevator Applications, document SIEPYAIL1E01, 
+rev. 3, Jan. 20, 2016. 
+ 
+[32] G. Barney and L. Al-Sharif, Elevator Traffic Handbook: Theory and Practice, 2nd ed. London, U.K.: Routledge, 2016. 
+ 
+[33] ISO 25745-1:2012, Energy Performance of Lifts, Escalators and Moving Walks—Part 1: Energy Measurement and 
+Verification, 2012. 
+ 
+[34] Alberto Sassi S.p.A., Catalogue Gearless, rev. 1, Jan. 2024, pp. 11, 14. 
+ 
+[35] Schneider Electric, Altivar 71 Programming Manual, document 1755855, Feb. 2016. 
+ 
+[36] ISO 25745-2:2015, Energy Performance of Lifts, Escalators and Moving Walks—Part 2: Energy Calculation and 
+Classification for Lifts (Elevators), 2015. 
+ 
+[37] L. Zubieta and R. Bonert, "Characterization of double-layer capacitors for power electronics applications," IEEE 
+Transactions on Industry Applications, vol. 36, no. 1, pp. 199–205, Jan./Feb. 2000. 
+ 
+[38] MathWorks, "Supercapacitor," Simscape Electrical Documentation. [Online]. Available: 
+https://www.mathworks.com/help/sps/ref/supercapacitor.html. Accessed: Dec. 4, 2026. 
+ 
+[39] MathWorks, "Supercapacitor Equivalent Circuit," Simscape Battery Documentation, R2026b, 2026. 
+ 
+[40] IEC 61800-5-1:2022, Adjustable Speed Electrical Power Drive Systems—Safety Requirements—Part 5-1: Electrical, 
+Thermal and Energy, 2022. 
+ 
+[41] IEC 61800-5-2:2016+AMD1:2026, Adjustable Speed Electrical Power Drive Systems—Safety Requirements—Part 5-2: 
+Functional, 2026. 
+ 
+[42] ISO 8100-1:2026, Safety Rules for the Construction and Installation of Passenger and Goods Passenger Lifts, 2026. 
+ 
+[43] IEC 62619:2022, Secondary Cells and Batteries Containing Alkaline or Other Non-Acid Electrolytes—Safety Requirements 
+for Secondary Lithium Cells and Batteries for Use in Industrial Applications, 2022. 
+ 
+ 

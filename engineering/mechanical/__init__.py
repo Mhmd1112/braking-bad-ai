@@ -1,0 +1,1 @@
+"""Idealized mechanical calculations."""

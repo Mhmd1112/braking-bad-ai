@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1",
+  "scope": "general_installation",
+  "record_id": "hypothetical-office-lift-01",
+  "name": "Hypothetical 10-floor office elevator",
+  "parameters": {
+    "building.floor_count": {
+      "value": 10, "unit": "floor", "status": "Assumed Scenario",
+      "source": null, "uncertainty": null, "uncertainty_unit": null,
+      "user_confirmed": false, "note": "Illustrative hypothetical input only.",
+      "basis": {}
+    },
+    "building.travel_height": {
+      "value": 30, "unit": "m", "status": "Assumed Scenario",
+      "source": null, "uncertainty": 1, "uncertainty_unit": "m",
+      "user_confirmed": false, "note": "Illustrative hypothetical input only.",
+      "basis": {}
+    },
+    "elevator.rated_capacity": {
+      "value": 630, "unit": "kg", "status": "Assumed Scenario",
+      "source": null, "uncertainty": null, "uncertainty_unit": null,
+      "user_confirmed": false, "note": "Not a prototype measurement.",
+      "basis": {}
+    },
+    "elevator.rated_speed": {
+      "value": 1.6, "unit": "m/s", "status": "Assumed Scenario",
+      "source": null, "uncertainty": null, "uncertainty_unit": null,
+      "user_confirmed": false, "note": "Illustrative only; confirm for a real installation.",
+      "basis": {"operating_condition": "rated"}
+    },
+    "elevator.car_mass": {
+      "value": null, "unit": "kg", "status": "Unknown",
+      "source": null, "uncertainty": null, "uncertainty_unit": null,
+      "user_confirmed": false, "note": "Not supplied.",
+      "basis": {}
+    },
+    "elevator.counterweight_mass": {
+      "value": null, "unit": "kg", "status": "Unknown",
+      "source": null, "uncertainty": null, "uncertainty_unit": null,
+      "user_confirmed": false, "note": "Not supplied.",
+      "basis": {"counterweight_convention": null}
+    },
+    "elevator.traction_type": {
+      "value": "unknown", "unit": "not_applicable", "status": "Assumed Scenario",
+      "source": null, "uncertainty": null, "uncertainty_unit": null,
+      "user_confirmed": false, "note": "Illustrative placeholder, not an assertion.",
+      "basis": {"suspension": null}
+    }
+  },
+  "conflicts": [],
+  "extraction_candidates": []
+}
