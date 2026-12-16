@@ -1,0 +1,23 @@
+# Git and secrets
+.git/
+.gitignore
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+
+# Python caches and virtual environments
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Temporary helper/verification scripts, logs, and local push helper
+prep_*.py
+verify_*.py
+inspect_*.py
+scan_*.py
+*.log
+push_update.ps1
