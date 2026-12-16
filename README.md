@@ -1,3 +1,10 @@
+---
+title: Braking Bad AI
+sdk: gradio
+app_file: app.py
+pinned: false
+---
+
 # Braking Bad AI
 
 **Regenerative Elevator Energy Analysis & Estimation Assistant**
