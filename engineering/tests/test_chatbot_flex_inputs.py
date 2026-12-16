@@ -579,6 +579,19 @@ class ChatbotFlexInputsAndBrandingTests(unittest.TestCase):
         finally:
             srv.server_close()
 
+    def test_22_app_py_cloud_and_internal_ports_and_proxy_routing(self) -> None:
+        import app
+
+        self.assertEqual(app.DEFAULT_CLOUD_PORT, 7860)
+        self.assertEqual(app.DEFAULT_CLOUD_HOST, "0.0.0.0")
+        self.assertEqual(app.INTERNAL_BACKEND_PORT, 8765)
+        self.assertTrue(app._is_gradio_internal_path("/gradio_api/call"))
+        self.assertTrue(app._is_gradio_internal_path("/queue/join"))
+        self.assertTrue(app._is_gradio_internal_path("/heartbeat/1"))
+        self.assertFalse(app._is_gradio_internal_path("/"))
+        self.assertFalse(app._is_gradio_internal_path("/api/chat"))
+        self.assertFalse(app._is_gradio_internal_path("/static/logo.png"))
+
 
 if __name__ == "__main__":
     unittest.main()
