@@ -101,7 +101,9 @@ def _proxy_to_backend(
 
 def _run_with_gradio() -> int:
     import gradio as gr  # type: ignore
+    from starlette.requests import Request  # type: ignore
     from starlette.responses import Response  # type: ignore
+    from starlette.routing import BaseRoute, Match  # type: ignore
 
     try:
         import spaces  # type: ignore
@@ -121,19 +123,7 @@ def _run_with_gradio() -> int:
 
         keepalive_btn.click(_gpu_keepalive, inputs=[], outputs=[])
 
-    cloud_port = int(
-        os.environ.get("PORT", os.environ.get("GRADIO_SERVER_PORT", str(DEFAULT_CLOUD_PORT)))
-    )
-    demo.launch(
-        server_name=DEFAULT_CLOUD_HOST,
-        server_port=cloud_port,
-        prevent_thread_lock=True,
-    )
-
-    @demo.app.middleware("http")
-    async def _proxy_middleware(request, call_next):
-        if _is_gradio_internal_path(request.url.path):
-            return await call_next(request)
+    async def _forward_to_backend(request: Request) -> Response:
         path_and_query = request.url.path
         if request.url.query:
             path_and_query = f"{path_and_query}?{request.url.query}"
@@ -151,6 +141,37 @@ def _run_with_gradio() -> int:
             media_type=ctype.split(";")[0].strip(),
             headers=extra_headers,
         )
+
+    class _BackendProxyRoute(BaseRoute):
+        def matches(self, scope: dict[str, Any]) -> tuple[Any, dict[str, Any]]:
+            if scope.get("type") != "http":
+                return Match.NONE, {}
+            path = scope.get("path", "/")
+            if _is_gradio_internal_path(path):
+                return Match.NONE, {}
+            return Match.FULL, {}
+
+        async def handle(self, scope: dict[str, Any], receive: Any, send: Any) -> None:
+            request = Request(scope, receive)
+            response = await _forward_to_backend(request)
+            await response(scope, receive, send)
+
+    cloud_port = int(
+        os.environ.get("PORT", os.environ.get("GRADIO_SERVER_PORT", str(DEFAULT_CLOUD_PORT)))
+    )
+    launch_kwargs: dict[str, Any] = {
+        "server_name": DEFAULT_CLOUD_HOST,
+        "server_port": cloud_port,
+        "prevent_thread_lock": True,
+        "ssr_mode": False,
+    }
+    try:
+        demo.launch(**launch_kwargs)
+    except TypeError:
+        launch_kwargs.pop("ssr_mode", None)
+        demo.launch(**launch_kwargs)
+
+    demo.app.router.routes.insert(0, _BackendProxyRoute())
 
     try:
         threading.Event().wait()
