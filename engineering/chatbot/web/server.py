@@ -144,9 +144,11 @@ class ChatbotAPIHTTPServer(ThreadingHTTPServer):
         server_address: tuple[str, int],
         handler_cls: type[BaseHTTPRequestHandler],
         context: ChatbotWebContext,
+        *,
+        allow_non_loopback: bool = False,
     ) -> None:
         host, port = server_address
-        if host != LOOPBACK_HOST:
+        if host != LOOPBACK_HOST and not allow_non_loopback:
             raise ValueError(f"Refusing to bind non-loopback host {host!r}; only {LOOPBACK_HOST!r} is allowed.")
         self.context = context
         super().__init__((host, port), handler_cls)
@@ -576,6 +578,46 @@ class ChatbotRequestHandler(BaseHTTPRequestHandler):
         )
 
 
+def resolve_bind_host_and_port(
+    env: Mapping[str, str] | None = None,
+    *,
+    cli_port: int | None = None,
+    cli_host: str | None = None,
+) -> tuple[str, int, bool]:
+    """Resolve (host, port, allow_non_loopback) for local or cloud (Render) environments.
+
+    - PORT env var sets the port (default 8765 if unset).
+    - HOST env var sets the bind address; if unset, defaults to '0.0.0.0' when PORT is
+      present in env (cloud environment), otherwise '127.0.0.1' (local development).
+    """
+    source_env = os.environ if env is None else env
+    raw_port = str(source_env.get("PORT", "")).strip()
+    raw_host = str(source_env.get("HOST", "")).strip()
+    has_env_port = bool(raw_port)
+
+    if cli_port is not None:
+        port = int(cli_port)
+    elif has_env_port:
+        try:
+            port = int(raw_port)
+        except ValueError:
+            raise ValueError(f"Invalid PORT environment variable: {raw_port!r}") from None
+    else:
+        port = DEFAULT_PORT
+
+    if cli_host is not None and str(cli_host).strip():
+        host = str(cli_host).strip()
+    elif raw_host:
+        host = raw_host
+    elif has_env_port:
+        host = "0.0.0.0"
+    else:
+        host = LOOPBACK_HOST
+
+    allow_non_loopback = bool(has_env_port or raw_host or (cli_host and str(cli_host).strip()))
+    return host, port, allow_non_loopback
+
+
 def create_server(
     *,
     project_root: str | Path | None = None,
@@ -585,6 +627,7 @@ def create_server(
     defaults_path: str | Path | None = None,
     gemini_provider_factory: Any = None,
     conversation_http_opener: Any = None,
+    allow_non_loopback: bool = False,
 ) -> ChatbotAPIHTTPServer:
     root = Path(project_root) if project_root is not None else Path(__file__).resolve().parents[3]
     ctx = ChatbotWebContext(
@@ -594,15 +637,21 @@ def create_server(
         gemini_provider_factory=gemini_provider_factory,
         conversation_http_opener=conversation_http_opener,
     )
-    return ChatbotAPIHTTPServer((host, int(port)), ChatbotRequestHandler, ctx)
+    return ChatbotAPIHTTPServer(
+        (host, int(port)),
+        ChatbotRequestHandler,
+        ctx,
+        allow_non_loopback=allow_non_loopback,
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m engineering.chatbot.web",
-        description="Run the local Elevator AI JSON API server (127.0.0.1 only).",
+        description="Run the Braking Bad AI web server (127.0.0.1 locally, or 0.0.0.0:$PORT in cloud).",
     )
-    parser.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"Port on 127.0.0.1 (default: {DEFAULT_PORT}).")
+    parser.add_argument("--host", type=str, default=None, help="Bind host (defaults to HOST env, 0.0.0.0 if PORT is set, else 127.0.0.1).")
+    parser.add_argument("--port", type=int, default=None, help=f"Bind port (defaults to PORT env or {DEFAULT_PORT}).")
     parser.add_argument(
         "--project-root",
         type=Path,
@@ -611,8 +660,18 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    srv = create_server(project_root=args.project_root, host=LOOPBACK_HOST, port=args.port)
-    print(f"Elevator AI local API listening on http://{LOOPBACK_HOST}:{srv.server_address[1]} (Ctrl+C to stop)")
+    host, port, allow_non_loopback = resolve_bind_host_and_port(
+        os.environ,
+        cli_port=args.port,
+        cli_host=args.host,
+    )
+    srv = create_server(
+        project_root=args.project_root,
+        host=host,
+        port=port,
+        allow_non_loopback=allow_non_loopback,
+    )
+    print(f"Braking Bad AI server listening on http://{host}:{srv.server_address[1]} (Ctrl+C to stop)")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
