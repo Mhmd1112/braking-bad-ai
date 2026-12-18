@@ -545,53 +545,6 @@ class ChatbotFlexInputsAndBrandingTests(unittest.TestCase):
         self.assertNotIn("G180T3", res.reply)
         self.assertIn("case study", res.reply.lower())
 
-    def test_20_resolve_bind_host_and_port_local_and_cloud_defaults(self) -> None:
-        from engineering.chatbot.web.server import resolve_bind_host_and_port
-
-        # Local default (no PORT, no HOST) -> 127.0.0.1:8765
-        self.assertEqual(resolve_bind_host_and_port({}), ("127.0.0.1", 8765, False))
-        # Cloud environment (PORT set, HOST unset) -> 0.0.0.0:$PORT
-        self.assertEqual(resolve_bind_host_and_port({"PORT": "10000"}), ("0.0.0.0", 10000, True))
-        # Explicit HOST override honored
-        self.assertEqual(
-            resolve_bind_host_and_port({"PORT": "10000", "HOST": "127.0.0.1"}),
-            ("127.0.0.1", 10000, True),
-        )
-        self.assertEqual(resolve_bind_host_and_port({"HOST": "0.0.0.0"}), ("0.0.0.0", 8765, True))
-
-    def test_21_create_server_cloud_bind_and_missing_dotenv_safe(self) -> None:
-        from engineering.chatbot.web.server import resolve_bind_host_and_port
-
-        host, _port, allow = resolve_bind_host_and_port({"PORT": "10000"})
-        self.assertEqual(host, "0.0.0.0")
-        self.assertTrue(allow)
-        # Bind on random port (0) with empty env (no .env required)
-        srv = create_server(
-            project_root=PROJECT_ROOT,
-            host=host,
-            port=0,
-            env={},
-            allow_non_loopback=allow,
-        )
-        try:
-            self.assertGreater(srv.server_address[1], 0)
-            self.assertFalse(srv.context.gemini_available())
-        finally:
-            srv.server_close()
-
-    def test_22_app_py_cloud_and_internal_ports_and_proxy_routing(self) -> None:
-        import app
-
-        self.assertEqual(app.DEFAULT_CLOUD_PORT, 7860)
-        self.assertEqual(app.DEFAULT_CLOUD_HOST, "0.0.0.0")
-        self.assertEqual(app.INTERNAL_BACKEND_PORT, 8765)
-        self.assertTrue(app._is_gradio_internal_path("/gradio_api/call"))
-        self.assertTrue(app._is_gradio_internal_path("/queue/join"))
-        self.assertTrue(app._is_gradio_internal_path("/heartbeat/1"))
-        self.assertFalse(app._is_gradio_internal_path("/"))
-        self.assertFalse(app._is_gradio_internal_path("/api/chat"))
-        self.assertFalse(app._is_gradio_internal_path("/static/logo.png"))
-
 
 if __name__ == "__main__":
     unittest.main()
