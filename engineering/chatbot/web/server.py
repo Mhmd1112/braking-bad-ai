@@ -221,7 +221,9 @@ class ChatbotRequestHandler(BaseHTTPRequestHandler):
         return parsed, None
 
     def do_GET(self) -> None:
-        if self.path in {"/", "/index.html"}:
+        req_path = urllib.parse.urlsplit(self.path).path
+
+        if req_path in {"/", "/index.html"}:
             index_path = Path(__file__).resolve().parent / "static" / "index.html"
             if not index_path.is_file():
                 self._send_json(HTTPStatus.NOT_FOUND, {"status": "error", "error": "UI file not found."})
@@ -239,8 +241,21 @@ class ChatbotRequestHandler(BaseHTTPRequestHandler):
             self.wfile.write(html_bytes)
             return
 
-        if self.path.startswith("/static/"):
-            raw_rel = self.path[len("/static/") :]
+        if req_path == "/favicon.ico":
+            fav_path = (STATIC_DIR / "favicon.png").resolve()
+            if fav_path.parent == STATIC_DIR and fav_path.is_file():
+                img_bytes = fav_path.read_bytes()
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(img_bytes)))
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header("Cache-Control", "public, max-age=3600")
+                self.end_headers()
+                self.wfile.write(img_bytes)
+                return
+
+        if req_path.startswith("/static/"):
+            raw_rel = req_path[len("/static/") :]
             decoded = urllib.parse.unquote(raw_rel)
             if (
                 not decoded

@@ -106,7 +106,11 @@ class ChatbotWebPageTests(unittest.TestCase):
         self.assertNotIn("https://", html.lower())
         self.assertNotIn("//cdn", html.lower())
         self.assertIsNone(re.search(r"<script\b[^>]*\bsrc=", html, re.IGNORECASE))
-        self.assertIsNone(re.search(r"<link\b[^>]*\bhref=", html, re.IGNORECASE))
+        for m in re.finditer(r'<link\b[^>]*\bhref=["\']([^"\']+)["\']', html, re.IGNORECASE):
+            self.assertTrue(
+                m.group(1).startswith("/static/"),
+                f"Unexpected non-local <link href=...>: {m.group(1)!r}",
+            )
 
     def test_04_uses_no_innerhtml_anywhere(self) -> None:
         html = INDEX_HTML_PATH.read_text(encoding="utf-8")
