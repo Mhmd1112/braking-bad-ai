@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: braking-bad-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -B -m engineering.chatbot.web
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
